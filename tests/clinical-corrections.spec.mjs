@@ -23,7 +23,7 @@ const urgentWarningCases = [
   ['de-quervain-tenosynovitis-exercises', ['same-day care', 'an open wound', 'major loss of motion after trauma']],
   ['lateral-elbow-tendinopathy-exercises', ['same-day urgent care', 'a sudden pop with bruising or deformity', 'marked or progressive weakness']],
   ['medial-elbow-tendinopathy-exercises', ['same-day urgent care', 'a sudden pop with bruising or deformity', 'acute throwing-related instability']],
-  ['achilles-tendinopathy-exercises', ['same-day urgent assessment', 'calf warmth or swelling', 'perform a heel raise']],
+  ['achilles-tendinopathy-exercises', ['same-day urgent assessment', 'calf warmth or swelling', 'single-leg heel raise']],
   ['rotator-cuff-pain-exercises', ['same-day urgent assessment', 'rapidly progressive weakness', 'new or worsening numbness']],
   ['adhesive-capsulitis-exercises', ['same-day urgent assessment', 'new or worsening numbness', 'rapidly progressive weakness']],
   ['knee-osteoarthritis-exercises', ['same-day urgent assessment', 'rapid deformity', 'one-sided calf swelling']],

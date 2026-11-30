@@ -7,7 +7,7 @@
     "shortTitle": "Beginner knee arthritis exercises",
     "conditionName": "Knee osteoarthritis",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "sLCahUJl8jk",
       "title": "Knee Osteoarthritis (OA) Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -115,7 +115,8 @@
     "sources": [
       { "href": "https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/OA/Osteoarthritis-CPG_2026-Guideline_final_20260618.pdf", "label": "VA/DoD Clinical Practice Guideline for Non-Surgical Management of Hip and Knee Osteoarthritis, 2026" },
       { "href": "https://www.nice.org.uk/guidance/ng226/chapter/recommendations", "label": "NICE: Osteoarthritis in Over 16s, Diagnosis and Management" },
-      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11488261/", "label": "American College of Rheumatology and Arthritis Foundation Guideline for Osteoarthritis" },
+      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11488261/", "label": "American College of Rheumatology and Arthritis Foundation Guideline for Osteoarthritis, 2019" },
+      { "href": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf", "label": "American College of Rheumatology: 2026 Update of the Osteoarthritis Recommendations (summary)" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/41093618/", "label": "BMJ: Comparative Efficacy and Safety of Exercise Modalities in Knee Osteoarthritis, 2025" }
     ],
     "related": [
@@ -265,7 +266,7 @@
     "shortTitle": "Patellofemoral pain exercises",
     "conditionName": "Patellofemoral pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "K3HxB6rAeDo",
       "title": "Patellofemoral Pain | Chondromalacia Patellae | Runner’s Knee (Education | Myths | Exercises)",
@@ -288,7 +289,7 @@
       { "strong": "3 days", "span": "of strengthening each week" },
       { "strong": "6 to 8 weeks", "span": "to look for meaningful improvement" }
     ],
-    "fitIntro": "This starter program is intended for adults who have already been evaluated and told patellofemoral pain is the likely diagnosis. It is not a self-diagnosis tool, a postoperative protocol, or a substitute for individualized care.",
+    "fitIntro": "This starter program is intended for adults who have already been evaluated and told patellofemoral pain is the likely diagnosis. It is not a self-diagnosis tool, a postoperative protocol, or a substitute for individualized care. Children and teens with front-of-knee pain should be evaluated first, because hip conditions and growth-center problems such as Osgood-Schlatter disease can cause similar pain.",
     "fit": "Pain around or behind the kneecap that is reproduced by squatting, stairs, running, jumping, or prolonged sitting.",
     "assessFirst": "A recent traumatic injury, major swelling, recurrent kneecap dislocation, pain focused at the patellar tendon or tibial tubercle, or pain that is not reproduced by loaded knee bending.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for traumatic swelling, inability to bear weight, true locking, loss of knee extension, a kneecap dislocation, rapidly worsening pain, or a new painful, hot, red, or swollen joint with or without fever.",
@@ -351,7 +352,7 @@
     "faqs": [
       { "q": "Should all knee bending be avoided?", "a": "No. The goal is to find a tolerable starting range and reload it progressively. Avoiding all knee bending can reduce capacity and delay return to the activities you value." },
       { "q": "Should I strengthen the hip or the knee?", "a": "Knee-targeted exercise is well supported and should remain part of the plan. Hip exercise can be added based on symptoms, impairments, and tolerance. When loaded knee bending is poorly tolerated, a more hip-focused starting phase can be reasonable, followed by progressive knee-targeted loading." },
-      { "q": "Do I need a knee brace or taping?", "a": "Exercise and education are primary. Taping or a prefabricated foot orthosis can help selected patients in the short term when matched to the examination, but they do not replace progressive loading." },
+      { "q": "Do I need a knee brace or taping?", "a": "Exercise and education are primary. Knee braces and sleeves have not been shown to improve patellofemoral pain when added to exercise, so they are not a recommended treatment, although some people use one for comfort. Patellar taping or a prefabricated foot orthosis can help selected patients in the short term when matched to the examination, but none of these replace progressive loading." },
       { "q": "When can I run again?", "a": "Return gradually when walking, stairs, and starter strengthening are controlled and the next-morning response is stable. Increase only one running variable at a time." }
     ],
     "sources": [
@@ -373,12 +374,12 @@
     "shortTitle": "Rotator cuff-related shoulder exercises",
     "conditionName": "Rotator cuff-related shoulder pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "1Wy8jh4QQH8",
       "title": "Rotator Cuff Tear Rehab & Exercises (Shoulder Pain, Tendinitis, Impingement)",
       "description": "A visual overview of rotator cuff-related shoulder pain, symptom monitoring, and progressive shoulder exercise options.",
-      "caution": "Despite the title, rotator cuff-related pain does not necessarily mean a tendon tear, and an imaging finding does not automatically explain symptoms or require surgery. This is not a postoperative repair protocol. Seek assessment after a sudden injury with marked weakness or inability to raise the arm."
+      "caution": "Despite the title, rotator cuff-related pain does not necessarily mean a tendon tear, and an imaging finding does not automatically explain symptoms or require surgery. This is not a postoperative repair protocol. Seek assessment after a sudden injury with marked weakness or inability to raise the arm. The video applies its advice to both partial- and full-thickness tears. If you know or suspect a full-thickness tear, have it assessed before starting. Exercise helps many people, but some full-thickness tears enlarge over years, and repair can be the better choice for selected patients depending on tear size, age, activity, and how the tear occurred."
     },
     "metaDescription": "Printable rotator cuff pain exercises for shoulder mobility and strength, with symptom rules, progression, and guidance on when to seek care.",
     "breadcrumb": "Rotator cuff-related shoulder pain",
@@ -396,10 +397,10 @@
       { "strong": "3 days", "span": "of strengthening each week" },
       { "strong": "6 to 12 weeks", "span": "for an active rehabilitation trial" }
     ],
-    "fitIntro": "This starter program is intended for adults who have already been evaluated and told rotator cuff-related shoulder pain is the likely diagnosis. It is not a self-diagnosis tool, a postoperative protocol, or a substitute for individualized care.",
+    "fitIntro": "This starter program is intended for adults who have already been evaluated and told rotator cuff-related shoulder pain is the likely diagnosis. It is not a self-diagnosis tool, a postoperative protocol, or a substitute for individualized care. Children and teens with shoulder pain from throwing should stop throwing and be evaluated for a growth-plate injury (Little League shoulder) rather than use this plan.",
     "fit": "Nontraumatic pain with lifting, reaching, or lying on the shoulder, including many presentations labeled rotator cuff tendinopathy, calcific tendinopathy, or partial-thickness tearing.",
-    "assessFirst": "A fall or sudden pull followed by major weakness, suspected full-thickness tear, dislocation, fracture, recent surgery, or symptoms mainly driven by the neck or nerves.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment after trauma with immediate weakness, inability to raise the arm, deformity, rapidly progressive weakness, new or worsening numbness, feeling seriously unwell, or a new painful, hot, red, or swollen shoulder with or without fever or chills.",
+    "assessFirst": "A fall or sudden pull followed by major weakness, suspected full-thickness tear, dislocation, fracture, recent surgery, symptoms mainly driven by the neck or nerves, or a history of cancer.",
+    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment after trauma with immediate weakness, inability to raise the arm, deformity, rapidly progressive weakness, new or worsening numbness, feeling seriously unwell, or a new painful, hot, red, or swollen shoulder with or without fever or chills. Arrange a prompt evaluation for unexplained weight loss, or for known cancer with new persistent shoulder pain.",
     "programHeading": "Start with a manageable range, then add resistance.",
     "programIntro": "If the shoulder is especially painful, begin with the wall slide plus one resistance exercise. Add the remaining movements as the shoulder tolerates the program without a next-day flare.",
     "frequency": "Motion daily; strength 3 days per week",
@@ -468,7 +469,7 @@
       { "q": "Do I need an MRI before starting?", "a": "Usually not for a typical nontraumatic presentation. Imaging becomes more useful when trauma, major weakness, another diagnosis, or failure to improve would change management." },
       { "q": "Should exercise be completely pain-free?", "a": "Not necessarily. Manageable discomfort can be acceptable if it settles within a few hours and the shoulder is not worse the next morning." },
       { "q": "Is a supervised program always better than home exercise?", "a": "Not always. The GRASP trial found that a supported home program performed similarly to a more intensive supervised progressive program over twelve months. Individual supervision remains valuable when the diagnosis, technique, progression, or adherence is difficult." },
-      { "q": "When should I consider an injection?", "a": "After an examination, a single subacromial corticosteroid injection may offer short-term pain relief when pain is blocking rehabilitation, but it does not replace exercise. Injectates are not interchangeable. Routine PRP use for rotator cuff tendinopathy or partial-thickness tears is not supported by the 2025 AAOS guideline, so the indication and uncertainty should be discussed individually." }
+      { "q": "When should I consider an injection?", "a": "After an examination, a single subacromial corticosteroid injection may offer short-term pain relief when pain is blocking rehabilitation, but it does not replace exercise. If you have diabetes, ask how to monitor blood glucose afterward because a temporary rise can occur and may last several days. Injectates are not interchangeable. Routine PRP use for rotator cuff tendinopathy or partial-thickness tears is not supported by the 2025 AAOS guideline, so the indication and uncertainty should be discussed individually." }
     ],
     "sources": [
       { "href": "https://pubmed.ncbi.nlm.nih.gov/40165544/", "label": "JOSPT Clinical Practice Guideline: Rotator Cuff Tendinopathy, 2025" },
@@ -490,12 +491,12 @@
     "shortTitle": "Midportion Achilles exercises",
     "conditionName": "Midportion Achilles tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
       "description": "A visual overview of Achilles tendinopathy, load monitoring, calf strengthening, and staged return to faster activity.",
-      "caution": "The video discusses both midportion and insertional Achilles tendinopathy. This page is specifically for midportion pain. Keep early loading on a flat floor, and do not add step-deficit raises or hopping before slow strength and daily activity are stable."
+      "caution": "The video applies its exercises, including heel raises on a step, to both midportion and insertional Achilles pain. This page is for midportion pain only and keeps all loading on a flat floor. Leave out the video's step and deficit heel raises for this starter plan, and do not let the heel drop below a step if your pain is at the heel attachment. Add hopping only after slow strength and daily activity are stable."
     },
     "metaDescription": "Midportion Achilles tendinopathy exercises with calf loading, morning symptom checks, and progression. Follow a guided session or print and save as a PDF.",
     "breadcrumb": "Midportion Achilles tendinopathy",
@@ -515,8 +516,8 @@
     ],
     "fitIntro": "This starter program is intended for adults who have already been evaluated and told midportion Achilles tendinopathy is the likely diagnosis. It is not for postoperative recovery, a suspected rupture, or insertional pain without modification.",
     "fit": "Gradual-onset, load-related pain about 2 to 6 centimeters above the heel attachment, often with morning stiffness and sometimes with localized thickening.",
-    "assessFirst": "Pain directly at the heel attachment, a sudden injury, substantial swelling, inability to perform a heel raise, recent surgery, uncertainty about rupture, or a known inflammatory, endocrine, or metabolic disorder. Stop tendon-loading exercise and contact the prescribing clinician immediately for new Achilles pain, swelling, or weakness during fluoroquinolone treatment. FDA-approved fluoroquinolone medication guides direct patients to stop the medicine at the first tendon symptoms and obtain prompt medical guidance. If symptoms begin after the course has ended, seek prompt assessment. Age over 60, systemic corticosteroid treatment, or a kidney, heart, or lung transplant increases concern.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf warmth or swelling, or for a sudden pop, bruising, a palpable gap, inability to push off or perform a heel raise, acute major swelling, or other signs of tendon rupture.",
+    "assessFirst": "Pain directly at the heel attachment, a sudden injury, substantial swelling, a new inability to perform a single-leg heel raise on the painful side, recent surgery, uncertainty about rupture, or a known inflammatory, endocrine, or metabolic disorder. Also get assessed first for signs that could point to one of these disorders, such as firm lumps or thickening in both Achilles tendons with a personal or family history of very high cholesterol or early heart disease, several swollen joints, psoriasis, or long-lasting morning stiffness in the joints or back. Stop tendon-loading exercise and contact the prescribing clinician immediately for new Achilles pain, swelling, or weakness during fluoroquinolone treatment. FDA-approved fluoroquinolone medication guides direct patients to stop the medicine at the first tendon symptoms and obtain prompt medical guidance. If symptoms begin after the course has ended, seek prompt assessment. Age over 60, systemic corticosteroid treatment, or a kidney, heart, or lung transplant increases concern.",
+    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf warmth or swelling, or for signs of tendon rupture: a sudden pop or the feeling of being kicked or hit at the back of the ankle, new bruising, a gap in the tendon, new weakness pushing off, a new inability to rise onto the toes of the painful leg alone (a single-leg heel raise), or acute major swelling. Being able to walk or point your foot does not rule out a rupture.",
     "programHeading": "Use two calf angles and one clear progression.",
     "programIntro": "Perform the straight-knee and bent-knee loading exercises on the same day. Use the isometric hold as an entry option on more painful days, not as mandatory extra volume. When you reach the single-leg heel-raise progression, use it in place of the slow straight-knee heel raise rather than as extra volume. Keep all work on a flat floor for this midportion starter plan.",
     "frequency": "Loading at least 3 days per week",
@@ -568,7 +569,7 @@
     "responseIntro": "Some tendon discomfort during loading can be acceptable when mechanics remain controlled and next-morning pain or stiffness does not increase. Complete rest is usually unnecessary.",
     "green": "Tolerable discomfort, good heel-raise control, and morning pain or stiffness that is unchanged or improving.",
     "yellow": "Next-morning pain or stiffness increases, the heel-raise height falls, or running and strengthening together create a cumulative flare. Reduce load or total contacts.",
-    "red": "Stop. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf warmth or swelling, a sudden pop, new bruising, a palpable gap, or inability to push off or perform a heel raise, or acute major swelling.",
+    "red": "Stop. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf warmth or swelling, a sudden pop or the feeling of being kicked at the back of the ankle, new bruising, a gap in the tendon, new weakness pushing off, a new inability to do a single-leg heel raise on the painful side, or acute major swelling. Being able to walk or point your foot does not rule out a rupture.",
     "progression": [
       { "title": "Stage 1: establish a tolerable load", "text": "Use two-leg slow raises and optional isometric holds. Continue general activity within pain tolerance rather than resting completely." },
       { "title": "Stage 2: increase tendon strength", "text": "Progress from two legs to one leg, then add external load. Choose a resistance that makes the final repetitions challenging while controlled." },
@@ -611,12 +612,12 @@
     "shortTitle": "Gluteal tendinopathy exercises",
     "conditionName": "Gluteal tendinopathy and lateral hip pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "e_Kk-XqPWZo",
       "title": "Gluteal Tendinopathy / Greater Trochanteric Hip Bursitis (Education | Myths | Exercises)",
       "description": "A visual overview of lateral hip pain, compressive positions, load management, and progressive hip strengthening.",
-      "caution": "The title includes bursitis, but this page is written for a diagnosed gluteal tendinopathy pattern rather than assuming isolated bursal inflammation. Treat the exercise examples as a menu, not extra volume. Delay step-ups, prolonged single-leg work, hills, running, or advanced options if night pain or next-day walking pain worsens."
+      "caution": "The title includes bursitis, but this page is written for a diagnosed gluteal tendinopathy pattern rather than assuming isolated bursal inflammation. Treat the exercise examples as a menu, not extra volume. Delay step-ups, prolonged single-leg work, hills, running, or advanced options if night pain or next-day walking pain worsens. The video says IT-band or piriformis stretches are optional and fine if they feel good. For now, avoid stretches that pull the painful leg across your body or the knee toward the opposite shoulder, such as a standing IT-band stretch, because they compress the gluteal tendons and can increase night pain later."
     },
     "metaDescription": "Gluteal tendinopathy exercises for lateral hip pain, with hip strengthening and load-management tips. Follow a guided session or print and save as a PDF.",
     "breadcrumb": "Gluteal tendinopathy",
@@ -637,7 +638,7 @@
     "fitIntro": "This starter program is intended for adults who have already been evaluated and told gluteal tendinopathy is the likely diagnosis. It is not a self-diagnosis tool, a postoperative protocol, or a substitute for individualized care.",
     "fit": "Pain and tenderness around the greater trochanter, often aggravated by side-lying, prolonged walking, stairs, or standing on one leg.",
     "assessFirst": "Groin-dominant pain, major hip stiffness, rapidly progressive weakness, a substantial limp, recent trauma, lumbar nerve symptoms, or a diagnosis that remains uncertain.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment after acute trauma with inability to bear weight, rapidly progressive hip weakness, a new or rapidly worsening pronounced hip drop or limp, fever or systemic illness with a painful hip, sudden or severe deep groin pain with major motion loss, or new neurologic symptoms. Arrange a prompt evaluation for chronic deep groin pain with major stiffness, unexplained systemic symptoms, or persistent night pain.",
+    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment after acute trauma with inability to bear weight, rapidly progressive hip weakness, a new or rapidly worsening pronounced hip drop or limp, fever or systemic illness with a painful hip, sudden or severe deep groin pain with major motion loss, or new neurologic symptoms. Arrange a prompt evaluation for chronic deep groin pain with major stiffness, unexplained systemic symptoms, or night or rest pain that is constant, is not eased by changing position, or is not related to lying on the painful side.",
     "programHeading": "Change the positions, then train the hip.",
     "programIntro": "Temporarily reduce compressive positions such as lying on the painful side, crossing the legs, hanging on one hip, and forceful stretching that pulls the painful leg across the body. Use the isometric on lighter days and the strength movements on nonconsecutive loading days. This exact home menu and dose are a practical adaptation; no single home sequence is proven best, and the strongest trial evidence used clinician-led education and graded loading.",
     "frequency": "Isometric most days; strength 3 nonconsecutive days per week",
@@ -686,7 +687,7 @@
         "harder": "Increase band resistance or pause at the end range."
       }
     ],
-    "responseIntro": "Some discomfort can be acceptable when it does not increase night pain or next-day symptoms. Night pain is a useful signal that total walking, standing, and exercise load may be too high.",
+    "responseIntro": "Some discomfort can be acceptable when it does not increase night pain or next-day symptoms. Night pain is a useful signal that total walking, standing, and exercise load may be too high. Pain when lying on the painful side is common with this condition and is the night-pain signal this program tracks.",
     "green": "Mild, controlled discomfort with stable sleep and no meaningful increase in next-day lateral hip pain.",
     "yellow": "Night pain or next-day walking pain increases. Reduce resistance, range, repetitions, long walks, hills, or sustained single-leg positions.",
     "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek same-day urgent assessment for new inability to bear weight, rapidly progressive weakness, a new or rapidly worsening pronounced hip drop or limp, sudden or severe deep groin pain with major stiffness, fever or systemic illness with a painful hip, or new neurologic symptoms. Arrange prompt evaluation for chronic deep groin pain with major stiffness.",
@@ -727,7 +728,7 @@
     "shortTitle": "Lateral ankle sprain exercises",
     "conditionName": "Lateral ankle sprain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "ga_OAPf6IOI",
       "title": "How to Rehab a Sprained Ankle (Start to Finish)",
@@ -753,7 +754,7 @@
     "fitIntro": "This starter program is intended for adults who have already been evaluated and told an uncomplicated lateral ankle sprain is the likely diagnosis. Fracture, syndesmotic injury, Achilles rupture, and major midfoot injury should be reasonably excluded.",
     "fit": "Pain and swelling mainly at the outer ankle after a rolling injury, with improving ability to bear weight and no concerning fracture or signs of a high ankle sprain.",
     "assessFirst": "Inability to take four steps; tenderness at the posterior edge or tip of either ankle bone, base of the fifth metatarsal, or navicular; pain or tenderness extending up the lower leg or at the proximal fibula; marked midfoot pain or swelling; bruising on the sole of the foot; recurrent instability; a suspected Achilles injury; or a severe injury that may need short immobilization.",
-    "redFlags": "A newly cold, pale, blue, or numb foot after injury requires immediate emergency evaluation. Seek same-day urgent assessment for deformity, signs of Achilles rupture, inability to take four steps, tenderness at the posterior edge or tip of either ankle bone, tenderness at the base of the fifth metatarsal or navicular, pain or tenderness at the proximal fibula, marked midfoot pain or swelling, bruising on the sole of the foot, or pain above the ankle. Arrange a prompt assessment for worsening swelling or bruising, locking, or repeated giving way.",
+    "redFlags": "Call 911 for chest pain, sudden shortness of breath, coughing up blood, fainting, or another medical emergency. A newly cold, pale, blue, or numb foot after injury requires immediate emergency evaluation. Seek same-day urgent assessment for deformity, signs of Achilles rupture, inability to take four steps, tenderness at the posterior edge or tip of either ankle bone, tenderness at the base of the fifth metatarsal or navicular, pain or tenderness at the proximal fibula, marked midfoot pain or swelling, bruising on the sole of the foot, or pain above the ankle. New swelling, warmth, redness, or tenderness in the calf, especially while using or soon after stopping a boot, cast, or crutches, also needs same-day assessment to check for a blood clot. Arrange a prompt assessment for worsening swelling or bruising, locking, or repeated giving way.",
     "programHeading": "Move early, then rebuild ankle control and confidence.",
     "programIntro": "Progressive weight bearing with an appropriate brace or tape is supported for many uncomplicated sprains. Severe sprains may need clinician-directed immobilization for a short period before this progression. Begin with comfortable motion, then build strength and supported balance as walking improves. The hop-and-hold is a later-stage option after normal walking, stairs, and basic single-leg control return.",
     "frequency": "Motion and balance daily; strength 3 days per week",
@@ -805,7 +806,7 @@
     "responseIntro": "Mild discomfort is acceptable, but not sharp pain, giving way, increased limping, or increased swelling later that day or the following morning.",
     "green": "Mild discomfort, improving walking, and swelling that is stable or decreasing by the next morning.",
     "yellow": "Limping, swelling, or pain is worse later that day or the next morning. Reduce walking volume, exercise range, resistance, or balance difficulty.",
-    "red": "Stop. A newly cold, pale, blue, or numb foot after injury requires immediate emergency evaluation. Seek same-day urgent assessment for deformity, signs of Achilles rupture, inability to take four steps, sharp bony pain, tenderness at the posterior edge or tip of either ankle bone, tenderness at the base of the fifth metatarsal or navicular, pain or tenderness at the proximal fibula, marked midfoot pain or swelling, bruising on the sole of the foot, or pain above the ankle. Arrange a prompt assessment for repeated giving way.",
+    "red": "Stop. Call 911 for chest pain, sudden shortness of breath, or fainting. A newly cold, pale, blue, or numb foot after injury requires immediate emergency evaluation. Seek same-day urgent assessment for deformity, signs of Achilles rupture, inability to take four steps, sharp bony pain, tenderness at the posterior edge or tip of either ankle bone, tenderness at the base of the fifth metatarsal or navicular, pain or tenderness at the proximal fibula, marked midfoot pain or swelling, bruising on the sole of the foot, pain above the ankle, or new calf swelling, warmth, or tenderness. Arrange a prompt assessment for repeated giving way.",
     "progression": [
       { "title": "Stage 1: protect and restore motion", "text": "Use an appropriate brace or tape, progressive weight bearing, and frequent comfortable motion. Avoid prolonged immobilization unless directed for a severe sprain." },
       { "title": "Stage 2: rebuild strength and balance", "text": "Progress eversion, heel raises, and single-leg balance. Increase challenge only when walking and next-day swelling remain stable." },
@@ -817,7 +818,7 @@
       "Single-leg balance is controlled near support.",
       "Small hops land quietly without pain or giving way."
     ],
-    "evaluation": "Seek same-day urgent assessment if you cannot take four steps, have focal tenderness over the ankle or midfoot bones, have pain above the ankle, deformity, or signs of Achilles rupture. Schedule a visit if instability keeps recurring or walking and swelling are not improving as expected. A newly cold, pale, blue, or numb foot after injury requires immediate emergency evaluation rather than a routine appointment.",
+    "evaluation": "Seek same-day urgent assessment if you cannot take four steps, have focal tenderness over the ankle or midfoot bones, have pain above the ankle, deformity, signs of Achilles rupture, or new calf swelling, warmth, or tenderness. Schedule a visit if instability keeps recurring or walking and swelling are not improving as expected. A newly cold, pale, blue, or numb foot after injury requires immediate emergency evaluation rather than a routine appointment.",
     "faqs": [
       { "q": "Should I rest until all pain is gone?", "a": "Usually not. Early protected weight bearing and structured exercise are recommended for many uncomplicated sprains. The amount of protection depends on severity." },
       { "q": "Do I need a brace?", "a": "A brace or tape can support early weight bearing and reduce recurrence risk, especially during higher-risk activity. The choice should match injury severity, comfort, and sport demands." },
@@ -842,12 +843,12 @@
     "shortTitle": "Tennis elbow and common extensor exercises",
     "conditionName": "Lateral elbow tendinopathy and common extensor tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "aOueY1l_X0U",
       "title": "Tennis Elbow Rehab (Education | Myths | Stretching & Strengthening Exercises)",
       "description": "A visual overview of lateral elbow tendinopathy, activity modification, and progressive wrist and grip loading.",
-      "caution": "Static holds and slow wrist-extension loading are options within a progression, not two full daily programs to stack together. The video also discusses injections and surgery. Those decisions require individualized evaluation and are not part of this home program. Radiating pain, neck symptoms, or neurologic symptoms need an evaluation."
+      "caution": "Static holds and slow wrist-extension loading are options within a progression, not two full daily programs to stack together. The video lets you choose a pain limit during exercise as high as 4 to 5 out of 10. On this page, 0 to 3 out of 10 is the target, and 4 to 5 means reduce the dose. The video also discusses injections and surgery. Those decisions require individualized evaluation and are not part of this home program. Radiating pain, neck symptoms, or neurologic symptoms need an evaluation."
     },
     "metaDescription": "Printable tennis elbow exercises for common extensor tendinopathy, with progressive wrist loading, grip work, symptom rules, and return guidance.",
     "breadcrumb": "Common extensor tendinopathy",
@@ -978,6 +979,10 @@
         "a": "Imaging is not routinely required for a typical presentation. It becomes more useful after trauma, with mechanical or neurologic findings, or when appropriate care has not worked."
       },
       {
+        "q": "Should I get a cortisone injection?",
+        "a": "A corticosteroid injection can reduce pain for several weeks. In a randomized trial, though, it was followed by worse one-year results and more recurrences than a placebo injection. Discuss the tradeoffs individually. An injection does not replace progressive loading."
+      },
+      {
         "q": "When can I use the harder options?",
         "a": "Wait until the current dose feels controlled for at least two sessions, grip remains steady, and symptoms return to your usual baseline by the next morning. Reach the top of the repetition range before adding resistance. Change one variable at a time, such as weight, lever length, hold time, or task duration. A harder option replaces the easier version; it is not extra work to stack onto the session."
       }
@@ -994,6 +999,10 @@
       {
         "href": "https://pubmed.ncbi.nlm.nih.gov/34501416/",
         "label": "Eccentric Exercise for Lateral Elbow Tendinopathy, Systematic Review and Meta-analysis, 2021"
+      },
+      {
+        "href": "https://pubmed.ncbi.nlm.nih.gov/23385272/",
+        "label": "Coombes et al.: Corticosteroid Injection, Physiotherapy, or Both for Lateral Elbow Pain, Randomized Trial, 2013"
       },
       {
         "href": "https://pubmed.ncbi.nlm.nih.gov/31425384/",
@@ -1036,12 +1045,12 @@
     "shortTitle": "Golfer's elbow and common flexor exercises",
     "conditionName": "Medial elbow tendinopathy and common flexor tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "3CJMz0HoGXk",
       "title": "Golfer’s Elbow Rehab (Education | Myths | Stretching & Strengthening Exercises)",
       "description": "A visual overview of medial elbow tendinopathy, activity modification, and progressive wrist, grip, and upper-limb loading.",
-      "caution": "Do not stack the video’s full exercise menu onto this page’s dose. Acute throwing pain, lost velocity or instability, snapping, or ring- and small-finger symptoms need ligament or nerve assessment. Throwers also need a separate interval throwing plan."
+      "caution": "Do not stack the video’s full exercise menu onto this page’s dose. The video says you get to decide what tolerable pain means during exercise. On this page, 0 to 3 out of 10 is the target, and 4 to 5 means reduce the dose. Acute throwing pain, lost velocity or instability, snapping, or ring- and small-finger symptoms need ligament or nerve assessment. Throwers also need a separate interval throwing plan."
     },
     "metaDescription": "Printable golfer's elbow exercises for common flexor tendinopathy, with wrist-flexor and pronator loading, grip work, and symptom guidance.",
     "breadcrumb": "Common flexor tendinopathy",
@@ -1077,7 +1086,7 @@
         "span": "with conservative starting doses"
       }
     ],
-    "fitIntro": "This starter program is intended for adults who have already been evaluated and told common flexor or medial elbow tendinopathy is the likely diagnosis. It is not appropriate for a suspected ulnar collateral ligament injury or ulnar neuropathy.",
+    "fitIntro": "This starter program is intended for adults who have already been evaluated and told common flexor or medial elbow tendinopathy is the likely diagnosis. It is not appropriate for a suspected ulnar collateral ligament injury or ulnar neuropathy. Children and teens with inside-elbow pain from throwing should stop throwing and be evaluated for a growth-center injury (Little League elbow) rather than use this plan. The MLB and USA Baseball Pitch Smart guidelines give age-based pitch-count and rest recommendations.",
     "fit": "Gradual focal pain and tenderness at or just below the inside elbow, aggravated by gripping, resisted wrist flexion, forearm pronation, or stretching into wrist extension.",
     "assessFirst": "A sudden throwing injury, loss of throwing velocity, a feeling that the inner elbow is unstable during throwing, numbness or tingling into the ring and small fingers, hand weakness, snapping at the medial elbow, major swelling, locking, or neck symptoms radiating into the arm.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a sudden pop with bruising or deformity, marked or progressive hand weakness, acute throwing-related instability, or a new painful, hot, red, or swollen elbow with or without fever. Arrange a prompt evaluation for persistent ring-finger or small-finger numbness, unexplained rest or night pain, weight loss, or other systemic symptoms.",
@@ -1191,7 +1200,7 @@
       },
       {
         "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4986646/",
-        "label": "Review: Medial Elbow Tendinopathy and Differential Diagnosis"
+        "label": "Review: Medial Elbow Tendinopathy and Differential Diagnosis, 2013"
       },
       {
         "href": "https://orthoinfo.aaos.org/globalassets/pdfs/2022-therapeutic-exercise-program-for-epicondylitis.pdf",
@@ -1229,7 +1238,7 @@
     "shortTitle": "Frozen shoulder and adhesive capsulitis exercises",
     "conditionName": "Adhesive capsulitis and frozen shoulder",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "SV7exHYLVHU",
       "title": "BEST Exercises for Frozen Shoulder | Adhesive Capsulitis (Mobility, Stretches, Strength)",
@@ -1254,7 +1263,7 @@
     ],
     "fitIntro": "This starter program is intended for adults who have already been evaluated and told adhesive capsulitis or frozen shoulder is the likely diagnosis. It is not a postoperative protocol and should not be used to explain every painful or stiff shoulder.",
     "fit": "Gradual, often atraumatic shoulder pain followed by loss of motion both when you move the shoulder yourself and when someone else moves it. Turning the arm outward is often especially limited, with night pain and difficulty dressing, grooming, or reaching.",
-    "assessFirst": "Sudden weakness after trauma, passive motion that is relatively preserved, prior shoulder surgery, substantial shoulder arthritis, cervical or neurologic symptoms, recurrent instability, or a pattern that does not include progressive loss of passive motion.",
+    "assessFirst": "Sudden weakness after trauma, passive motion that is relatively preserved, prior shoulder surgery, substantial shoulder arthritis, cervical or neurologic symptoms, recurrent instability, a pattern that does not include progressive loss of passive motion, or pain and stiffness that began after a seizure, electric shock, or fall, which can come from a missed dislocation.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment after trauma with deformity or inability to raise the arm, rapidly progressive weakness, new or worsening numbness, or a new painful, hot, red, or swollen shoulder with or without fever. Arrange a prompt evaluation for unexplained weight loss or known cancer with new persistent pain.",
     "programHeading": "Match the exercises to how painful and sensitive the shoulder is.",
     "programIntro": "Use only the first two exercises when rest pain and night pain are high. Aggressive stretching beyond the pain threshold can be counterproductive during a more painful phase. Add longer holds, active motion, and strength as pain settles and stiffness becomes the dominant limitation.",
@@ -1323,14 +1332,14 @@
     "evaluation": "Schedule a review if the diagnosis is uncertain, symptoms escalate, or pain, sleep, function, and motion have not improved after four to six weeks. When early pain prevents meaningful exercise, discuss whether a shoulder-joint corticosteroid injection is appropriate for your health history. If you have diabetes, also discuss how to monitor blood glucose because a temporary rise can occur after the injection.",
     "faqs": [
       { "q": "Should I force the shoulder to regain motion?", "a": "No. Stretch intensity should match how painful and sensitive the shoulder is. Brief pain-limited motion is safer early, while longer stretching near the end of your comfortable range is more appropriate once pain settles." },
-      { "q": "How long does frozen shoulder last?", "a": "Recovery commonly takes many months. Some people retain mild pain or motion loss at twelve to eighteen months even when disability is much better." },
-      { "q": "Do I need an MRI?", "a": "Usually not for a typical clinical pattern. Imaging is an adjunct when the presentation is atypical, trauma occurred, or another condition must be excluded." },
+      { "q": "How long does frozen shoulder last?", "a": "Recovery commonly takes one to two years and sometimes up to about three. Most people regain good daily function, but mild pain or stiffness can persist for several years in some people even when disability is much better." },
+      { "q": "Do I need an X-ray or MRI?", "a": "MRI is usually not needed for a typical clinical pattern. Plain X-rays are commonly used to exclude shoulder arthritis, bone problems, or a missed dislocation that can look like frozen shoulder. MRI or ultrasound is added when the presentation is atypical, trauma occurred, or another condition must be excluded." },
       { "q": "Can an injection help?", "a": "A shoulder-joint corticosteroid injection can improve short-term pain and function, particularly earlier in the course, but it does not replace a staged mobility plan. If you have diabetes, ask how to monitor blood glucose afterward because a temporary rise can occur." },
       { "q": "Should frozen shoulder prompt other health checks?", "a": "Diabetes, thyroid disease, and dyslipidemia are associated with primary frozen shoulder. This does not prove they caused the shoulder problem or mean everyone needs testing. Ask your clinician whether screening is appropriate based on your history." }
     ],
     "sources": [
       { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12231400/", "label": "Clinical Practice Guidelines for Diagnosis and Non-Surgical Treatment of Primary Frozen Shoulder, 2025" },
-      { "href": "https://www.orthopt.org/uploads/content_files/ICF/2014/3._Shoulder_Pain_and_Mobility_Deficits_Adhesive_Capsulitis___May_2013.pdf", "label": "JOSPT Clinical Practice Guideline: Adhesive Capsulitis" },
+      { "href": "https://www.orthopt.org/uploads/content_files/ICF/2014/3._Shoulder_Pain_and_Mobility_Deficits_Adhesive_Capsulitis___May_2013.pdf", "label": "JOSPT Clinical Practice Guideline: Adhesive Capsulitis, 2013" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/36861780/", "label": "Manual Therapy and Exercise for Adhesive Capsulitis, Systematic Review and Meta-analysis, 2023" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/33292924/", "label": "UK FROST Randomized Trial for Primary Frozen Shoulder" },
       { "href": "https://orthoinfo.aaos.org/treatment/cortisone-shot-steroid-injection/", "label": "American Academy of Orthopaedic Surgeons: Cortisone Shot (Steroid Injection)" }
@@ -1350,12 +1359,12 @@
     "conditionName": "Patellar tendinopathy in athletes",
     "audiences": ["athlete"],
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "e7oGNVUQi2I",
       "title": "Patellar Tendinopathy / Tendinitis / Tendinosis | Jumper’s Knee Rehab (Education, Myths, Exercises)",
       "description": "A visual overview of patellar tendinopathy, load monitoring, slow resistance, jumping progressions, and return to sport.",
-      "caution": "The exercises are stage choices, not one workout. Begin with the isometric on higher-irritability days or two slow-strength movements on nonconsecutive loading days. Once slow strength begins, use the isometric on alternate or recovery days, or as a brief warm-up only when it reliably helps. Never improvise a Spanish-squat anchor, and delay jumping or sprinting until slow loading is stable with at least 48 hours between early high-load sessions."
+      "caution": "The exercises are stage choices, not one workout. Begin with the isometric on higher-irritability days or two slow-strength movements on nonconsecutive loading days. Once slow strength begins, use the isometric on alternate or recovery days, or as a brief warm-up only when it reliably helps. Never improvise a Spanish-squat anchor, and delay jumping or sprinting until slow loading is stable with at least 48 hours between early high-load sessions. The video lets you choose a pain limit during exercise as high as 5 out of 10. On this page, keep pain near 3 out of 10 or less."
     },
     "metaDescription": "Printable patellar tendinopathy exercises for athletes, with strength, jumping, sprinting, symptom monitoring, and return-to-sport guidance.",
     "breadcrumb": "Patellar tendinopathy for athletes",
@@ -1374,10 +1383,10 @@
       { "strong": "48 hours", "span": "between early high tendon-load sessions" },
       { "strong": "12 weeks", "span": "for a meaningful progressive strength trial" }
     ],
-    "fitIntro": "This starter program is intended for athletes who have already been evaluated and told patellar tendinopathy is the likely diagnosis. It is not intended for an acute tendon tear, a swollen or locked knee, or younger athletes with growth-center pain.",
+    "fitIntro": "This starter program is intended for athletes who have already been evaluated and told patellar tendinopathy is the likely diagnosis. It is not intended for an acute tendon tear, a swollen or locked knee, or an athlete who is still growing whose pain is at the bony bump below the kneecap (Osgood-Schlatter disease) or at the lower tip of the kneecap (Sinding-Larsen-Johansson disease). Those growth-center conditions need a clinician-guided plan rather than this program.",
     "fit": "Localized pain at the lower pole of the patella or along the patellar tendon, reproduced by jumping, landing, acceleration, deceleration, deep squatting, or resisted knee extension.",
-    "assessFirst": "Diffuse pain around or behind the kneecap, substantial joint swelling, locking, instability, acute trauma, pain at the tibial tubercle or growth center, fat-pad pain, or symptoms suggesting inflammatory disease.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf swelling, a sudden pop with inability to perform a straight-leg raise, a palpable tendon defect, rapid traumatic swelling, inability to bear weight, a locked knee, or a new painful, hot, red, or swollen joint with or without fever.",
+    "assessFirst": "Diffuse pain around or behind the kneecap, substantial joint swelling, locking, instability, acute trauma, pain at the bony bump below the kneecap (tibial tubercle), pain at the lower tip of the kneecap in a child or young teen who is still growing, fat-pad pain, or symptoms suggesting inflammatory disease.",
+    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf swelling, a sudden pop with inability to perform a straight-leg raise, a palpable tendon defect, rapid traumatic swelling, inability to bear weight, a locked knee, or a new painful, hot, red, or swollen joint with or without fever. A firm lump or swelling over a bone, constant pain at rest, pain that wakes you at night, or pain that keeps worsening instead of following the expected pattern needs prompt evaluation, usually starting with an X-ray.",
     "programHeading": "Build strength before progressing to jumping.",
     "programIntro": "Do not begin every exercise at full volume. Begin with the isometric on higher-irritability days or two slow-strength movements on nonconsecutive loading days. Once slow strength begins, use the isometric on alternate or recovery days, or as a brief warm-up only when it reliably helps. Count isometrics, strength, jumping, practice, and competition together when judging the next-morning response. Add low-level jumping only after slow loading is controlled, baseline symptoms are stable, and there is at least forty-eight hours between early high tendon-load sessions. When jumping begins, combine a low-volume jump exposure with selected strength work or replace part of an earlier loading day. Do not simply add two new demanding tendon days; preserve the planned recovery between total high-load sessions and individualize the load with your clinician.",
     "frequency": "Strength 3 days per week; jumping initially 2 days per week",
@@ -1437,7 +1446,7 @@
     "responseIntro": "A repeatable load test, such as a decline squat, can help track the tendon. Mild pain can be acceptable when movement stays normal and the tendon returns to its usual baseline by the next morning. These numbers are practical monitoring guides, not validated universal thresholds.",
     "green": "Pain stays near 3 out of 10 or less, movement remains normal, and the tendon is back to its usual baseline the next morning.",
     "yellow": "Pain rises across sets, landing strategy changes, or the standard load test is meaningfully worse the next morning. Reduce weight, range, jump intensity, or contact count.",
-    "red": "Stop. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a sudden sharp pain or pop, new knee-extension weakness, rapid swelling, or inability to perform a straight-leg raise. Seek same-day urgent assessment for new one-sided calf swelling, a palpable tendon defect, inability to bear weight, a locked knee, or a new painful, hot, red, or swollen joint with or without fever.",
+    "red": "Stop. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a sudden sharp pain or pop, new knee-extension weakness, rapid swelling, or inability to perform a straight-leg raise. Seek same-day urgent assessment for new one-sided calf swelling, a palpable tendon defect, inability to bear weight, a locked knee, or a new painful, hot, red, or swollen joint with or without fever. Arrange prompt evaluation for a firm lump or swelling over a bone, constant pain at rest, pain that wakes you at night, or pain that keeps worsening despite lighter loading.",
     "progression": [
       { "title": "Stage 1: control sudden increases in load", "text": "Reduce the most provocative jump, sprint, or competition volume while maintaining tolerable conditioning and skill work." },
       { "title": "Stage 2: build slow strength", "text": "Progress from isometrics to slow controlled strength exercises. Over time the exercises should become meaningfully heavy while the tendon returns to its usual baseline by the next day." },
@@ -1489,7 +1498,7 @@
     "conditionName": "Persistent or recurrent nonspecific low back pain",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "x71Y5ijW4DU",
       "title": "Lower Back Pain Rehab (Exercises | Education | Myths | Prevention)",
@@ -1515,9 +1524,9 @@
       { "strong": "2 to 3 days", "span": "of strength work each week" },
       { "strong": "6 weeks", "span": "to compare function and consistency" }
     ],
-    "fitIntro": "This starter program is intended for adults who have already been evaluated and told persistent or recurrent nonspecific low back pain is the likely diagnosis. It is not for a new unexplained episode with warning signs, a postoperative protocol, pregnancy-specific pain, or a known fracture, infection, cancer, inflammatory disorder, or progressive neurologic condition.",
+    "fitIntro": "This starter program is intended for adults who have already been evaluated and told persistent or recurrent nonspecific low back pain is the likely diagnosis. It is not for a new unexplained episode with warning signs, a postoperative protocol, pregnancy-specific pain, or a known fracture, infection, cancer, inflammatory disorder, or progressive neurologic condition. Children and teens with back pain should be evaluated before starting, because a stress fracture in the back of the spine (spondylolysis) is a common cause of back pain in young athletes.",
     "fit": "Pain felt mainly across the low back, sometimes extending into the buttocks, that has persisted for about three months or recurs over time and is affected by positions, movement, lifting, or activity. Leg symptoms, if present, should not be the dominant or progressively worsening problem.",
-    "assessFirst": "A first severe or unexplained episode; recent trauma, including a minor fall or sudden lift in an older adult or someone with osteoporosis or prolonged corticosteroid use; recent serious infection or spinal procedure; immunosuppression or injection drug use; pain traveling below the knee with new numbness or weakness; progressive difficulty walking; symptoms suggesting spinal stenosis or inflammatory back pain; pregnancy; recent spine surgery; or a diagnosis that remains uncertain.",
+    "assessFirst": "A first severe or unexplained episode; recent trauma, including a minor fall or sudden lift in an older adult or someone with osteoporosis or prolonged corticosteroid use; recent serious infection or spinal procedure; immunosuppression or injection drug use; pain traveling below the knee with new numbness or weakness; progressive difficulty walking; symptoms suggesting spinal stenosis or inflammatory back pain; pregnancy; recent spine surgery; a child or teen athlete with back pain, especially pain with arching backward or during sport; or a diagnosis that remains uncertain.",
     "redFlags": "Seek emergency care now for new loss of bladder or bowel control, inability to urinate, numbness in the saddle area, severe or rapidly progressive leg weakness, or a newly cold, pale, blue, or profoundly numb leg. Call 911 for chest pain, trouble breathing, fainting, severe abdominal or chest pain, or another medical emergency. Seek same-day urgent assessment for major trauma with severe pain or inability to walk; new leg or foot weakness or worsening walking; new severe focal back pain after even minor trauma when fracture risk is increased by older age, osteoporosis, or prolonged corticosteroid use; fever or recent serious infection with severe back pain; or severe back pain in someone who is immunosuppressed or uses injected drugs. Arrange prompt evaluation for a history of cancer with new back pain, unexplained weight loss, persistent unexplained rest or night pain, or steadily worsening symptoms.",
     "programHeading": "Choose tolerable movement, then build whole-body capacity.",
     "programIntro": "No single exercise type is superior for everyone. Begin with the lower dose and a range that feels acceptable. The aim is not to hold one perfect posture or brace the abdomen all day. Build the movements and activities that help you function with confidence.",
@@ -1621,12 +1630,12 @@
     "conditionName": "Hip osteoarthritis",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "x-O-m_WCtWw",
       "title": "Doctor of Physical Therapy Answers Your 10 Most Common Questions About Hip Osteoarthritis",
-      "description": "The embedded chapter explains why activity is usually appropriate and demonstrates scalable mobility, strength, and aerobic exercise options for hip osteoarthritis.",
-      "caution": "The selected chapter ends before the video's supplement and injection discussion. Average hip-specific pain and function gains from exercise are modest and variable, so use this plan to build capacity rather than expecting a cure. Do not force a sharp groin pinch or exercise through a new limp.",
+      "description": "The embedded chapter explains why exercise is recommended for hip osteoarthritis, names aerobic options such as cycling, swimming, and walking, and shows or describes scalable chair squat, step-up, split-squat, bridge, and side-hip strengthening options.",
+      "caution": "The selected chapter ends before the video's supplement and injection discussion. It does not demonstrate this page's heel slide or other gentle range-of-motion exercises, so use the written instructions for those. Average hip-specific pain and function gains from exercise are modest and variable, so use this plan to build capacity rather than expecting a cure. Do not force a sharp groin pinch or exercise through a new limp.",
       "startSeconds": 299,
       "endSeconds": 594,
       "related": {
@@ -1759,7 +1768,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "7D50I7sdlXg",
       "title": "Hamstring Strain Rehab & Exercises (Strength | Running | Return to Sport)",
@@ -1790,14 +1799,14 @@
       { "strong": "Pain-free sprinting", "span": "before unrestricted sport" }
     ],
     "fitIntro": "This program is intended for athletes who have already been evaluated and told a grade I or II hamstring muscle or myotendinous strain is the likely diagnosis. It is not a self-diagnosis tool and does not cover proximal hamstring tendinopathy, a tendon avulsion, a complete tear, or postoperative rehabilitation.",
-    "fit": "Sudden, localized posterior-thigh pain while sprinting, accelerating, kicking, jumping, or being forced into hip flexion with the knee extended, with pain during resisted knee flexion, hip extension, or gentle hamstring lengthening and temporary loss of running or sport function.",
-    "assessFirst": "A loud pop with immediate disabling buttock or thigh pain; extensive or rapidly spreading bruising; marked weakness, buckling, a palpable defect, or inability to walk; pain centered at the sit bone with sciatic-type symptoms; an adolescent with focal sit-bone pain after sprinting, kicking, or forced stretching; gradual deep-buttock pain worsened by sitting; back pain or radiating symptoms below the knee; direct-impact injury; recurrent strain; anticoagulant use; or failure to improve.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, coughing blood, fainting, or a newly cold, pale, or numb leg. Seek emergency assessment for rapidly escalating thigh pain with tense swelling, numbness, or weakness. Seek same-day sports medicine or orthopedic assessment for a pop followed by inability to walk or use the leg, major weakness or buckling, a palpable gap, extensive rapidly increasing bruising or swelling, proximal buttock pain with sciatic symptoms, or focal sit-bone pain in an adolescent. New one-sided calf or whole-leg swelling, warmth, or redness also requires urgent assessment.",
+    "fit": "Sudden, localized posterior-thigh pain while sprinting, accelerating, kicking, jumping, or being forced into hip flexion with the knee extended (a forced split, slip, or high kick; injuries of this type near the sit bone need an examination to exclude a proximal tendon injury and often recover more slowly), with pain during resisted knee flexion, hip extension, or gentle hamstring lengthening and temporary loss of running or sport function.",
+    "assessFirst": "A loud pop with immediate disabling buttock or thigh pain; extensive or rapidly spreading bruising; marked weakness, buckling, a palpable defect, or inability to walk; pain or tenderness centered at or just below the sit bone, with or without sciatic-type symptoms, especially after a forced split, slip, or high kick with the knee straight; new difficulty sitting on that side; an adolescent with focal sit-bone pain after sprinting, kicking, or forced stretching; gradual deep-buttock pain worsened by sitting; back pain or radiating symptoms below the knee; direct-impact injury; recurrent strain; anticoagulant use; or failure to improve.",
+    "redFlags": "Call 911 for chest pain, trouble breathing, coughing blood, fainting, or a newly cold, pale, or numb leg. Seek emergency assessment for rapidly escalating thigh pain with tense swelling, numbness, or weakness. Seek same-day sports medicine or orthopedic assessment for a pop followed by inability to walk or use the leg, major weakness or buckling, a palpable gap, extensive rapidly increasing bruising or swelling, proximal buttock pain with sciatic symptoms, or focal sit-bone pain in an adolescent. Sit-bone pain after a forced split or slip also needs same-day assessment when there is a palpable gap, marked bruising, or weakness, with or without sciatic-type symptoms. New one-sided calf or whole-leg swelling, warmth, or redness also requires urgent assessment.",
     "programHeading": "Restore strength through range, then rebuild speed and sport workload.",
     "programIntro": "The exact sequence and dose should be individualized. Start with controlled contractions and normal walking, then progress resistance and range before high-speed work. Mild discomfort may be acceptable during selected strength exercises, but sprinting and return-to-sport testing should be pain-free.",
     "frequency": "Strength 2 to 3 nonconsecutive days per week; low-load isometrics may be used daily early; running on nonconsecutive days initially",
     "equipment": "Mat, stable chair or counter, smooth floor with sliders or towels, optional backpack or weights, safe flat running area",
-    "checkpoint": "Review walking and loading at 1 to 2 weeks; reassess before running above 80 percent effort",
+    "checkpoint": "Review walking and loading at 1 to 2 weeks; reassess before running above about 70 to 80 percent of maximum speed if formal testing is unavailable",
     "goal": "Pain-free maximal running and sport-specific workload with restored longer-length strength",
     "exercises": [
       {
@@ -1899,12 +1908,12 @@
     "conditionName": "Plantar fasciopathy, commonly called plantar fasciitis, a common cause of plantar heel pain",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "5D86b45yJzU",
       "title": "Plantar Fasciitis (Education | Myths | Stretching & Strengthening Exercises)",
       "description": "The embedded chapter reviews activity modification, symptom monitoring, footwear, plantar-fascia stretching, and progressive strength options.",
-      "caution": "Use a manageable stretch-led or strength-led plan rather than assuming every exercise is required. Heavy heel raises are not uniquely proven to be superior. Remove the rolled towel, reduce range, or use seated or bilateral loading if the toe position aggravates the fascia, great toe, or Achilles tendon.",
+      "caution": "Use a manageable stretch-led or strength-led plan rather than assuming every exercise is required. The video says you get to decide what tolerable pain means during exercise. On this page, about 0 to 3 out of 10 is the target, and 4 to 5 means reduce the dose. Heavy heel raises are not uniquely proven to be superior. Remove the rolled towel, reduce range, or use seated or bilateral loading if the toe position aggravates the fascia, great toe, or Achilles tendon.",
       "startSeconds": 203,
       "endSeconds": 669
     },
@@ -1996,12 +2005,13 @@
     ],
     "evaluation": "Seek emergency care now for a cold, pale, blue, or newly numb foot. Seek same-day urgent assessment for rapidly worsening neurologic symptoms or other same-day warning signs above. Arrange earlier clinician reassessment for other worsening, atypical, or ongoing neurologic symptoms. If symptoms are not improving at four to six weeks, review the diagnosis, activity load, technique, dose, footwear, and adherence. Schedule a clinician reassessment after eight to twelve weeks if a consistent program has not helped. Full recovery often takes longer than twelve weeks, with improvement continuing over several months.",
     "faqs": [
-      { "q": "Do I need every exercise?", "a": "No. Guidelines support plantar-fascia and calf stretching and foot-and-ankle resistance exercise, but evidence about the best combination and dose remains limited. Start with the smallest plan you can follow consistently and add only what is useful." },
+      { "q": "Do I need every exercise?", "a": "No. Guidelines support plantar-fascia and calf stretching and foot-and-ankle resistance exercise, but evidence about the best combination and dose remains limited. In a 2024 trial of 200 people, adding a standardized exercise program to advice and custom foot orthoses did not further reduce heel pain at 6 months. Start with the smallest plan you can follow consistently and add only what is useful." },
       { "q": "Must exercise be pain-free?", "a": "No. Tolerable discomfort can be acceptable when it settles and the next morning is not worse. Sharp, tearing, or neurologic pain is not acceptable." },
       { "q": "Do I need an X-ray or MRI?", "a": "Usually not for a classic presentation. Heel spurs and plantar-fascia changes can occur without pain. Imaging is more useful when symptoms are atypical, the diagnosis remains uncertain, or the result would change management." },
       { "q": "Should I stop walking or running?", "a": "Usually reduce sudden spikes rather than stop everything. Rebuild standing, walking, running, and impact according to symptoms and the next-morning response." },
       { "q": "What shoes should I wear?", "a": "Use comfortable footwear that reduces symptoms and avoid abrupt transitions. Evidence does not support one universal shoe style." },
       { "q": "Do orthotics cure plantar fasciitis?", "a": "No. Orthoses may help as an adjunct for some people, but they should not be the only treatment." },
+      { "q": "Does taping help?", "a": "Arch taping, such as low-Dye or antipronation taping, can reduce heel pain, including first-step pain, in the short term and can be combined with this program. A clinician or physical therapist can show you how to apply it. Remove it if the skin becomes irritated." },
       { "q": "Would a night splint help?", "a": "A one- to three-month trial can be considered when first-step morning pain remains prominent despite the exercise and load-management plan." }
     ],
     "sources": [
@@ -2009,7 +2019,7 @@
       { "href": "https://richtlijnendatabase.nl/richtlijn/fasciopathie_plantaris/oefentherapie_-_fasciopathie_plantaris.html", "label": "Dutch Multidisciplinary Guideline: Exercise for Plantar Fasciopathy, 2026" },
       { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/", "label": "Best Practice Guide for Plantar Heel Pain, 2021" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/12851352/", "label": "Plantar-Fascia-Specific Stretching Randomized Trial" },
-      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347971/", "label": "Standardized Exercise Add-On Randomized Trial, 2024" },
+      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347971/", "label": "Heide et al.: Exercise Added to Advice and Custom Orthoses Did Not Further Reduce Heel Pain at 6 Months, 2024" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/25145882/", "label": "High-Load Strength Training Versus Stretching Randomized Trial, 2015" }
     ],
     "related": [
@@ -2027,12 +2037,12 @@
     "conditionName": "Meniscus tear",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "Rr0g_b8Neq4",
       "title": "Meniscus Tear Rehab & Exercises (Stretching | Strength | Plyometrics)",
       "description": "The exercise chapter shows a broad progression from motion and strength to balance and later impact options for nonoperative meniscus rehabilitation.",
-      "caution": "This is not a postoperative protocol. Later jumping options are not part of this starter plan and should not override tear-specific restrictions, surgical advice, or clinician clearance.",
+      "caution": "This is not a postoperative protocol. The video's range-of-motion and squat sections go further than this starter plan: it adds weight to the heel prop, uses a strap or kneeling rock-backs to push knee bending, and starts squats at parallel or deeper. Here, let the knee straighten and bend without forcing, keep squats and kneeling in a comfortable, shallower range until the knee stays quiet the next morning, use this page's dose and schedule, and get assessed for any hard block to straightening. Later jumping options are not part of this starter plan and should not override tear-specific restrictions, surgical advice, or clinician clearance.",
       "startSeconds": 285,
       "endSeconds": 1093
     },
@@ -2163,7 +2173,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "sKZcTjlxk-Q",
       "title": "How To Return Back To Sport After An Injury (ACL, Meniscus, MCL, Ankle Sprain)",
@@ -2349,7 +2359,11 @@
       },
       {
         "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7384471/",
-        "label": "Limitations of Limb Symmetry Index for Return-to-Sport Decisions"
+        "label": "Normative Hop-Test Data and Individualized Limb Symmetry Targets, 2020"
+      },
+      {
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5483854/",
+        "label": "Limb Symmetry Indexes Can Overestimate Knee Function After ACL Reconstruction, 2017"
       },
       {
         "href": "https://pubmed.ncbi.nlm.nih.gov/27226389/",
@@ -2508,14 +2522,14 @@
     "conditionName": "Peroneal tendinopathy",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "0fsR5-oqcVU",
       "title": "Peroneal Tendinopathy / Tendinitis: Causes & Treatment (Education | Strengthening | Stretching)",
       "description": "The embedded chapter explains load modification and progressive ankle, calf, balance, and whole-leg strengthening for nontraumatic peroneal tendon pain.",
       "caution": "This video addresses nontraumatic peroneal tendinopathy. It does not replace evaluation after an acute injury or when there is snapping, tendon displacement, repeated giving way, marked weakness, or focal bone pain.",
       "startSeconds": 234,
-      "endSeconds": 728
+      "endSeconds": 729
     },
     "metaDescription": "Printable peroneal tendinopathy exercises for outer ankle pain, with eversion strength, heel raises, balance, symptom rules, and graded activity.",
     "breadcrumb": "Peroneal tendinopathy exercises",
@@ -2534,7 +2548,7 @@
       { "strong": "2 to 3 days", "span": "of strength work each week" },
       { "strong": "6 weeks", "span": "to look for an improving trend" }
     ],
-    "fitIntro": "Use this plan only after a clinician has established or strongly suspected peroneal tendinopathy. Lateral ankle pain can also come from bone, cartilage, ligaments, nerves, the subtalar joint, a tendon tear, or tendon instability.",
+    "fitIntro": "Use this plan only after a clinician has established or strongly suspected peroneal tendinopathy. Lateral ankle pain can also come from bone, cartilage, ligaments, nerves, the subtalar joint, a tendon tear, or tendon instability. This plan is written for adults. Children and teens with ankle or foot pain should be evaluated for growth-related and developmental causes first.",
     "fit": "Gradual outer ankle or lateral foot pain linked to walking, running, hills, uneven ground, or a recent training increase, with tenderness along the tendons behind the outer ankle and symptoms reproduced by turning the foot outward against resistance.",
     "assessFirst": "A recent inversion injury or high-force event, inability to take four steps, focal bone tenderness at the outer ankle or base of the fifth metatarsal, marked bruising or swelling, a pop followed by weakness, snapping behind the outer ankle, recurrent giving way, a slow-to-recover ankle sprain, burning, numbness, foot drop, or unexplained rest or night pain.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for inability to bear weight after trauma, visible deformity, rapidly increasing swelling, a hot red swollen ankle or foot with or without fever, a wound with spreading redness, or severe unrelenting pain. Arrange prompt assessment for a new pop with weakness, repeated snapping or tendon displacement, recurrent giving way, new numbness or foot drop, focal bone pain, or progressive rest or night pain.",
@@ -2633,14 +2647,14 @@
     "conditionName": "Tibialis posterior tendinopathy",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "NKeQHV85QLc",
       "title": "Tibialis Posterior Tendinopathy | Tendinitis | Dysfunction | Pain (Exercises, Rehab, Strengthening)",
       "description": "The embedded chapter explains activity adjustment, supportive options, and progressive foot, calf, balance, and whole-leg exercise for tibialis posterior tendon pain.",
       "caution": "New arch collapse, inability to perform a heel raise, acute trauma, marked swelling, or suspected progressive collapsing foot deformity requires examination rather than unsupervised progression.",
       "startSeconds": 236,
-      "endSeconds": 1037
+      "endSeconds": 1045
     },
     "metaDescription": "Printable posterior tibial tendon pain exercises, with arch support guidance, heel raises, balance, symptom rules, and warnings for progressive foot collapse.",
     "breadcrumb": "Tibialis posterior tendinopathy exercises",
@@ -2659,7 +2673,7 @@
       { "strong": "2 to 3 days", "span": "of strength work each week" },
       { "strong": "8 to 12 weeks", "span": "for a progressive loading trial" }
     ],
-    "fitIntro": "This clinician-evaluated, early-stage starter plan is not a self-diagnosis tool and is not stand-alone treatment for progressive collapsing foot deformity. A new change in arch shape or heel alignment, inability to perform a single-leg heel raise, or increasing weakness should be assessed before exercise is advanced.",
+    "fitIntro": "This clinician-evaluated, early-stage starter plan is not a self-diagnosis tool and is not stand-alone treatment for progressive collapsing foot deformity. A new change in arch shape or heel alignment, inability to perform a single-leg heel raise, or increasing weakness should be assessed before exercise is advanced. This plan is written for adults. Children and teens with ankle or arch pain should be evaluated for growth-related and developmental causes first.",
     "fit": "Load-related pain or tenderness behind the inner ankle bone and into the arch, often worse with prolonged walking, running, hills, stairs, or heel raises, with preserved or only mildly reduced push-off and no progressive deformity.",
     "assessFirst": "Recent trauma or a pop, inability to perform a single-leg heel raise, clear loss of heel-rise height or endurance, new or increasing arch flattening, the heel drifting outward, the forefoot turning outward, rigid deformity, lateral ankle impingement pain, marked swelling, inability to walk normally, focal navicular bone tenderness, pain with hopping after a training increase, burning, numbness, or a hot swollen foot in diabetes or neuropathy.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for inability to bear weight after trauma, visible or rapidly progressive deformity, a hot red markedly swollen foot with or without fever, especially with diabetes or reduced sensation, a wound with spreading redness, or severe unrelenting pain. Arrange prompt evaluation for a pop with sudden loss of push-off, new arch collapse, inability to perform a heel raise, rapidly increasing weakness, focal navicular bone pain, new numbness, or progressive rest or night pain.",
@@ -2760,7 +2774,7 @@
     "conditionName": "Thumb carpometacarpal osteoarthritis",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": null,
     "metaDescription": "Printable thumb CMC osteoarthritis exercises and brace guidance, with joint protection, gentle strength, symptom rules, and clear progression.",
     "breadcrumb": "Thumb CMC osteoarthritis",
@@ -2776,7 +2790,7 @@
     ],
     "proof": [
       { "strong": "5 movements", "span": "mobility, thumb control, and useful pinch" },
-      { "strong": "3 days", "span": "of light strength work each week" },
+      { "strong": "2 to 3 days", "span": "of light strength work each week" },
       { "strong": "6 to 8 weeks", "span": "to assess function and symptom change" }
     ],
     "fitIntro": "This program is for adults who have been evaluated and told that thumb CMC osteoarthritis is the likely source of their symptoms. It is not a self-diagnosis tool or a postoperative protocol.",
@@ -2784,7 +2798,7 @@
     "assessFirst": "An uncertain diagnosis, symptoms after a fall or collision, a thumb that catches, locks, dislocates, or repeatedly gives way, numbness, tingling, progressive weakness, pain mainly along the thumb side of the wrist rather than at the thumb base, several persistently swollen joints, prolonged morning stiffness, recent hand surgery, injection, or fracture, or severe unexplained rest or night pain.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day care for a rapidly worsening hot, red, or markedly swollen joint, fever, a wound near the joint, new deformity after trauma, or inability to use the hand after injury. Remove a brace immediately if it causes numbness or color change. Seek emergency care now if the hand or fingers remain cold, pale, or blue, or if you develop sudden severe pain or a new inability to move the fingers. Contact a clinician now for same-day assessment of numbness or weakness that persists after removing the brace. Do not use the brace again until its fit and symptoms have been assessed.",
     "programHeading": "Support the joint. Train the hand. Protect function.",
-    "programIntro": "First-CMC orthoses are strongly recommended in the American College of Rheumatology guideline. Exercise evidence is more mixed and benefits are generally modest, so this plan combines comfortable movement and low-load strength with joint protection and an optional orthosis rather than presenting exercise as a cure.",
+    "programIntro": "The American College of Rheumatology's 2026 guideline update conditionally recommends hand orthoses for thumb-base (first-CMC) osteoarthritis and hand exercise for hand osteoarthritis, both based on low-certainty evidence. Its 2019 guideline, written with the Arthritis Foundation, had strongly recommended first-CMC orthoses, and the 2018 EULAR recommendations also advise considering an orthosis. Benefits of either are usually modest, so this plan combines comfortable movement and low-load strength with joint protection and an optional orthosis rather than presenting exercise as a cure.",
     "frequency": "Mobility most days; strengthening 2 to 3 days per week",
     "equipment": "Table, optional light elastic loop, soft sponge or putty, and a well-fitting thumb CMC orthosis if helpful",
     "checkpoint": "Review function and symptoms after 6 to 8 weeks",
@@ -2859,7 +2873,8 @@
       { "q": "When would a hand therapist help?", "a": "A hand therapist can fit or fabricate an orthosis, distinguish thumb CMC pain from nearby tendon or nerve problems, and adapt the program for deformity, instability, work, music, sport, or high-demand hand use." }
     ],
     "sources": [
-      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11488261/", "label": "ACR and Arthritis Foundation Osteoarthritis Guideline" },
+      { "href": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf", "label": "American College of Rheumatology: 2026 Update of the Osteoarthritis Recommendations (summary)" },
+      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11488261/", "label": "American College of Rheumatology and Arthritis Foundation Guideline for Osteoarthritis, 2019" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/30154087/", "label": "2018 EULAR Hand Osteoarthritis Recommendations" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/41138847/", "label": "Exercise Therapy Plus Orthosis Versus Orthosis Alone Randomized Trial, 2026" },
       { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11049805/", "label": "Exercise-Based Interventions for Thumb CMC Osteoarthritis: Systematic Review, 2024" },
@@ -3003,7 +3018,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "ga_OAPf6IOI",
       "title": "How to Rehab a Sprained Ankle (Start to Finish)",
@@ -3027,7 +3042,7 @@
       { "strong": "5 PAASS domains", "span": "reviewed before full return" },
       { "strong": "Full practice", "span": "before unrestricted competition" }
     ],
-    "fitIntro": "This advanced program is for an athlete with an evaluated, uncomplicated lateral ankle sprain who has completed the starter plan or comparable rehabilitation. Its entry markers are practical gates, not validated clearance thresholds.",
+    "fitIntro": "This advanced program is for an athlete with an evaluated, uncomplicated lateral ankle sprain who has completed the starter plan or comparable rehabilitation. Its entry markers are practical gates, not validated clearance thresholds. It is written for skeletally mature athletes. Children and teens need individualized clearance from their clinician before the hopping and cutting progressions.",
     "fit": "Walking and stairs are nearly normal, swelling is stable or decreasing, functional ankle motion is comfortable, and band eversion, heel raises, single-leg balance, and small hop-and-hold drills are controlled.",
     "assessFirst": "Pain above the ankle, focal bone or midfoot pain, locking, tendon snapping, repeated giving way, substantial swelling, an uncertain diagnosis, suspected fracture, syndesmotic or high-ankle injury, Achilles or peroneal tendon injury, osteochondral injury, major midfoot injury, neurologic symptoms, or postoperative rehabilitation.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek immediate emergency evaluation for a newly cold, pale, blue, or numb foot. Seek same-day urgent assessment for deformity, inability to bear weight, a new pop with loss of push-off, severe or rapidly increasing swelling, sharp bony pain after a new injury, or new one-sided calf swelling, warmth, or redness, particularly after immobilization.",
@@ -3117,7 +3132,7 @@
     "sources": [
       { "href": "https://www.orthopt.org/uploads/content_files/files/jospt.2021.0302.pdf", "label": "JOSPT Clinical Practice Guideline: Lateral Ankle Ligament Sprains, 2021" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/34158354/", "label": "PAASS Return-to-Sport Consensus for Acute Lateral Ankle Sprain" },
-      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10920508/", "label": "Ankle-GO and Two-Year Risk of Recurrent Sprain" },
+      { "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10920508/", "label": "Ankle-GO and Two-Year Risk of Recurrent Sprain, 2024" },
       { "href": "https://www.bmj.com/content/339/bmj.b2684", "label": "Home Proprioceptive Training and Ankle-Sprain Recurrence" }
     ],
     "related": [
@@ -3142,7 +3157,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "K3HxB6rAeDo",
       "title": "Patellofemoral Pain | Chondromalacia Patellae | Runner’s Knee (Education | Myths | Exercises)",
@@ -3166,10 +3181,10 @@
       { "strong": "One variable", "span": "progressed at a time" },
       { "strong": "Full practice", "span": "before unrestricted competition" }
     ],
-    "fitIntro": "This program is for a runner or jumping athlete who has been evaluated and told patellofemoral pain is the likely diagnosis, has controlled the starter exercises, and is ready for higher knee and sport demand.",
+    "fitIntro": "This program is for a runner or jumping athlete who has been evaluated and told patellofemoral pain is the likely diagnosis, has controlled the starter exercises, and is ready for higher knee and sport demand. It is written for skeletally mature athletes. For a child or teen who is still growing, the evaluation should have included the hip and the growth centers at the bump below the kneecap and at its lower tip, and the treating clinician should confirm that this progression is appropriate.",
     "fit": "Walking and ordinary stairs are tolerable, functional knee motion is present without meaningful swelling, starter squats and step-downs are controlled, and symptoms return to baseline by the next morning.",
-    "assessFirst": "Acute trauma, meaningful swelling or effusion, true locking, recurrent kneecap dislocation or instability, focal patellar-tendon or tibial-tubercle pain, focal bone pain, growth-center pain, a symptomatic cartilage or meniscus injury, loss of motion, or postoperative rehabilitation.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a kneecap dislocation, rapid traumatic swelling, inability to bear weight, true locking or inability to straighten the knee, or a new painful, hot, red, or swollen joint with or without fever.",
+    "assessFirst": "Acute trauma, meaningful swelling or effusion, true locking, recurrent kneecap dislocation or instability, focal patellar-tendon or tibial-tubercle pain, focal bone pain, a symptomatic cartilage or meniscus injury, loss of motion, or postoperative rehabilitation. In a growing athlete, also get assessed first for pain at the bump below the kneecap (Osgood-Schlatter disease) or at its lower tip (Sinding-Larsen-Johansson disease), a limp, or hip, groin, or thigh pain.",
+    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a kneecap dislocation, rapid traumatic swelling, inability to bear weight, true locking or inability to straighten the knee, or a new painful, hot, red, or swollen joint with or without fever. In a child or teen, a new limp, or hip, groin, thigh, or knee pain with a limp, trouble walking, or pain or stiffness when the hip is turned, can come from a slipped hip growth plate (slipped capital femoral epiphysis). Stop running and jumping, limit walking on that leg, and arrange same-day assessment. A firm lump or swelling over a bone, constant pain at rest (not just aching after long sitting), pain that wakes you at night, or pain that keeps worsening instead of following the expected pattern needs prompt evaluation, usually starting with an X-ray.",
     "programHeading": "Build strength first, then layer running and impact.",
     "programIntro": "Knee-targeted exercise remains central. Add hip-targeted work when it matches symptoms, impairments, preferences, or tolerance. Running, landing, and jumping are graded exposures, not extra conditioning added on top of an already excessive workload. These doses are conservative practical examples rather than a validated universal patellofemoral-pain return-to-running protocol.",
     "frequency": "Strength 2 to 3 days weekly; running and impact every other day initially",
@@ -3229,7 +3244,7 @@
     "responseIntro": "A randomized trial of runners with patellofemoral pain used pain at 2 out of 10 or less during running, return to the pre-run level within an hour, and no increase the next morning. These trial monitoring rules are not validated universal clearance thresholds. Strength and impact should remain mild enough that movement stays normal.",
     "green": "No more than mild symptoms, normal running or landing mechanics, no swelling, and pain returns to the usual baseline within an hour and remains stable the next morning.",
     "yellow": "Pain builds, stride or landing changes, symptoms fail to settle, or stairs and squatting are worse the next morning. Reduce range, load, run time, contacts, speed, or total weekly exposure.",
-    "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek assessment for rapid swelling, true locking, inability to straighten the knee, recurrent kneecap instability, inability to bear weight, focal bone pain, or a new painful, hot, red, or swollen joint with or without fever. Seek same-day urgent assessment for a kneecap dislocation, rapid traumatic swelling, inability to bear weight, true locking or inability to straighten the knee, or a new painful, hot, red, or swollen joint with or without fever.",
+    "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek assessment for rapid swelling, true locking, inability to straighten the knee, recurrent kneecap instability, inability to bear weight, focal bone pain, or a new painful, hot, red, or swollen joint with or without fever. Seek same-day urgent assessment for a kneecap dislocation, rapid traumatic swelling, inability to bear weight, true locking or inability to straighten the knee, or a new painful, hot, red, or swollen joint with or without fever. In a child or teen, a new limp, or hip, groin, thigh, or knee pain with a limp, trouble walking, or pain or stiffness when the hip is turned, needs same-day assessment for a slipped hip growth plate. Arrange prompt evaluation for a firm lump or swelling over a bone, constant pain at rest, or pain that wakes you at night.",
     "progression": [
       { "title": "Stage 1: earn the higher-load phase", "text": "Build loaded bilateral and single-leg strength with full functional motion, no meaningful swelling, and a stable next-morning response." },
       { "title": "Stage 2: restore easy running", "text": "Use flat run-walk intervals every other day. Build easy duration before frequency, then add hills or speed one variable at a time." },
@@ -3276,7 +3291,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-11-29",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
@@ -3300,7 +3315,7 @@
       { "strong": "36 to 72 hours", "span": "often used after higher tendon-load sessions" },
       { "strong": "Next morning", "span": "checked before progressing" }
     ],
-    "fitIntro": "This advanced program is for an athlete with a clinically established midportion Achilles tendinopathy who has completed the starter loading phase. It is not for insertional symptoms without modification, a suspected rupture, or postoperative recovery.",
+    "fitIntro": "This advanced program is for an athlete with a clinically established midportion Achilles tendinopathy who has completed the starter loading phase. It is not for insertional symptoms without modification, a suspected rupture, or postoperative recovery. It is written for skeletally mature athletes. In a child or young teen, heel pain is more often irritation of the heel growth plate (calcaneal apophysitis, or Sever disease), which this page does not cover.",
     "fit": "Walking pain is minimal, morning symptoms are stable from week to week, repeated straight-knee and bent-knee single-leg heel raises are controlled, and basic two-leg pogo work is tolerated without a next-morning flare.",
     "assessFirst": "Pain directly at the heel attachment, sudden injury, suspected partial or complete rupture, substantial calf swelling, recent surgery, new weakness or loss of push-off, or systemic inflammatory or metabolic contributors. Stop tendon-loading exercise for new tendon pain, swelling, or weakness during fluoroquinolone treatment or in the months afterward. Fluoroquinolone medication guides direct patients to stop the medicine at the first tendon symptoms and obtain prompt medical guidance; contact the prescribing clinician immediately during treatment. If symptoms begin after the course has ended, seek prompt assessment. Do not resume high-load work until assessed.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf warmth or swelling, a sudden pop, new bruising, a palpable gap, substantial acute swelling, or inability to push off or perform a heel raise.",
@@ -3363,7 +3378,7 @@
     "responseIntro": "A published pain-monitoring model used a ceiling of 5 out of 10 during, after, and the next morning; this was not an ideal pain target or a return-to-sport test. For this self-guided plan, keep symptoms tolerable and movement controlled. Check symptoms and function the next morning and again over 24 to 72 hours after a demanding session. Next-morning worsening means do not increase the next exposure; recovery time is not permission to progress through a flare.",
     "green": "Activity pain remains tolerable, heel height and mechanics stay controlled, and next-morning pain, stiffness, and function remain at the usual baseline. After a demanding session, also check the delayed 24- to 72-hour response. Increase the next exposure only when symptoms and function are at the usual baseline and are not worsening from week to week.",
     "yellow": "Morning pain or stiffness increases, the delayed 24- to 72-hour response worsens, heel-rise height or rebound quality falls, or running plus strength creates a cumulative flare. Do not increase the next exposure. Allow recovery and repeat or reduce the previous dose; reduce total contacts, external load, running, or court exposure rather than changing everything at once. Progress only once symptoms and function have returned to the usual baseline.",
-    "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek same-day urgent assessment for a sudden pop, new bruising, a palpable gap, loss of push-off, inability to heel raise, substantial acute swelling, or new one-sided calf warmth or swelling.",
+    "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek same-day urgent assessment for a sudden pop or the feeling of being kicked at the back of the ankle, new bruising, a gap in the tendon, loss of push-off, a new inability to do a single-leg heel raise on the painful side, substantial acute swelling, or new one-sided calf warmth or swelling. Being able to walk or point your foot does not rule out a rupture.",
     "progression": [
       { "title": "Stage 1: establish heavy calf capacity", "text": "Progress straight-knee and bent-knee loading while walking and morning symptoms remain stable. External load should rise without loss of heel height." },
       { "title": "Stage 2: restore faster force", "text": "Add fast calf raises, then low bilateral and unilateral contacts. Allow 36 to 72 hours after higher tendon-load sessions when needed for recovery." },
