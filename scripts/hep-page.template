@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
     <title>{{SEO_TITLE}} | Jeremy Swisher, MD</title>
     <meta name="description" content="{{META_DESCRIPTION}}">
 {{#REVIEWED}}
@@ -119,7 +120,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true" data-icon="verified"></span>
                 <div>
                     <p><strong>Written and clinically reviewed by Jeremy Swisher, MD</strong></p>
-                    <p>Board-certified primary care sports medicine physician. Reviewed {{REVIEWED_DATE}}.</p>
+                    <p>Primary care sports medicine physician. Board-certified in Family Medicine and Sports Medicine by the American Board of Family Medicine. Reviewed {{REVIEWED_DATE}}.</p>
                 </div>
                 <a href="https://www.uclahealth.org/providers/jeremy-swisher" target="_blank" rel="noopener noreferrer">View official UCLA profile<span class="sr-only"> (opens in a new tab)</span></a>
             </div>

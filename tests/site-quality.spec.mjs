@@ -48,7 +48,7 @@ test('homepage publication totals, disclosure, and filters stay synchronized', a
   const otherCount = await page.locator('#other .pub-card').count();
   const total = peerReviewedCount + bookChapterCount + otherCount;
 
-  await expect(page.getByText(`${peerReviewedCount} Peer-Reviewed Works`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${peerReviewedCount} Peer-Reviewed Articles & Abstracts`, { exact: true })).toBeVisible();
   await expect(disclosure).toHaveText(`Browse All ${total} Scholarly Works`);
   await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
   await expect(fullList).toBeHidden();

@@ -689,7 +689,7 @@ const publicationCounts = [...publicationPanel.matchAll(
 const publicationCardCount = (publicationPanel.match(/<(?:article|div) class="pub-card">/g) || []).length;
 const publicationFilterTotal = publicationCounts.reduce((total, value) => total + value, 0);
 const homepagePeerReviewedCount = Number(
-    /<span>(\d+) Peer-Reviewed Works<\/span>/i.exec(homePage)?.[1] || 0
+    /<span>(\d+) Peer-Reviewed (?:Works|Articles &amp; Abstracts)<\/span>/i.exec(homePage)?.[1] || 0
 );
 const homepagePublicationToggleCount = Number(
     /id="pubToggleBtn"[^>]*>Browse All (\d+) Scholarly Works<\/button>/i.exec(homePage)?.[1] || 0
