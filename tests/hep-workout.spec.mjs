@@ -253,6 +253,42 @@ test('summary prints the latest six sessions and takes set details from the newe
   await expect(session(page).locator('[data-hep-print-summary]')).toBeEnabled();
 });
 
+test('backfilled sessions use the workout date in history, the latest six and the next exercise', async ({ context, page, baseURL }) => {
+  await localOnly(context, baseURL);
+  const backfill = { ...recordedWorkout('backfill', 'Earlier workout', 90), date: '2026-10-01' };
+  const recent = { ...recordedWorkout('recent', 'Most recent workout', 70), date: '2026-10-07' };
+  const records = [
+    backfill,
+    { ...legacyRecord('same-day-later', 'Later entry on the same day', 80), date: '2026-10-07' },
+    recent,
+    ...['06', '05', '04', '03'].map(day => ({ ...legacyRecord('day-' + day), date: '2026-10-' + day })),
+  ];
+  await seed(context, records);
+  await visit(page);
+  await openLog(page);
+  const entries = session(page).locator('[data-hep-entry]');
+  await expect(entries.first()).toHaveAttribute('data-hep-entry', 'same-day-later');
+  await expect(entries.nth(1)).toHaveAttribute('data-hep-entry', 'recent');
+  await expect(entries.last()).toHaveAttribute('data-hep-entry', 'backfill');
+
+  await page.evaluate(() => {
+    window.print = () => {
+      const report = document.querySelector('.hep-summary-printout');
+      window.printedDates = [...report.querySelectorAll('tbody th')].map(cell => cell.textContent);
+      window.printedSets = report.querySelector('.hep-workout-record').textContent;
+      window.dispatchEvent(new Event('afterprint'));
+    };
+  });
+  await session(page).locator('[data-hep-print-summary]').click();
+  const print = await page.evaluate(() => ({ dates: window.printedDates, sets: window.printedSets }));
+  expect(print.dates).toEqual(['7', '7', '6', '5', '4', '3'].map(day => 'Oct ' + day + ', 2026'));
+  expect(print.sets).toContain('Most recent workout');
+  expect(print.sets).not.toContain('Earlier workout');
+  await start(page);
+  await recordLoads(page);
+  await expect(focusView(page).locator('[data-hep-previous-sets]')).toContainText('Most recent workout');
+});
+
 async function clockVisit(context, page, baseURL, program = knee) {
   await localOnly(context, baseURL);
   await page.clock.install({ time: new Date('2026-10-08T12:00:00Z') });

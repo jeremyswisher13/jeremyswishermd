@@ -37,7 +37,7 @@ const expectedPrimaryNavigationTargets = [
     'locations/',
     '#about',
     '#publications',
-    'tel:310-319-1234'
+    'tel:+13103191234'
 ];
 const hepProgramFiles = new Set(hepPrograms.map((program) => program.slug + '/index.html'));
 const expectedPrimaryNavigationCurrent = new Map([
@@ -230,7 +230,7 @@ for (const file of htmlFiles) {
     }
 
     const expectedScriptCacheKey = displayFile === 'home-exercise-programs/index.html'
-        ? '20261127-exercise-results2' : sharedScriptCacheKey;
+        ? '20261201-exercise-results' : sharedScriptCacheKey;
     const sharedScriptReferences = [...html.matchAll(/<script\b[^>]*\bsrc="[^"]*script\.js\?v=([^"]+)"/gi)];
     if (sharedScriptReferences.length !== 1) {
         errors.push(displayFile + ': expected exactly one versioned shared script reference');
@@ -630,19 +630,23 @@ if (
     errors.push('Locations scheduling must tell callers to ask for Jeremy Swisher, MD');
 }
 
-const expectedWestHillsMapHref = 'https://www.google.com/maps/search/?api=1&amp;query=UCLA+Health+West+Hills+Orthopedic+Surgery+and+Sports+Medicine%2C+7230+Medical+Center+Drive%2C+Suite+604%2C+West+Hills%2C+CA+91307';
-for (const [label, page] of [
-    ['Homepage', homePage],
-    ['Locations page', locationsPage]
-]) {
-    const westHillsMapAnchor = /<a\b([^>]*)>(?:Directions to West Hills|Open West Hills in Google Maps)[\s\S]*?<\/a>/i
-        .exec(page)?.[1] || '';
-    const westHillsMapHref = /\bhref="([^"]+)"/i.exec(westHillsMapAnchor)?.[1] || '';
-    if (westHillsMapHref !== expectedWestHillsMapHref) {
-        errors.push(`${label} West Hills directions must point to the explicit 7230 Medical Center Drive address`);
-    }
-    if (/query_place_id=/i.test(westHillsMapHref)) {
-        errors.push(`${label} West Hills directions must not reuse the physician's Westwood Google place ID`);
+// A Directions link should open route planning with the exact clinic and suite.
+// The location cards also offer a place search for visitors exploring the area.
+const clinicMapDestinations = {
+    Westwood: 'UCLA+Health+Westwood+Orthopedics+%26+Sports+Medicine%2C+100+UCLA+Medical+Plaza%2C+Suite+170%2C+Los+Angeles%2C+CA+90095',
+    'West Hills': 'UCLA+Health+West+Hills+Orthopedic+Surgery+and+Sports+Medicine%2C+7230+Medical+Center+Drive%2C+Suite+604%2C+West+Hills%2C+CA+91307'
+};
+for (const [clinic, destination] of Object.entries(clinicMapDestinations)) {
+    for (const [page, linkLabel, mapPath] of [
+        [homePage, `Directions to ${clinic}`, 'dir/?api=1&amp;destination='],
+        [locationsPage, `Open ${clinic} in Google Maps`, 'search/?api=1&amp;query=']
+    ]) {
+        const expectedHref = `https://www.google.com/maps/${mapPath}${destination}`;
+        const anchor = new RegExp('<a\\b([^>]*)>' + linkLabel + '[\\s\\S]*?</a>', 'i').exec(page);
+        const href = /\bhref="([^"]+)"/i.exec(anchor?.[1] || '')?.[1];
+        if (href !== expectedHref) {
+            errors.push(`${linkLabel} must open the correct Google Maps action for the clinic address and suite`);
+        }
     }
 }
 

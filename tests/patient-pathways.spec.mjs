@@ -15,6 +15,9 @@ test('homepage puts consultation routes and named booking guidance before biogra
   await expect(page.locator('.hero-kicker')).toHaveText('Jeremy Swisher, MD | UCLA Sports Medicine');
   await expect(page.locator('.hero-booking-note')).toContainText('Jeremy Swisher, MD');
   await expect(page.locator('.hero-booking-note')).toContainText('Westwood or West Hills');
+  const onlineRequest = /^https:\/\/cloud\.h\.uclahealth\.org\/appointment-request(?:\?|$)/;
+  await expect(page.locator('.hero-booking-note').getByRole('link', { name: /Request on UCLA Health/ }))
+    .toHaveAttribute('href', onlineRequest);
   const featured = page.locator('#expertise .treat-card');
   await expect(featured.nth(0)).toHaveAttribute('href', 'sports-injuries/');
   await expect(featured.nth(1)).toHaveAttribute('href', 'sports-injuries/#return-to-sport');
@@ -26,6 +29,10 @@ test('homepage puts consultation routes and named booking guidance before biogra
   expect(care.y + care.height).toBeLessThanOrEqual(about.y);
   await page.locator('.hero-insurance-link').click();
   await expect(page).toHaveURL(/\/locations\/#insurance$/);
+  await expect(page.locator('#scheduling').getByRole('link', { name: /Request on UCLA Health/ }))
+    .toHaveAttribute('href', onlineRequest);
+  await expect(page.locator('#urgent-care').getByRole('link', { name: /Orthopedic Walk-In Clinic/i }))
+    .toHaveAttribute('href', 'https://www.uclahealth.org/locations/orthopedic-walk-clinic');
   await expect(page.locator('#insurance')).toContainText('A consultation and a procedure are separate coverage questions.');
 });
 
@@ -73,7 +80,7 @@ test('missing nested pages retain root-relative patient navigation', async ({ co
   const hrefs = await page.locator('#navLinks a').evaluateAll(links => links.map(link => link.getAttribute('href')));
   expect(hrefs).toEqual([
     '/#expertise', '/locations/#scheduling', '/home-exercise-programs/',
-    '/locations/', '/#about', '/#publications', 'tel:310-319-1234',
+    '/locations/', '/#about', '/#publications', 'tel:+13103191234',
   ]);
 });
 

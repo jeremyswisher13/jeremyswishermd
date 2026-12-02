@@ -1068,6 +1068,8 @@ if (hasCompleteProgramDiscovery) {
         programSearchInput.focus();
     });
 
+    // History navigation can restore native input values after the script has run.
+    window.addEventListener('pageshow', () => window.setTimeout(updateProgramFilter, 0));
     updateProgramFilter();
     programFilter.hidden = false;
 }
