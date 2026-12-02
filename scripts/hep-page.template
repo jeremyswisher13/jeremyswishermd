@@ -60,7 +60,7 @@
                 <a href="../locations/" class="nav-link">Locations</a>
                 <a href="../#about" class="nav-link">About</a>
                 <a href="../#publications" class="nav-link">Research</a>
-                <a href="tel:310-319-1234" class="nav-appointment" aria-label="Call 310-319-1234 for UCLA Orthopedics">Call 310-319-1234</a>
+                <a href="tel:+13103191234" class="nav-appointment" aria-label="Call 310-319-1234 for UCLA Orthopedics">Call 310-319-1234</a>
             </nav>
         </div>
     </header>
@@ -210,7 +210,7 @@
 {{READY_ITEMS}}
                             </ul>
                         </div>
-                        <div class="clinician-panel"><span class="material-symbols-outlined" aria-hidden="true" data-icon="medical_services"></span><div><h3>When to schedule an evaluation</h3><p>{{EVALUATION}}</p><a href="tel:310-319-1234" class="text-link">Call UCLA Orthopedics at 310-319-1234 <span class="material-symbols-outlined" aria-hidden="true" data-icon="call"></span></a></div></div>
+                        <div class="clinician-panel"><span class="material-symbols-outlined" aria-hidden="true" data-icon="medical_services"></span><div><h3>When to schedule an evaluation</h3><p>{{EVALUATION}}</p><a href="tel:+13103191234" class="text-link">Call UCLA Orthopedics at 310-319-1234 <span class="material-symbols-outlined" aria-hidden="true" data-icon="call"></span></a></div></div>
                     </section>
 
                     <div class="print-only print-program-record">
@@ -242,7 +242,7 @@
                     </section>
 
                     <div class="print-only print-program-footer">
-                        <p><strong>Questions?</strong> Call UCLA Orthopedics at <a href="tel:310-319-1234">310-319-1234</a>.</p>
+                        <p><strong>Questions?</strong> Call UCLA Orthopedics at <a href="tel:+13103191234">310-319-1234</a>.</p>
                         <p><strong>Full guide and references:</strong> <a href="{{CANONICAL}}">{{CANONICAL}}</a></p>
                         <p><strong>{{DATE_LABEL}}:</strong> {{DISPLAY_DATE}}. Independent professional site; not an official UCLA Health website. UCLA Health manages appointments and clinical communication.</p>
 {{VIDEO_PRINT_NOTE}}
@@ -279,7 +279,7 @@
                     <div class="sidebar-panel sidebar-panel-light">
                         <p class="section-label">Not sure of the diagnosis?</p>
                         <p>Call UCLA Orthopedics for an evaluation with Dr. Swisher in Westwood or West Hills.</p>
-                        <a href="tel:310-319-1234" class="sidebar-phone">310-319-1234</a>
+                        <a href="tel:+13103191234" class="sidebar-phone">310-319-1234</a>
                         <a href="../locations/" class="text-link">Compare locations <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
                     </div>
                     <div class="sidebar-panel sidebar-panel-light">
@@ -302,7 +302,7 @@
         <section class="conversion-band no-print" aria-labelledby="conversion-title">
             <div class="landing-shell">
                 <div><p class="section-label">Need a diagnosis or progression plan?</p><h2 id="conversion-title">Start with a focused sports medicine evaluation.</h2><p>Call UCLA Orthopedics for the most direct scheduling path.</p></div>
-                <div class="landing-actions"><a href="tel:310-319-1234" class="btn btn-primary">Call 310-319-1234</a><a href="../locations/" class="btn btn-outline">View Clinic Locations</a><a href="https://cloud.h.uclahealth.org/appointment-request?utm_campaign=enterprise_aq_request-appointment&amp;utm_content=make-an-appointment&amp;utm_medium=landing-page&amp;utm_source=uclah_organic" target="_blank" rel="noopener noreferrer" class="text-link conversion-tertiary-link">Request on UCLA Health<span class="sr-only"> (opens in a new tab)</span></a></div>
+                <div class="landing-actions"><a href="tel:+13103191234" class="btn btn-primary">Call 310-319-1234</a><a href="../locations/" class="btn btn-outline">View Clinic Locations</a><a href="https://cloud.h.uclahealth.org/appointment-request?utm_campaign=enterprise_aq_request-appointment&amp;utm_content=make-an-appointment&amp;utm_medium=landing-page&amp;utm_source=uclah_organic" target="_blank" rel="noopener noreferrer" class="text-link conversion-tertiary-link">Request on UCLA Health<span class="sr-only"> (opens in a new tab)</span></a></div>
             </div>
         </section>
     </main>

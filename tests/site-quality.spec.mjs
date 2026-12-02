@@ -209,6 +209,30 @@ test('phone body-area filters keep the focused choice visible during keyboard na
   await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(28);
 });
 
+test('returning to the exercise library reapplies the restored search and filters', async ({ page }) => {
+  await blockThirdPartyRequests(page);
+  await page.goto('/home-exercise-programs/');
+  const search = page.getByRole('searchbox');
+  const results = page.locator('#program-grid .program-card:visible');
+  await page.locator('label[for="hep-filter-shoulder"]').click();
+  await page.locator('label[for="hep-athlete-only"]').click();
+  await search.fill('throwing');
+  await expect(results).toHaveCount(1);
+  await search.press('Enter');
+  await expect(results.first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/rotator-cuff-return-to-throwing-exercises\/$/);
+  await page.goBack();
+  await expect(search).toHaveValue('throwing');
+  await expect(page.locator('#hep-filter-shoulder')).toBeChecked();
+  await expect(page.locator('#hep-athlete-only')).toBeChecked();
+  await expect(page.locator('[data-program-filter-status]')).toHaveText(
+    'Showing 1 of 8 athlete progressions for shoulder matching your search.',
+  );
+  await expect(results).toHaveCount(1);
+  await expect(page.locator('[data-program-results-jump]')).toHaveText('View 1 matching program');
+});
+
 test('exercise library remains complete without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

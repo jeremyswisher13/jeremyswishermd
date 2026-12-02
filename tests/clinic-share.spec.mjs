@@ -200,6 +200,21 @@ test('copy succeeds locally and clipboard rejection selects the visible manual l
     await expect(page.locator('[data-clinic-status]')).toContainText('The program link is selected');
 });
 
+test('returning to clinic sharing rebuilds the card for the restored selection', async ({ context, page, baseURL }) => {
+    await localOnly(context, baseURL);
+    await page.goto('/share-program/');
+    const select = page.getByLabel('Home exercise program', { exact: true });
+    const program = programs[1];
+    await select.selectOption(program.slug);
+    await page.getByRole('link', { name: 'Browse the full exercise library' }).click();
+    await expect(page).toHaveURL(/\/home-exercise-programs\/$/);
+    await page.goBack();
+    await expect(select).toHaveValue(program.slug);
+    await expect(page.locator('[data-clinic-card]')).toBeVisible();
+    await expect(page.locator('[data-clinic-open]')).toHaveAttribute('href', canonical(program));
+    await expect(page.locator('[data-clinic-qr] svg')).toBeVisible();
+});
+
 test('fragment links only preselect maintained programs and unknown values stay unselected', async ({ context, page, baseURL }) => {
     await localOnly(context, baseURL);
     await page.goto(`/share-program/#program=${programs.at(-1).slug}`);

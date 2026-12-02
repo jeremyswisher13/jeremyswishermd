@@ -79,10 +79,12 @@
         }
     }
 
+    const programUrl = program => program ? `${canonicalOrigin}/${program.slug}/` : '';
+
     function updateProgram() {
         selectionVersion += 1;
         const program = programBySlug.get(select.value);
-        selectedLink = program ? `${canonicalOrigin}/${program.slug}/` : '';
+        selectedLink = programUrl(program);
         linkField.value = selectedLink;
         card.hidden = !program;
         actions.hidden = !program;
@@ -138,7 +140,12 @@
             status.textContent = 'That program link is unavailable. Choose a program from the list.';
         }
     }
-    applyFragment();
+    if (new URLSearchParams(window.location.hash.slice(1)).has('program')) applyFragment();
+    else updateProgram();
     select.disabled = false;
+    // The browser can restore the select after the card was first rendered.
+    window.addEventListener('pageshow', () => window.setTimeout(() => {
+        if (selectedLink !== programUrl(programBySlug.get(select.value))) updateProgram();
+    }, 0));
     window.addEventListener('hashchange', applyFragment);
 })();

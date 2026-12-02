@@ -25,6 +25,8 @@ const routes = [
   { name: 'exercise-library', path: '/home-exercise-programs/', thresholds },
   { name: 'clinic-program-sharing', path: '/share-program/', thresholds },
   { name: 'athlete-hub', path: '/sports-injuries/', thresholds },
+  { name: 'basketball-medicine', path: '/basketball-medicine/', thresholds },
+  { name: 'pickleball-medicine', path: '/pickleball-medicine/', thresholds },
   { name: 'hyaluronic-acid-guide', path: '/hyaluronic-acid-knee-osteoarthritis/', thresholds },
   { name: 'injection-comparison', path: '/knee-osteoarthritis-injection-comparison/', thresholds },
   { name: 'orthobiologics', path: '/orthobiologics/', thresholds },
