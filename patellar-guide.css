@@ -211,3 +211,7 @@
 @media (max-width:680px) { .pt-page main .pt-byline { margin-top:18px; padding-top:12px; font-size:.8rem; } .pt-byline-sep { display:none; } .pt-byline .pt-nowrap { display:block; } .pt-byline br { display:none; } }
 @media print { .pt-page main .pt-byline { color:black; border-color:#999; } }
 .pt-nowrap { white-space:nowrap; }
+.pt-page .pt-mri, .pt-page .pt-mri image { mix-blend-mode:normal; }
+.pt-arrow-key { flex:0 0 22px; height:12px; background:#c7782c; clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%); }
+@media (max-width:680px) { .pt-page .pt-mri { height:auto; } }
+@media print { .pt-arrow-key { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
