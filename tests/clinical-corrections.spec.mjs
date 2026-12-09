@@ -23,7 +23,7 @@ const urgentWarningCases = [
   ['de-quervain-tenosynovitis-exercises', ['same-day care', 'an open wound', 'major loss of motion after trauma']],
   ['lateral-elbow-tendinopathy-exercises', ['same-day urgent care', 'a sudden pop with bruising or deformity', 'marked or progressive weakness']],
   ['medial-elbow-tendinopathy-exercises', ['same-day urgent care', 'a sudden pop with bruising or deformity', 'acute throwing-related instability']],
-  ['achilles-tendinopathy-exercises', ['same-day urgent assessment', 'calf warmth or swelling', 'perform a heel raise']],
+  ['achilles-tendinopathy-exercises', ['same-day urgent assessment', 'calf warmth or swelling', 'single-leg heel raise']],
   ['rotator-cuff-pain-exercises', ['same-day urgent assessment', 'rapidly progressive weakness', 'new or worsening numbness']],
   ['adhesive-capsulitis-exercises', ['same-day urgent assessment', 'new or worsening numbness', 'rapidly progressive weakness']],
   ['knee-osteoarthritis-exercises', ['same-day urgent assessment', 'rapid deformity', 'one-sided calf swelling']],
@@ -32,12 +32,12 @@ const urgentWarningCases = [
   ['gluteal-tendinopathy-exercises', ['same-day urgent assessment', 'pronounced hip drop or limp', 'new neurologic symptoms']],
   ['lateral-ankle-sprain-exercises', ['immediate emergency evaluation', 'same-day urgent assessment', 'posterior edge or tip of either ankle bone', 'fifth metatarsal or navicular']],
   ['patellar-tendinopathy-exercises', ['same-day urgent assessment', 'one-sided calf swelling', 'a locked knee', 'with or without fever']],
-  ['low-back-pain-exercises', ['Call 911', 'severe abdominal or chest pain', 'emergency care for new loss of bladder or bowel control', 'same-day urgent assessment', 'immunosuppressed or uses injected drugs']],
+  ['low-back-pain-exercises', ['Get emergency care now after major trauma', 'Call 911', 'severe abdominal or chest pain', 'emergency care for new loss of bladder or bowel control', 'same-day urgent assessment', 'immunosuppressed or uses injected drugs']],
   ['hip-osteoarthritis-exercises', ['same-day urgent assessment', 'visible deformity after trauma', 'one-sided leg swelling']],
   ['plantar-fasciitis-exercises', ['Call 911', 'coughing blood', 'Seek emergency care now', 'same-day urgent assessment', 'especially with diabetes', 'inability to bear weight after trauma']],
   ['meniscus-tear-rehabilitation-exercises', ['same-day urgent assessment', 'a newly locked knee', 'with or without fever', 'one-sided calf swelling']],
   ['advanced-meniscus-rehabilitation-exercises', ['same-day urgent assessment', 'a newly locked knee', 'with or without fever', 'one-sided calf swelling']],
-  ['iliotibial-band-syndrome-exercises', ['same-day urgent assessment after major trauma', 'inability to bear weight', 'with or without fever']],
+  ['iliotibial-band-syndrome-exercises', ['Get emergency care now after major trauma', 'same-day urgent assessment for inability to bear weight', 'inability to bear weight', 'with or without fever']],
   ['ankle-sprain-return-to-sport-exercises', ['immediate emergency evaluation', 'same-day urgent assessment', 'one-sided calf swelling']],
   ['patellofemoral-pain-return-to-running-exercises', ['same-day urgent assessment', 'kneecap dislocation', 'true locking or inability to straighten the knee', 'with or without fever']],
   ['achilles-tendinopathy-return-to-sport-exercises', ['same-day urgent assessment', 'loss of push-off', 'one-sided calf warmth or swelling']],
@@ -58,6 +58,20 @@ for (const [slug, instructions] of urgentWarningCases) {
     await page.emulateMedia({ media: 'print' });
     await expect(staticWarning).toBeVisible();
     for (const instruction of instructions) await expect(staticWarning).toContainText(instruction);
+  });
+}
+
+for (const slug of ['low-back-pain-exercises', 'iliotibial-band-syndrome-exercises']) {
+  test(`${slug} places major trauma in the emergency instructions on the printed handout and fit guide`, async ({ page }) => {
+    await page.goto(`/${slug}/`);
+    const fit = page.locator('#fit .urgent-panel');
+    const emergencyAction = 'Get emergency care now after major trauma';
+    await expect(fit).toBeVisible();
+    await expect(fit).toContainText(emergencyAction);
+    await page.emulateMedia({ media: 'print' });
+    const stopSigns = page.locator('.print-program-stop');
+    await expect(stopSigns).toBeVisible();
+    await expect(stopSigns).toContainText(emergencyAction);
   });
 }
 

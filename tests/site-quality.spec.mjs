@@ -25,6 +25,7 @@ const siteRoutes = [
   { name: 'knee osteoarthritis', path: '/knee-osteoarthritis/', status: 200 },
   { name: 'joint pain', path: '/knee-hip-shoulder-pain/', status: 200 },
   { name: 'tendon pain', path: '/tendon-pain/', status: 200 },
+  { name: 'patellar tendinopathy guide', path: '/patellar-tendinopathy/', status: 200 },
   { name: 'locations and referrals', path: '/locations/', status: 200 },
   { name: 'privacy', path: '/privacy/', status: 200 },
   ...exercisePrograms.map(program => ({ name: program.slug, path: `/${program.slug}/`, status: 200 })),
@@ -48,7 +49,7 @@ test('homepage publication totals, disclosure, and filters stay synchronized', a
   const otherCount = await page.locator('#other .pub-card').count();
   const total = peerReviewedCount + bookChapterCount + otherCount;
 
-  await expect(page.getByText(`${peerReviewedCount} Peer-Reviewed Works`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${peerReviewedCount} Peer-Reviewed Articles & Abstracts`, { exact: true })).toBeVisible();
   await expect(disclosure).toHaveText(`Browse All ${total} Scholarly Works`);
   await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
   await expect(fullList).toBeHidden();
@@ -207,6 +208,30 @@ test('phone body-area filters keep the focused choice visible during keyboard na
   }
   await expect(choices.first()).toBeChecked();
   await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(28);
+});
+
+test('returning to the exercise library reapplies the restored search and filters', async ({ page }) => {
+  await blockThirdPartyRequests(page);
+  await page.goto('/home-exercise-programs/');
+  const search = page.getByRole('searchbox');
+  const results = page.locator('#program-grid .program-card:visible');
+  await page.locator('label[for="hep-filter-shoulder"]').click();
+  await page.locator('label[for="hep-athlete-only"]').click();
+  await search.fill('throwing');
+  await expect(results).toHaveCount(1);
+  await search.press('Enter');
+  await expect(results.first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/rotator-cuff-return-to-throwing-exercises\/$/);
+  await page.goBack();
+  await expect(search).toHaveValue('throwing');
+  await expect(page.locator('#hep-filter-shoulder')).toBeChecked();
+  await expect(page.locator('#hep-athlete-only')).toBeChecked();
+  await expect(page.locator('[data-program-filter-status]')).toHaveText(
+    'Showing 1 of 8 athlete progressions for shoulder matching your search.',
+  );
+  await expect(results).toHaveCount(1);
+  await expect(page.locator('[data-program-results-jump]')).toHaveText('View 1 matching program');
 });
 
 test('exercise library remains complete without JavaScript', async ({ browser }) => {

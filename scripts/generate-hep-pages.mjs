@@ -318,7 +318,10 @@ for (const program of programs) {
     const reviewedDate = program.reviewedDate && formatDate(program.reviewedDate, program.slug, 'reviewedDate');
     const displayDate = reviewedDate || formatDate(program.publishedDate, program.slug, 'publishedDate');
     const modifiedDate = program.modifiedDate || program.reviewedDate;
-    formatDate(modifiedDate, program.slug, 'modifiedDate');
+    const formattedModifiedDate = formatDate(modifiedDate, program.slug, 'modifiedDate');
+    // When a page changed after its clinical review, say so instead of letting
+    // the review date vouch for later wording.
+    const updatedAfterReview = Boolean(reviewedDate) && modifiedDate !== program.reviewedDate;
     formatDate(program.publishedDate || '2026-07-17', program.slug, 'publishedDate');
     validateVideo(program.video, program.slug);
     const replacements = {
@@ -328,14 +331,16 @@ for (const program of programs) {
         SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261127-focus-session2">' : '',
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261127-focus-session2"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261201-session-dates"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,
         SLUG: program.slug,
         META_DESCRIPTION: program.metaDescription,
         CANONICAL: canonical,
-        DATE_LINE: reviewedDate ? 'Clinically reviewed ' + displayDate : 'Published ' + displayDate,
+        DATE_LINE: reviewedDate
+            ? 'Clinically reviewed ' + displayDate + (updatedAfterReview ? '. Page updated ' + formattedModifiedDate + '.' : '')
+            : 'Published ' + displayDate,
         DATE_LABEL: reviewedDate ? 'Clinical review' : 'Published',
         DISPLAY_DATE: displayDate,
         SOURCE_DATE_LINE: reviewedDate ? 'Last clinical review: ' + displayDate : 'Published ' + displayDate,

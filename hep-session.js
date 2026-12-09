@@ -869,6 +869,11 @@ function initializeGuidedSession(root, program) {
         group.append(label, row);
         return group;
     }
+    function sessionsByDate() {
+        // Validated dates are YYYY-MM-DD. A stable sort keeps the entry order
+        // on the same day without changing which 30 additions are retained.
+        return [...state.records].sort((a, b) => b.date.localeCompare(a.date));
+    }
     function loadField() {
         const index = state.index;
         const wrapper = element('div', 'hep-session-field hep-session-load');
@@ -884,7 +889,7 @@ function initializeGuidedSession(root, program) {
         label.htmlFor = input.id;
         input.addEventListener('input', () => { state.loads[index] = input.value; });
         wrapper.append(label, input);
-        const last = state.records.find(record => record.workout?.[index]?.sets.some(hasRecordedSetDetails));
+        const last = sessionsByDate().find(record => record.workout?.[index]?.sets.some(hasRecordedSetDetails));
         if (last) {
             const entry = last.workout[index];
             const previous = element('p', 'hep-session-entry-meta', `Last recorded ${displayDate(last.date)}: ${describeSet(entry.sets.find(hasRecordedSetDetails), entry.measure, entry.label)}`);
@@ -1276,7 +1281,7 @@ function initializeGuidedSession(root, program) {
             paragraph(history, 'No entries yet. At the end of a session you can save it here.', 'hep-session-empty');
         } else {
             paragraph(history, `${state.records.length} ${state.records.length === 1 ? 'entry' : 'entries'} · Latest 6 included in the follow-up summary.`);
-            state.records.forEach((record, index) => {
+            sessionsByDate().forEach((record, index) => {
                 const entry = element('article', 'hep-session-entry');
                 entry.setAttribute('data-hep-entry', record.id);
                 const entryHeading = element('h4', '', displayDate(record.date));
@@ -1380,7 +1385,8 @@ function initializeGuidedSession(root, program) {
         });
         head.append(headRow);
         const body = element('tbody');
-        state.records.slice(0, 6).forEach(record => {
+        const sessions = sessionsByDate();
+        sessions.slice(0, 6).forEach(record => {
             const row = element('tr');
             const dateCell = element('th', '', displayDate(record.date));
             dateCell.scope = 'row';
@@ -1394,7 +1400,7 @@ function initializeGuidedSession(root, program) {
         });
         table.append(caption, head, body);
         report.append(table);
-        const latestWorkout = state.records.find(record => record.workout?.some(entry => entry.sets.some(hasRecordedSetDetails)));
+        const latestWorkout = sessions.find(record => record.workout?.some(entry => entry.sets.some(hasRecordedSetDetails)));
         if (latestWorkout) {
             paragraph(report, `Set details · Most recent workout with recorded sets: ${displayDate(latestWorkout.date)}`, 'hep-summary-meta hep-summary-workout-date');
             appendWorkoutDetails(report, latestWorkout.workout, program.exercises, true);
