@@ -214,4 +214,4 @@
 .pt-page .pt-mri, .pt-page .pt-mri image { mix-blend-mode:normal; }
 .pt-arrow-key { flex:0 0 22px; height:12px; background:#c7782c; clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%); }
 @media (max-width:680px) { .pt-page .pt-mri { height:auto; } }
-@media print { .pt-arrow-key { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+@media print { .pt-section .pt-credit { display:none; } }
