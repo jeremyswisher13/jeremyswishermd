@@ -205,3 +205,9 @@
     .pt-page main .pt-book .pt-button-dark { display:none!important; }
 }
 .pt-section .pt-source-details + .pt-credit { border-top:0; }
+/* Author and review date, matching the reviewed-by line on the other condition guides. */
+.pt-page main .pt-byline { max-width:64ch; margin-top:24px; padding-top:14px; border-top:1px solid #3b5677; color:#cfdcec; font-size:.84rem; line-height:1.6; }
+.pt-page main .pt-byline a { color:#ffffff; text-decoration:underline; text-decoration-thickness:1px; }
+@media (max-width:680px) { .pt-page main .pt-byline { margin-top:18px; padding-top:12px; font-size:.8rem; } .pt-byline-sep { display:none; } .pt-byline .pt-nowrap { display:block; } .pt-byline br { display:none; } }
+@media print { .pt-page main .pt-byline { color:black; border-color:#999; } }
+.pt-nowrap { white-space:nowrap; }
