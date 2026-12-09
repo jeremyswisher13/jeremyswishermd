@@ -23,8 +23,8 @@ OUT = ROOT / "resources" / "patellar-tendon-visit-planner.pdf"
 GUIDE = "jeremyswishermd.com/patellar-tendinopathy/"
 W, H = letter
 L, R = 38, W - 38
-PINE, INK, MUTED = "#163E35", "#203B33", "#455D53"
-RULE, IVORY, TINT = "#9CAFA4", "#F6F3EB", "#ECF1EB"
+PINE, INK, MUTED = "#10294B", "#192E43", "#43566E"
+RULE, IVORY, TINT = "#A3B4C7", "#F6F3EB", "#E8EFF6"
 SANS, BOLD, SERIF = "Helvetica", "Helvetica-Bold", "Times-Roman"
 
 

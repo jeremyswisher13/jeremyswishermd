@@ -68,10 +68,14 @@ test('every numbered citation identifies the matching reference and the key trea
     'source-open': 'https://www.cochrane.org/evidence/CD013034_surgery-patella-tendinopathy-jumpers-knee',
   };
   for (const [id, url] of Object.entries(keySources)) expect(byId.get(id)?.url, id).toBe(url);
+  const sourceList = page.locator('#evidence details.pt-source-details');
+  await expect(sourceList.locator('summary')).toHaveText(`Show all ${references.length} sources`);
+  await expect(page.locator('#source-prp')).toBeHidden();
   const prp = page.locator('#procedures details').filter({ has: page.locator('summary', { hasText: /platelet-rich plasma/i }) });
   await prp.locator('summary').click();
   await prp.locator('a[href="#source-prp"]').click();
   await expect(page).toHaveURL(url => url.hash === '#source-prp');
+  await expect(sourceList).toHaveAttribute('open', '');
   await expect(page.locator('#source-prp')).toBeInViewport();
 });
 
@@ -111,6 +115,7 @@ test.describe('mobile with JavaScript disabled', () => {
       await page.keyboard.press('Enter');
       await expect(citation).toBeHidden();
     }
+    await expect(page.locator('.pt-rail').getByRole('link', { name: /guided exercises/i })).toBeVisible();
     await contents.getByRole('link', { name: /visit planner/i }).click();
     const visit = page.locator('#visit');
     await expect(visit.getByRole('link', { name: /planner.*PDF/i })).toBeInViewport();
