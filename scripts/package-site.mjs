@@ -10,9 +10,9 @@ const repositoryRoot = resolve(dirname(scriptPath), '..');
 const fixedPublicFiles = [
   'index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml',
   'styles.css', 'landing-pages.css', 'navigation-nojs.css', 'script.js',
-  'court-medicine-home.css', 'court-medicine.css',
+  'court-medicine-home.css', 'court-medicine.css', 'patellar-guide.css',
   'hep-session.css', 'hep-session.js', 'hep-workout.js',
-  'resources/jeremy-swisher-referral-guide.pdf',
+  'resources/jeremy-swisher-referral-guide.pdf', 'resources/patellar-tendon-visit-planner.pdf',
   'share-program/share-program.css', 'share-program/share-program.js',
   'share-program/vendor/qrcodegen-v1.8.0.js',
   'fonts/INTER-OFL.txt', 'fonts/MATERIAL-SYMBOLS-APACHE-2.0.txt', 'fonts/NEWSREADER-OFL.txt',

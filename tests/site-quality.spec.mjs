@@ -25,6 +25,7 @@ const siteRoutes = [
   { name: 'knee osteoarthritis', path: '/knee-osteoarthritis/', status: 200 },
   { name: 'joint pain', path: '/knee-hip-shoulder-pain/', status: 200 },
   { name: 'tendon pain', path: '/tendon-pain/', status: 200 },
+  { name: 'patellar tendinopathy guide', path: '/patellar-tendinopathy/', status: 200 },
   { name: 'locations and referrals', path: '/locations/', status: 200 },
   { name: 'privacy', path: '/privacy/', status: 200 },
   ...exercisePrograms.map(program => ({ name: program.slug, path: `/${program.slug}/`, status: 200 })),

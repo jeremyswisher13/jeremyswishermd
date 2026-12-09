@@ -45,6 +45,7 @@ const expectedPrimaryNavigationCurrent = new Map([
     ['basketball-medicine/index.html', { index: 0, value: 'location' }],
     ['pickleball-medicine/index.html', { index: 0, value: 'location' }],
     ['tendon-pain/index.html', { index: 0, value: 'location' }],
+    ['patellar-tendinopathy/index.html', { index: 0, value: 'location' }],
     ['knee-hip-shoulder-pain/index.html', { index: 0, value: 'location' }],
     ['osteoarthritis-care/index.html', { index: 0, value: 'location' }],
     ['msk-ultrasound-guided-procedures/index.html', { index: 0, value: 'location' }],

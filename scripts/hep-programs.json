@@ -1359,7 +1359,7 @@
     "conditionName": "Patellar tendinopathy in athletes",
     "audiences": ["athlete"],
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-09",
     "video": {
       "id": "e7oGNVUQi2I",
       "title": "Patellar Tendinopathy / Tendinitis / Tendinosis | Jumper’s Knee Rehab (Education, Myths, Exercises)",
@@ -1478,7 +1478,7 @@
       { "href": "https://pubmed.ncbi.nlm.nih.gov/42192475/", "label": "Network Meta-analysis of Exercise for Patellar Tendinopathy, 2026" }
     ],
     "related": [
-      { "href": "../tendon-pain/", "eyebrow": "Tendon principles", "title": "Evidence-based tendon care" },
+      { "href": "../patellar-tendinopathy/", "eyebrow": "About your diagnosis", "title": "Patellar tendinopathy (jumper’s knee)", "description": "Learn how clinicians assess pain below the kneecap and plan a return to sport." },
       { "href": "../patellofemoral-pain-exercises/", "eyebrow": "Different front-knee pattern", "title": "Patellofemoral pain exercises" },
       {
         "href": "../basketball-medicine/",
