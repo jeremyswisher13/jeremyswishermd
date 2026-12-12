@@ -266,7 +266,7 @@
     "shortTitle": "Patellofemoral pain exercises",
     "conditionName": "Patellofemoral pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "K3HxB6rAeDo",
       "title": "Patellofemoral Pain | Chondromalacia Patellae | Runner’s Knee (Education | Myths | Exercises)",
@@ -292,7 +292,7 @@
     "fitIntro": "This starter program is intended for adults who have already been evaluated and told patellofemoral pain is the likely diagnosis. It is not a self-diagnosis tool, a postoperative protocol, or a substitute for individualized care. Children and teens with front-of-knee pain should be evaluated first, because hip conditions and growth-center problems such as Osgood-Schlatter disease can cause similar pain.",
     "fit": "Pain around or behind the kneecap that is reproduced by squatting, stairs, running, jumping, or prolonged sitting.",
     "assessFirst": "A recent traumatic injury, major swelling, recurrent kneecap dislocation, pain focused at the patellar tendon or tibial tubercle, or pain that is not reproduced by loaded knee bending.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for traumatic swelling, inability to bear weight, true locking, loss of knee extension, a kneecap dislocation, rapidly worsening pain, or a new painful, hot, red, or swollen joint with or without fever.",
+    "redFlags": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for traumatic or rapidly increasing swelling, true locking, loss of knee extension, rapidly worsening pain, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever.",
     "programHeading": "Share the work across the knee and hip.",
     "programIntro": "Begin with more hip-focused work when loaded knee bending is especially painful. As tolerance improves, gradually restore knee range, repetitions, step height, and resistance.",
     "frequency": "3 nonconsecutive strength days per week",
@@ -336,7 +336,7 @@
     "responseIntro": "Keep discomfort mild, approximately 3 out of 10 or less, without limping or changing how you move. Symptoms should not be meaningfully worse the following morning. These numbers are practical monitoring guides, not validated universal thresholds.",
     "green": "Mild front-of-knee discomfort, normal movement quality, and no meaningful increase the next morning.",
     "yellow": "Pain rises above mild, mechanics change, or stairs and squatting are worse the next day. Reduce knee depth, step height, resistance, or total repetitions.",
-    "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek same-day urgent assessment for a kneecap dislocation, true locking, loss of knee extension, rapidly worsening pain, rapid swelling, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever.",
+    "red": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for traumatic or rapidly increasing swelling, true locking, loss of knee extension, rapidly worsening pain, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever.",
     "progression": [
       { "title": "Stage 1: calm the workload", "text": "Temporarily reduce provocative running, jumping, deep squatting, or hill volume while keeping general activity within tolerance." },
       { "title": "Stage 2: build repetitions", "text": "Work toward the upper repetition range with controlled knee alignment before increasing depth, step height, band resistance, or weight." },
@@ -356,6 +356,7 @@
       { "q": "When can I run again?", "a": "Return gradually when walking, stairs, and starter strengthening are controlled and the next-morning response is stable. Increase only one running variable at a time." }
     ],
     "sources": [
+      { "href": "https://www.nhs.uk/conditions/dislocated-kneecap/", "label": "NHS guidance on dislocated kneecaps and when to seek emergency care" },
       { "href": "https://www.orthopt.org/content/s/patellofemoral-pain-2019", "label": "JOSPT Clinical Practice Guideline: Patellofemoral Pain, 2019" },
       { "href": "https://www.aafp.org/pubs/afp/issues/2020/1001/p442.html", "label": "American Family Physician: Patellofemoral Pain Guideline Summary" },
       { "href": "https://bjsm.bmj.com/content/58/24/1486", "label": "British Journal of Sports Medicine: Best Practice Guide for Patellofemoral Pain, 2024" }
@@ -2173,7 +2174,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "sKZcTjlxk-Q",
       "title": "How To Return Back To Sport After An Injury (ACL, Meniscus, MCL, Ankle Sprain)",
@@ -2222,7 +2223,7 @@
     "assessFirst": "An unassessed acute twist, a hard block to extension, repeated locking, recurrent substantial swelling, instability, or a displaced bucket-handle, complete radial, root, extended ramp, or other potentially repairable acute tear. Associated ligament, cartilage, fracture, or neurologic injury also requires an individualized plan. After surgery, follow the surgeon and therapist's restrictions.",
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a newly locked knee, inability to bear weight after trauma, a new or rapidly worsening hot, red, or markedly swollen joint with or without fever, or new unexplained one-sided calf swelling.",
     "programHeading": "Earn each layer of speed.",
-    "programIntro": "Strength work comes before unrestricted sport, and low-volume landing work comes before cutting. Begin each set with two to four controlled repetitions still available, rest about 90 seconds to three minutes between demanding strength sets, and change only one variable at a time. Perform impact work before heavy strength when both occur in one session. Later running, jumping, and cutting exposures are staged or consolidated, not automatically added together. As sport demand rises, later drills replace part of the earlier drill volume. The exact doses and late-stage sequence are a conservative clinician-guided framework extrapolated from meniscus consensus and general lower-extremity return-to-sport principles. They are not a validated nonoperative meniscus protocol or proof that a particular tear is safe for impact.",
+    "programIntro": "Strength work comes before unrestricted sport, and low-volume landing work comes before cutting. Finish each strength set while you could still do two to four more controlled repetitions. Rest about 90 seconds to three minutes between demanding strength sets and change only one variable at a time. Perform impact work before heavy strength when both occur in one session. Later running, jumping, and cutting exposures are staged or consolidated, not automatically added together. As sport demand rises, later drills replace part of the earlier drill volume. The exact doses and late-stage sequence are a conservative clinician-guided framework extrapolated from meniscus consensus and general lower-extremity return-to-sport principles. They are not a validated nonoperative meniscus protocol or proof that a particular tear is safe for impact.",
     "frequency": "Strength 2 to 3 nonconsecutive days per week; staged running or impact usually 2 days per week with at least 48 hours between early sessions",
     "equipment": "Gym access is helpful; leg-extension resistance, dumbbells, slider or hamstring-curl machine, cones, and a safe running area",
     "checkpoint": "Review symptoms and objective strength, hop, and sport-specific function every 2 to 4 weeks",
@@ -3157,7 +3158,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "K3HxB6rAeDo",
       "title": "Patellofemoral Pain | Chondromalacia Patellae | Runner’s Knee (Education | Myths | Exercises)",
@@ -3184,7 +3185,7 @@
     "fitIntro": "This program is for a runner or jumping athlete who has been evaluated and told patellofemoral pain is the likely diagnosis, has controlled the starter exercises, and is ready for higher knee and sport demand. It is written for skeletally mature athletes. For a child or teen who is still growing, the evaluation should have included the hip and the growth centers at the bump below the kneecap and at its lower tip, and the treating clinician should confirm that this progression is appropriate.",
     "fit": "Walking and ordinary stairs are tolerable, functional knee motion is present without meaningful swelling, starter squats and step-downs are controlled, and symptoms return to baseline by the next morning.",
     "assessFirst": "Acute trauma, meaningful swelling or effusion, true locking, recurrent kneecap dislocation or instability, focal patellar-tendon or tibial-tubercle pain, focal bone pain, a symptomatic cartilage or meniscus injury, loss of motion, or postoperative rehabilitation. In a growing athlete, also get assessed first for pain at the bump below the kneecap (Osgood-Schlatter disease) or at its lower tip (Sinding-Larsen-Johansson disease), a limp, or hip, groin, or thigh pain.",
-    "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a kneecap dislocation, rapid traumatic swelling, inability to bear weight, true locking or inability to straighten the knee, or a new painful, hot, red, or swollen joint with or without fever. In a child or teen, a new limp, or hip, groin, thigh, or knee pain with a limp, trouble walking, or pain or stiffness when the hip is turned, can come from a slipped hip growth plate (slipped capital femoral epiphysis). Stop running and jumping, limit walking on that leg, and arrange same-day assessment. A firm lump or swelling over a bone, constant pain at rest (not just aching after long sitting), pain that wakes you at night, or pain that keeps worsening instead of following the expected pattern needs prompt evaluation, usually starting with an X-ray.",
+    "redFlags": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. In a child or teen, a new limp or pain in the hip, groin, thigh or knee with trouble walking or a stiff or painful hip can signal a slipped hip growth plate (SCFE). If you suspect this, go to the emergency department now. Keep all weight off that leg until an orthopedic specialist evaluates the child. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for rapid traumatic swelling, true locking or inability to straighten the knee, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever. Stop and get assessed for other rapid swelling, repeated kneecap instability or pain over a bone. A firm lump or swelling over a bone, constant pain at rest, pain that wakes you or pain that keeps worsening needs prompt evaluation, usually starting with an X-ray.",
     "programHeading": "Build strength first, then layer running and impact.",
     "programIntro": "Knee-targeted exercise remains central. Add hip-targeted work when it matches symptoms, impairments, preferences, or tolerance. Running, landing, and jumping are graded exposures, not extra conditioning added on top of an already excessive workload. These doses are conservative practical examples rather than a validated universal patellofemoral-pain return-to-running protocol.",
     "frequency": "Strength 2 to 3 days weekly; running and impact every other day initially",
@@ -3244,7 +3245,7 @@
     "responseIntro": "A randomized trial of runners with patellofemoral pain used pain at 2 out of 10 or less during running, return to the pre-run level within an hour, and no increase the next morning. These trial monitoring rules are not validated universal clearance thresholds. Strength and impact should remain mild enough that movement stays normal.",
     "green": "No more than mild symptoms, normal running or landing mechanics, no swelling, and pain returns to the usual baseline within an hour and remains stable the next morning.",
     "yellow": "Pain builds, stride or landing changes, symptoms fail to settle, or stairs and squatting are worse the next morning. Reduce range, load, run time, contacts, speed, or total weekly exposure.",
-    "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek assessment for rapid swelling, true locking, inability to straighten the knee, recurrent kneecap instability, inability to bear weight, focal bone pain, or a new painful, hot, red, or swollen joint with or without fever. Seek same-day urgent assessment for a kneecap dislocation, rapid traumatic swelling, inability to bear weight, true locking or inability to straighten the knee, or a new painful, hot, red, or swollen joint with or without fever. In a child or teen, a new limp, or hip, groin, thigh, or knee pain with a limp, trouble walking, or pain or stiffness when the hip is turned, needs same-day assessment for a slipped hip growth plate. Arrange prompt evaluation for a firm lump or swelling over a bone, constant pain at rest, or pain that wakes you at night.",
+    "red": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. In a child or teen, a new limp or pain in the hip, groin, thigh or knee with trouble walking or a stiff or painful hip can signal a slipped hip growth plate (SCFE). If you suspect this, go to the emergency department now. Keep all weight off that leg until an orthopedic specialist evaluates the child. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for rapid traumatic swelling, true locking or inability to straighten the knee, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever. Stop and get assessed for other rapid swelling, repeated kneecap instability or pain over a bone. A firm lump or swelling over a bone, constant pain at rest, pain that wakes you or pain that keeps worsening needs prompt evaluation, usually starting with an X-ray.",
     "progression": [
       { "title": "Stage 1: earn the higher-load phase", "text": "Build loaded bilateral and single-leg strength with full functional motion, no meaningful swelling, and a stable next-morning response." },
       { "title": "Stage 2: restore easy running", "text": "Use flat run-walk intervals every other day. Build easy duration before frequency, then add hills or speed one variable at a time." },
@@ -3269,6 +3270,8 @@
       { "q": "Does completing the plan clear me for sport?", "a": "No. The plan develops capacity. Unrestricted return also depends on diagnosis, symptoms, objective function, confidence, sport demands, and tolerance of full practice." }
     ],
     "sources": [
+      { "href": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Slipped_upper_femoral_epiphysis_SUFE_-_Emergency_Department/", "label": "Royal Children’s Hospital Melbourne guidance on suspected slipped hip growth plates" },
+      { "href": "https://www.nhs.uk/conditions/dislocated-kneecap/", "label": "NHS guidance on dislocated kneecaps and when to seek emergency care" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/39401870/", "label": "Best Practice Guide for Patellofemoral Pain, 2024" },
       { "href": "https://www.orthopt.org/content/s/patellofemoral-pain-2019", "label": "JOSPT Clinical Practice Guideline: Patellofemoral Pain, 2019" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/28476901/", "label": "Education, Exercise, and Gait-Retraining Trial in Runners" },
