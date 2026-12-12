@@ -11,7 +11,8 @@ test('homepage puts consultation routes and named booking guidance before biogra
   await localOnly(context, baseURL);
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('Nonsurgical sports injury care in West Hills and Westwood.');
-  await expect(page.locator('.hero-description')).toHaveText('Get a diagnosis and a plan to return to running, lifting, practice, or competition.');
+  await expect(page.locator('.hero-description')).toContainText('UCLA team physician and former college basketball captain');
+  await expect(page.locator('#about .about-text')).toContainText('head team physician for UCLA');
   await expect(page.locator('.hero-kicker')).toHaveText('Jeremy Swisher, MD | UCLA Sports Medicine');
   await expect(page.locator('.hero-booking-note')).toContainText('Jeremy Swisher, MD');
   await expect(page.locator('.hero-booking-note')).toContainText('Westwood or West Hills');
@@ -35,6 +36,28 @@ test('homepage puts consultation routes and named booking guidance before biogra
     .toHaveAttribute('href', 'https://www.uclahealth.org/locations/orthopedic-walk-clinic');
   await expect(page.locator('#insurance')).toContainText('A consultation and a procedure are separate coverage questions.');
 });
+
+for (const width of [390, 1440]) {
+  test(`joint links lead to the visible, named section at ${width}px`, async ({ page, context, baseURL }) => {
+    await localOnly(context, baseURL);
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const joint of ['Knee', 'Hip', 'Shoulder']) {
+      await page.goto('/#expertise');
+      const links = page.getByRole('navigation', { name: 'Where does it hurt?' });
+      const link = links.getByRole('link', { name: joint, exact: true });
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await link.click();
+      const id = joint.toLowerCase() + '-pain';
+      await expect(page).toHaveURL(new URL('/knee-hip-shoulder-pain/#' + id, baseURL).href);
+      const article = page.getByRole('article', { name: joint, exact: true });
+      await expect(article).toHaveAttribute('id', id);
+      await expect(article.locator('.region-label')).toBeInViewport({ ratio: 1 });
+      const header = await page.locator('#navbar').boundingBox();
+      expect((await article.boundingBox()).y).toBeGreaterThanOrEqual(header.y + header.height);
+    }
+  });
+}
 
 test('referral handoff links to the named physician instructions and downloadable PDF', async ({ context, page, request, baseURL }) => {
   await localOnly(context, baseURL);
