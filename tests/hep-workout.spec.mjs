@@ -579,3 +579,94 @@ test('mobile set circles, weight boxes, finish screen, and recorded details rema
   await expect(disclosure).toContainText('Resistance: Light blue band with a comfortable grip');
   await accessible();
 });
+
+test('three fractional pauses still finish at exactly five seconds of active time', async ({ context, page, baseURL }) => {
+  await clockVisit(context, page, baseURL, meniscus);
+  const clock = timer(page).getByRole('timer');
+  await timer(page).getByRole('button', { name: 'Hold 5 sec' }).click();
+  for (const displayed of ['00:05', '00:04', '00:03']) {
+    await page.clock.runFor(950);
+    await timer(page).getByRole('button', { name: 'Pause' }).click();
+    await page.clock.runFor(5000);
+    await expect(clock).toHaveText(displayed);
+    await timer(page).getByRole('button', { name: 'Resume' }).click();
+  }
+  await page.clock.runFor(2149);
+  await expect(clock).toHaveText('00:01');
+  await page.clock.runFor(1);
+  await expect(clock).toBeHidden();
+  await expect(timer(page).getByRole('status')).toHaveText('Hold 5 sec timer finished.');
+});
+
+for (const [slug, name, starting, harder] of [
+  ['plantar-fasciitis-exercises', 'Slow supported heel raise', 2, 3],
+  ['patellar-tendinopathy-exercises', 'Slow squat or leg press', 3, 4],
+]) {
+  test(`${name} changes the set count only when chosen and keeps tapped sets on return`, async ({ context, page, baseURL }) => {
+    await localOnly(context, baseURL);
+    await page.setViewportSize({ width: 320, height: 720 });
+    const program = programFor(slug);
+    await visit(page, program);
+    const view = focusView(page);
+    await session(page).locator('.hep-session-panel [data-hep-start]').click();
+    await view.getByRole('checkbox', { name, exact: true }).check();
+    await view.locator('[data-hep-begin]').click();
+    const circles = view.locator('[data-hep-set-count]');
+    const select = view.locator('[data-hep-dose-option]');
+    await expect(select).toHaveValue('starting');
+    await view.locator('[data-hep-harder]').click();
+    await expect(circles).toHaveCount(starting);
+    await view.locator('[data-hep-use-option]').click();
+    await expect(select).toBeFocused();
+    await expect(select).toHaveValue('harder');
+    await expect(circles).toHaveCount(harder);
+    await expect(view.locator('dl dt').first()).toHaveText('Starting dose');
+    await expect(view.locator('.hep-dose-cue')).toHaveText(program.exercises.find(e => e.name === name).harder);
+    await circles.last().click();
+    await select.selectOption('starting');
+    await expect(select).toHaveValue('harder');
+    await expect(circles.last()).toHaveAttribute('aria-pressed', 'true');
+    await expect(view.locator('.hep-dose-warning')).toContainText('Unmark extra sets');
+    await expect(view.locator('.hep-dose-cue')).toHaveText(program.exercises.find(e => e.name === name).harder);
+    await page.keyboard.press('Escape');
+    await session(page).locator('[data-hep-resume]').click();
+    await expect(select).toHaveValue('harder');
+    await expect(circles.last()).toHaveAttribute('aria-pressed', 'true');
+    await circles.last().click();
+    await select.selectOption('starting');
+    await expect(circles).toHaveCount(starting);
+    await expect(circles.last()).toHaveAttribute('aria-pressed', 'true');
+    expect(await view.locator('.hep-focus-body').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  });
+}
+
+test('elbow holds keep rest separate and require a choice in both written and guided views', async ({ context, page, baseURL }) => {
+  await localOnly(context, baseURL);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await visit(page, programFor('lateral-elbow-tendinopathy-exercises'));
+  const written = page.locator('[data-hep-card-timer="Isometric wrist extension"]');
+  const labels = seconds => [`Hold ${seconds} sec`, 'Rest 60 sec'];
+  await expect(written.locator('[data-hep-timer-preset]')).toHaveText(labels(30));
+  await written.locator('[data-hep-dose-option]').selectOption('easier');
+  await expect(written.locator('[data-hep-timer-preset]')).toHaveText(labels(20));
+  await start(page);
+  const view = focusView(page);
+  const select = view.locator('[data-hep-dose-option]');
+  const choices = timer(page).locator('[data-hep-timer-preset]');
+  await view.locator('[data-hep-harder]').click();
+  await expect(choices).toHaveText(labels(30));
+  await view.locator('[data-hep-use-option]').click();
+  await expect(choices).toHaveText(labels(45));
+  await choices.first().click();
+  await select.selectOption('easier');
+  await expect(select).toHaveValue('harder');
+  await expect(timer(page).getByRole('timer')).toBeVisible();
+  await timer(page).locator('[data-hep-timer-cancel]').click();
+  await select.selectOption('easier');
+  await expect(choices).toHaveText(labels(20));
+  await select.selectOption('starting');
+  await expect(choices).toHaveText(labels(30));
+  await expect(view.getByRole('progressbar')).toHaveJSProperty('value', 0);
+  const audit = await new AxeBuilder({ page }).include('[data-hep-focus]').withTags(wcag).analyze();
+  expect(audit.violations).toEqual([]);
+});

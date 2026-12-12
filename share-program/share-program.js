@@ -108,7 +108,17 @@
         status.textContent = `${program.title} is ready to share.${qrReady ? '' : ' QR code unavailable; the program link and printable card still work.'}`;
     }
 
-    select.addEventListener('change', updateProgram);
+    select.addEventListener('change', () => {
+        updateProgram();
+        // Keep reloads in sync without adding a history entry or a query string.
+        const fragment = selectedLink ? `#program=${select.value}` : '';
+        try {
+            history.replaceState(history.state, '', window.location.pathname + fragment);
+        } catch {
+            status.textContent += ' The address bar could not update.';
+            if (selectedLink) status.textContent += ' Share the program link shown on the card.';
+        }
+    });
     copyButton.addEventListener('click', async () => {
         if (!selectedLink) return;
         const url = selectedLink;
@@ -126,13 +136,19 @@
     });
     printButton.addEventListener('click', () => {
         if (!selectedLink) return;
-        status.textContent = 'The selected program card is ready in the print dialog.';
-        window.print();
+        status.textContent = 'If the print dialog does not open, choose Print from your browser menu.';
+        try {
+            window.print();
+        } catch {
+            status.textContent = 'The print dialog could not open. Choose Print from your browser menu to print this card.';
+        }
     });
 
     // A fragment can preselect a maintained program without sending the choice in a request.
     function applyFragment() {
         const params = new URLSearchParams(window.location.hash.slice(1));
+        // Skip links and other section anchors must leave the selected card intact.
+        if (!params.has('program')) return;
         const requestedSlug = params.get('program');
         select.value = programBySlug.has(requestedSlug) ? requestedSlug : '';
         updateProgram();

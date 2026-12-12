@@ -23,10 +23,10 @@ export function validateWorkoutEntries(value, count, completed) {
     if (!Array.isArray(value) || value.length !== count) return null;
     const result = [];
     for (const entry of value) {
-        if (!object(entry) || !['done', 'skipped'].includes(entry.status) || !MEASURES.has(entry.measure)
+        if (!object(entry) || !['done', 'skipped', 'not-planned'].includes(entry.status) || !MEASURES.has(entry.measure)
             || (entry.label !== undefined && !validLabel(entry.label))
             || !Array.isArray(entry.sets) || entry.sets.length > MAX_SETS
-            || (entry.status === 'skipped' && entry.sets.length)) return null;
+            || (entry.status !== 'done' && entry.sets.length)) return null;
         const sets = [];
         for (const set of entry.sets) {
             if (!object(set) || !number(set.amount, 10000) || !number(set.holdSeconds, 3600)
@@ -100,6 +100,7 @@ export function appendWorkoutDetails(parent, workout, exercises, expanded = fals
     const wrapper = node(expanded ? 'section' : 'details', 'hep-workout-record');
     wrapper.append(node(expanded ? 'h3' : 'summary', '', 'Recorded exercise details'));
     workout.forEach((entry, index) => {
+        if (entry.status === 'not-planned') return;
         const section = node('section', 'hep-workout-record-exercise');
         section.append(node('h4', '', exercises[index].name));
         const sets = entry.sets.filter(hasRecordedSetDetails);
@@ -128,10 +129,11 @@ function makeButton(label, action, data, quiet = false) {
 let activeTimerStop = null;
 export function stopActiveTimer() { activeTimerStop?.(); }
 
-// Starts only the durations already written in the exercise dose.
+// Starts only durations already written in the selected dose or cue.
 export function mountExerciseTimer(parent, presets, announce) {
     const timer = node('section', 'hep-workout-timer');
     timer.setAttribute('data-hep-timer', '');
+    timer.hidden = !presets.length;
     timer.append(node('h4', '', 'Optional timer'));
     const starts = [];
     const choices = node('div', 'hep-timer-choices');
@@ -144,18 +146,18 @@ export function mountExerciseTimer(parent, presets, announce) {
     const output = node('p', 'hep-workout-clock', '00:00');
     output.setAttribute('role', 'timer'); output.setAttribute('aria-live', 'off');
     output.setAttribute('aria-label', 'Time remaining'); output.setAttribute('data-hep-timer-clock', '');
-    let interval = null, deadline = 0, paused = 0, running = false, trigger = null, phase = '';
-    const clear = () => { if (interval !== null) window.clearInterval(interval); interval = null; };
+    let timeout = null, deadline = 0, pausedMs = 0, running = false, trigger = null, phase = '';
+    const clear = () => { if (timeout !== null) window.clearTimeout(timeout); timeout = null; };
     const controls = node('div', 'hep-session-actions');
     const pause = makeButton('Pause', () => {
         if (running) {
-            paused = remainingSeconds(deadline, Date.now());
-            // A click can arrive before a delayed interval reconciles expiry.
-            if (paused === 0) { tick(); return; }
-            running = false; clear(); pause.textContent = 'Resume'; tick(); report('Timer paused.');
-        } else if (paused > 0) {
-            deadline = Date.now() + paused * 1000; running = true; pause.textContent = 'Pause';
-            interval = window.setInterval(tick, 250); tick(); report('Timer resumed.');
+            pausedMs = Math.max(0, deadline - Date.now());
+            // A click can arrive before a delayed update reconciles expiry.
+            if (pausedMs === 0) { tick(); return; }
+            running = false; pause.textContent = 'Resume'; tick(); report('Timer paused.');
+        } else if (pausedMs > 0) {
+            deadline = Date.now() + pausedMs; running = true; pause.textContent = 'Pause';
+            tick(); report('Timer resumed.');
         }
     }, 'data-hep-timer-pause');
     const cancel = makeButton('Cancel timer', () => {
@@ -175,29 +177,35 @@ export function mountExerciseTimer(parent, presets, announce) {
     }
     function onVisible() { if (!document.hidden && running) tick(); }
     function stop() {
-        clear(); running = false; paused = 0;
+        clear(); running = false; pausedMs = 0;
         if (activeTimerStop === stop) activeTimerStop = null;
         document.removeEventListener('visibilitychange', onVisible);
         display(0);
         status.textContent = '';
     }
     function tick() {
-        const seconds = running ? remainingSeconds(deadline, Date.now()) : paused;
+        clear();
+        const now = Date.now();
+        const seconds = running ? remainingSeconds(deadline, now) : Math.ceil(pausedMs / 1000);
         if (running && seconds === 0) {
             const returnFocus = document.activeElement && controls.contains(document.activeElement);
             stop();
             if (returnFocus) trigger?.focus?.({ preventScroll: true });
             report(`${phase} timer finished.`);
-        } else display(seconds);
+        } else {
+            display(seconds);
+            // Align updates with the remaining fraction, including after a resume.
+            if (running) timeout = window.setTimeout(tick, (deadline - now) % 1000 || 1000);
+        }
     }
     function begin(seconds, label, button) {
         stopActiveTimer();
         activeTimerStop = stop;
         trigger = button; phase = label;
         deadline = Date.now() + seconds * 1000;
-        paused = 0; running = true; pause.textContent = 'Pause';
+        pausedMs = 0; running = true; pause.textContent = 'Pause';
         document.addEventListener('visibilitychange', onVisible);
-        interval = window.setInterval(tick, 250); tick();
+        tick();
         pause.focus?.({ preventScroll: true });
         report(`${label} timer started. You can pause or cancel it.`);
     }
@@ -205,5 +213,5 @@ export function mountExerciseTimer(parent, presets, announce) {
     timer.append(output, controls);
     if (!announce) timer.append(status);
     parent.append(timer);
-    return { cleanup: stop };
+    return { cleanup: stop, get active() { return running || pausedMs > 0; } };
 }

@@ -7,7 +7,7 @@
     "shortTitle": "Beginner knee arthritis exercises",
     "conditionName": "Knee osteoarthritis",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "sLCahUJl8jk",
       "title": "Knee Osteoarthritis (OA) Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -133,7 +133,7 @@
     "shortTitle": "Advanced knee arthritis exercises",
     "conditionName": "Knee osteoarthritis",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "sLCahUJl8jk",
       "title": "Knee Osteoarthritis (OA) Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -292,7 +292,7 @@
     "fitIntro": "This starter program is intended for adults who have already been evaluated and told patellofemoral pain is the likely diagnosis. It is not a self-diagnosis tool, a postoperative protocol, or a substitute for individualized care. Children and teens with front-of-knee pain should be evaluated first, because hip conditions and growth-center problems such as Osgood-Schlatter disease can cause similar pain.",
     "fit": "Pain around or behind the kneecap that is reproduced by squatting, stairs, running, jumping, or prolonged sitting.",
     "assessFirst": "A recent traumatic injury, major swelling, recurrent kneecap dislocation, pain focused at the patellar tendon or tibial tubercle, or pain that is not reproduced by loaded knee bending.",
-    "redFlags": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for traumatic or rapidly increasing swelling, true locking, loss of knee extension, rapidly worsening pain, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever.",
+    "redFlags": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. If the kneecap moved back into place after a kneecap dislocation, seek same-day urgent assessment. Also seek same-day care for traumatic or rapidly increasing swelling, true locking, loss of knee extension, rapidly worsening pain, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever.",
     "programHeading": "Share the work across the knee and hip.",
     "programIntro": "Begin with more hip-focused work when loaded knee bending is especially painful. As tolerance improves, gradually restore knee range, repetitions, step height, and resistance.",
     "frequency": "3 nonconsecutive strength days per week",
@@ -336,7 +336,7 @@
     "responseIntro": "Keep discomfort mild, approximately 3 out of 10 or less, without limping or changing how you move. Symptoms should not be meaningfully worse the following morning. These numbers are practical monitoring guides, not validated universal thresholds.",
     "green": "Mild front-of-knee discomfort, normal movement quality, and no meaningful increase the next morning.",
     "yellow": "Pain rises above mild, mechanics change, or stairs and squatting are worse the next day. Reduce knee depth, step height, resistance, or total repetitions.",
-    "red": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for traumatic or rapidly increasing swelling, true locking, loss of knee extension, rapidly worsening pain, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever.",
+    "red": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. If the kneecap moved back into place after a kneecap dislocation, seek same-day urgent assessment. Also seek same-day care for traumatic or rapidly increasing swelling, true locking, loss of knee extension, rapidly worsening pain, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever.",
     "progression": [
       { "title": "Stage 1: calm the workload", "text": "Temporarily reduce provocative running, jumping, deep squatting, or hill volume while keeping general activity within tolerance." },
       { "title": "Stage 2: build repetitions", "text": "Work toward the upper repetition range with controlled knee alignment before increasing depth, step height, band resistance, or weight." },
@@ -375,7 +375,7 @@
     "shortTitle": "Rotator cuff-related shoulder exercises",
     "conditionName": "Rotator cuff-related shoulder pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "1Wy8jh4QQH8",
       "title": "Rotator Cuff Tear Rehab & Exercises (Shoulder Pain, Tendinitis, Impingement)",
@@ -408,6 +408,11 @@
     "equipment": "Wall, light resistance band, optional light dumbbell",
     "checkpoint": "Reassess after 6 weeks; full trial 6 to 12 weeks",
     "goal": "More comfortable reaching, lifting, sleeping, and sports activity",
+    "sessionHints": {
+      "Wall slide": "Start here if especially painful",
+      "Band external rotation": "Resistance option",
+      "Band row": "Resistance option"
+    },
     "exercises": [
       {
         "name": "Wall slide",
@@ -492,7 +497,7 @@
     "shortTitle": "Midportion Achilles exercises",
     "conditionName": "Midportion Achilles tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
@@ -525,6 +530,10 @@
     "equipment": "Wall or counter, chair, optional backpack or dumbbell",
     "checkpoint": "Commit to at least 12 weeks",
     "goal": "Stronger push-off, walking, stairs, running, and jumping",
+    "sessionHints": {
+      "Single-leg heel raise progression": "Progression",
+      "Initial two-leg pogo readiness": "Readiness drill"
+    },
     "exercises": [
       {
         "name": "Optional calf-raise isometric hold",
@@ -613,7 +622,7 @@
     "shortTitle": "Gluteal tendinopathy exercises",
     "conditionName": "Gluteal tendinopathy and lateral hip pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "e_Kk-XqPWZo",
       "title": "Gluteal Tendinopathy / Greater Trochanteric Hip Bursitis (Education | Myths | Exercises)",
@@ -729,7 +738,7 @@
     "shortTitle": "Lateral ankle sprain exercises",
     "conditionName": "Lateral ankle sprain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "ga_OAPf6IOI",
       "title": "How to Rehab a Sprained Ankle (Start to Finish)",
@@ -844,7 +853,7 @@
     "shortTitle": "Tennis elbow and common extensor exercises",
     "conditionName": "Lateral elbow tendinopathy and common extensor tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "aOueY1l_X0U",
       "title": "Tennis Elbow Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -895,6 +904,12 @@
     "equipment": "Table, light dumbbell or water bottle, light hammer, towel or putty, optional band",
     "checkpoint": "Look for improvement by 4 to 6 weeks",
     "goal": "Comfortable grip, carrying, lifting, work, and sport",
+    "sessionHints": {
+      "Isometric wrist extension": "Starting option on painful days",
+      "Slow wrist extension": "Use a brief hold as a warm-up if needed",
+      "Forearm pronation and supination": "Add one at a time",
+      "Controlled grip": "Add one at a time"
+    },
     "exercises": [
       {
         "name": "Isometric wrist extension",
@@ -1046,7 +1061,7 @@
     "shortTitle": "Golfer's elbow and common flexor exercises",
     "conditionName": "Medial elbow tendinopathy and common flexor tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "3CJMz0HoGXk",
       "title": "Golfer’s Elbow Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -1097,6 +1112,12 @@
     "equipment": "Table, light dumbbell or water bottle, light hammer, towel or putty, optional band",
     "checkpoint": "Look for improvement by 4 to 6 weeks",
     "goal": "Comfortable grip, pulling, lifting, work, racquet, or golf demand",
+    "sessionHints": {
+      "Isometric wrist flexion": "Starting option on painful days",
+      "Slow wrist flexion": "Use a brief hold as a warm-up if needed",
+      "Slow forearm rotation with a hammer": "Add one at a time",
+      "Controlled grip": "Add one at a time"
+    },
     "exercises": [
       {
         "name": "Isometric wrist flexion",
@@ -1239,7 +1260,7 @@
     "shortTitle": "Frozen shoulder and adhesive capsulitis exercises",
     "conditionName": "Adhesive capsulitis and frozen shoulder",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "SV7exHYLVHU",
       "title": "BEST Exercises for Frozen Shoulder | Adhesive Capsulitis (Mobility, Stretches, Strength)",
@@ -1272,6 +1293,13 @@
     "equipment": "Table, wall, cane or broom handle, optional light band",
     "checkpoint": "Reassess pain, sleep, function, and motion after 4 to 6 weeks",
     "goal": "Easier sleep, dressing, grooming, reaching, and lifting",
+    "sessionHints": {
+      "Supported table slide": "First stage",
+      "Cane-assisted external rotation": "First stage",
+      "Supine assisted elevation": "Later stage",
+      "Active wall slide": "Later stage",
+      "Optional light band row": "Later stage"
+    },
     "exercises": [
       {
         "name": "Supported table slide",
@@ -1360,7 +1388,7 @@
     "conditionName": "Patellar tendinopathy in athletes",
     "audiences": ["athlete"],
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-09",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "e7oGNVUQi2I",
       "title": "Patellar Tendinopathy / Tendinitis / Tendinosis | Jumper’s Knee Rehab (Education, Myths, Exercises)",
@@ -1394,6 +1422,14 @@
     "equipment": "Wall, chair, backpack or weights, optional band or gym equipment; use a Spanish-squat strap only with a fixed, load-rated anchor",
     "checkpoint": "Adjust at 4 to 6 weeks; judge the strength trial near 12 weeks",
     "goal": "Jumping, landing, sprinting, deceleration, and full training capacity",
+    "sessionHints": {
+      "Spanish squat or wall-sit isometric": "Higher-irritability days",
+      "Slow squat or leg press": "Slow strength option",
+      "Slow split squat": "Slow strength option",
+      "Resisted knee extension": "Slow strength option",
+      "Landing drill to low pogo jumps": "Later stage",
+      "Sport-specific jump and acceleration exposure": "Later stage"
+    },
     "exercises": [
       {
         "name": "Spanish squat or wall-sit isometric",
@@ -1499,7 +1535,7 @@
     "conditionName": "Persistent or recurrent nonspecific low back pain",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "x71Y5ijW4DU",
       "title": "Lower Back Pain Rehab (Exercises | Education | Myths | Prevention)",
@@ -1631,7 +1667,7 @@
     "conditionName": "Hip osteoarthritis",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "x-O-m_WCtWw",
       "title": "Doctor of Physical Therapy Answers Your 10 Most Common Questions About Hip Osteoarthritis",
@@ -1769,7 +1805,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "7D50I7sdlXg",
       "title": "Hamstring Strain Rehab & Exercises (Strength | Running | Return to Sport)",
@@ -1809,6 +1845,9 @@
     "equipment": "Mat, stable chair or counter, smooth floor with sliders or towels, optional backpack or weights, safe flat running area",
     "checkpoint": "Review walking and loading at 1 to 2 weeks; reassess before running above about 70 to 80 percent of maximum speed if formal testing is unavailable",
     "goal": "Pain-free maximal running and sport-specific workload with restored longer-length strength",
+    "sessionHints": {
+      "Graded running exposure": "Progression"
+    },
     "exercises": [
       {
         "name": "Heel-dig isometric",
@@ -1909,7 +1948,7 @@
     "conditionName": "Plantar fasciopathy, commonly called plantar fasciitis, a common cause of plantar heel pain",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "5D86b45yJzU",
       "title": "Plantar Fasciitis (Education | Myths | Stretching & Strengthening Exercises)",
@@ -1945,6 +1984,13 @@
     "equipment": "Stable chair or counter, wall, optional rolled towel and backpack",
     "checkpoint": "Review the trend at 4 to 6 weeks and the full trial at 8 to 12 weeks",
     "goal": "Less first-step pain and greater tolerance for standing, walking, running, and sport",
+    "sessionHints": {
+      "Seated plantar-fascia stretch": "Daily",
+      "Straight-knee calf stretch": "Choose one calf angle",
+      "Bent-knee calf stretch": "Choose one calf angle",
+      "Slow supported heel raise": "Start with one strength option every other day",
+      "Seated short-foot or arch set": "Start with one strength option every other day"
+    },
     "exercises": [
       {
         "name": "Seated plantar-fascia stretch",
@@ -2038,7 +2084,7 @@
     "conditionName": "Meniscus tear",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "Rr0g_b8Neq4",
       "title": "Meniscus Tear Rehab & Exercises (Stretching | Strength | Plyometrics)",
@@ -2228,6 +2274,11 @@
     "equipment": "Gym access is helpful; leg-extension resistance, dumbbells, slider or hamstring-curl machine, cones, and a safe running area",
     "checkpoint": "Review symptoms and objective strength, hop, and sport-specific function every 2 to 4 weeks",
     "goal": "Progress from foundational strength to full-speed, sport-specific training without reactive swelling or loss of motion",
+    "sessionHints": {
+      "Straight-line run progression": "Check running criteria first",
+      "Jump and controlled-landing progression": "Check landing criteria first",
+      "Planned deceleration and change of direction": "Check readiness for cutting first"
+    },
     "exercises": [
       {
         "name": "Loaded front-foot-elevated split squat",
@@ -2399,7 +2450,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-01",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "qJ1mrNXXjSo",
       "title": "IT Band Pain / Iliotibial Band Friction Syndrome (Myth Busting | Exercises | Rehab)",
@@ -2523,7 +2574,7 @@
     "conditionName": "Peroneal tendinopathy",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "0fsR5-oqcVU",
       "title": "Peroneal Tendinopathy / Tendinitis: Causes & Treatment (Education | Strengthening | Stretching)",
@@ -2648,7 +2699,7 @@
     "conditionName": "Tibialis posterior tendinopathy",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "NKeQHV85QLc",
       "title": "Tibialis Posterior Tendinopathy | Tendinitis | Dysfunction | Pain (Exercises, Rehab, Strengthening)",
@@ -2775,7 +2826,7 @@
     "conditionName": "Thumb carpometacarpal osteoarthritis",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": null,
     "metaDescription": "Printable thumb CMC osteoarthritis exercises and brace guidance, with joint protection, gentle strength, symptom rules, and clear progression.",
     "breadcrumb": "Thumb CMC osteoarthritis",
@@ -2897,7 +2948,7 @@
     "conditionName": "De Quervain tenosynovitis",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-12-12",
     "video": null,
     "metaDescription": "De Quervain exercises, thumb-spica brace guidance, activity changes, symptom rules, and evidence-informed options for thumb-side wrist pain.",
     "breadcrumb": "De Quervain tenosynovitis",
@@ -3019,7 +3070,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "ga_OAPf6IOI",
       "title": "How to Rehab a Sprained Ankle (Start to Finish)",
@@ -3053,6 +3104,11 @@
     "equipment": "Stable step, external weight, resistance band, floor markers, and open training space",
     "checkpoint": "Reassess after every 2 green-response sport sessions",
     "goal": "Confident running, landing, braking, cutting, and full-practice exposure",
+    "sessionHints": {
+      "Multidirectional hop and stick": "Impact progression",
+      "Repeated pogo or line hops": "Impact progression",
+      "Acceleration, deceleration, and cutting progression": "Later stage"
+    },
     "exercises": [
       {
         "name": "Loaded straight-knee and bent-knee calf pair",
@@ -3185,13 +3241,17 @@
     "fitIntro": "This program is for a runner or jumping athlete who has been evaluated and told patellofemoral pain is the likely diagnosis, has controlled the starter exercises, and is ready for higher knee and sport demand. It is written for skeletally mature athletes. For a child or teen who is still growing, the evaluation should have included the hip and the growth centers at the bump below the kneecap and at its lower tip, and the treating clinician should confirm that this progression is appropriate.",
     "fit": "Walking and ordinary stairs are tolerable, functional knee motion is present without meaningful swelling, starter squats and step-downs are controlled, and symptoms return to baseline by the next morning.",
     "assessFirst": "Acute trauma, meaningful swelling or effusion, true locking, recurrent kneecap dislocation or instability, focal patellar-tendon or tibial-tubercle pain, focal bone pain, a symptomatic cartilage or meniscus injury, loss of motion, or postoperative rehabilitation. In a growing athlete, also get assessed first for pain at the bump below the kneecap (Osgood-Schlatter disease) or at its lower tip (Sinding-Larsen-Johansson disease), a limp, or hip, groin, or thigh pain.",
-    "redFlags": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. In a child or teen, a new limp or pain in the hip, groin, thigh or knee with trouble walking or a stiff or painful hip can signal a slipped hip growth plate (SCFE). If you suspect this, go to the emergency department now. Keep all weight off that leg until an orthopedic specialist evaluates the child. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for rapid traumatic swelling, true locking or inability to straighten the knee, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever. Stop and get assessed for other rapid swelling, repeated kneecap instability or pain over a bone. A firm lump or swelling over a bone, constant pain at rest, pain that wakes you or pain that keeps worsening needs prompt evaluation, usually starting with an X-ray.",
+    "redFlags": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. In a child or teen, a new limp or pain in the hip, groin, thigh or knee with trouble walking or a stiff or painful hip can signal a slipped hip growth plate (SCFE). If you suspect this, go to the emergency department now. Keep all weight off that leg until an orthopedic specialist evaluates the child. If the kneecap moved back into place after a kneecap dislocation, seek same-day urgent assessment. Also seek same-day care for rapid traumatic swelling, true locking or inability to straighten the knee, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever. Stop and get assessed for other rapid swelling, repeated kneecap instability or pain over a bone. A firm lump or swelling over a bone, constant pain at rest, pain that wakes you or pain that keeps worsening needs prompt evaluation, usually starting with an X-ray.",
     "programHeading": "Build strength first, then layer running and impact.",
     "programIntro": "Knee-targeted exercise remains central. Add hip-targeted work when it matches symptoms, impairments, preferences, or tolerance. Running, landing, and jumping are graded exposures, not extra conditioning added on top of an already excessive workload. These doses are conservative practical examples rather than a validated universal patellofemoral-pain return-to-running protocol.",
     "frequency": "Strength 2 to 3 days weekly; running and impact every other day initially",
     "equipment": "External weight, stable step, optional band or knee-extension machine, and open training space",
     "checkpoint": "Review after every 2 stable running or impact sessions",
     "goal": "Tolerate running, landing, jumping, braking, and full-practice workload",
+    "sessionHints": {
+      "Run-walk progression": "Graded running",
+      "Landing, pogo, and deceleration progression": "Graded impact"
+    },
     "exercises": [
       {
         "name": "Loaded squat or leg press",
@@ -3245,7 +3305,7 @@
     "responseIntro": "A randomized trial of runners with patellofemoral pain used pain at 2 out of 10 or less during running, return to the pre-run level within an hour, and no increase the next morning. These trial monitoring rules are not validated universal clearance thresholds. Strength and impact should remain mild enough that movement stays normal.",
     "green": "No more than mild symptoms, normal running or landing mechanics, no swelling, and pain returns to the usual baseline within an hour and remains stable the next morning.",
     "yellow": "Pain builds, stride or landing changes, symptoms fail to settle, or stairs and squatting are worse the next morning. Reduce range, load, run time, contacts, speed, or total weekly exposure.",
-    "red": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. In a child or teen, a new limp or pain in the hip, groin, thigh or knee with trouble walking or a stiff or painful hip can signal a slipped hip growth plate (SCFE). If you suspect this, go to the emergency department now. Keep all weight off that leg until an orthopedic specialist evaluates the child. Seek same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place. Also seek same-day care for rapid traumatic swelling, true locking or inability to straighten the knee, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever. Stop and get assessed for other rapid swelling, repeated kneecap instability or pain over a bone. A firm lump or swelling over a bone, constant pain at rest, pain that wakes you or pain that keeps worsening needs prompt evaluation, usually starting with an X-ray.",
+    "red": "Stop exercising. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Go to the emergency department now if your knee looks out of place after an injury. In a child or teen, a new limp or pain in the hip, groin, thigh or knee with trouble walking or a stiff or painful hip can signal a slipped hip growth plate (SCFE). If you suspect this, go to the emergency department now. Keep all weight off that leg until an orthopedic specialist evaluates the child. If the kneecap moved back into place after a kneecap dislocation, seek same-day urgent assessment. Also seek same-day care for rapid traumatic swelling, true locking or inability to straighten the knee, inability to bear weight, or a new painful, hot, red, or swollen joint with or without fever. Stop and get assessed for other rapid swelling, repeated kneecap instability or pain over a bone. A firm lump or swelling over a bone, constant pain at rest, pain that wakes you or pain that keeps worsening needs prompt evaluation, usually starting with an X-ray.",
     "progression": [
       { "title": "Stage 1: earn the higher-load phase", "text": "Build loaded bilateral and single-leg strength with full functional motion, no meaningful swelling, and a stable next-morning response." },
       { "title": "Stage 2: restore easy running", "text": "Use flat run-walk intervals every other day. Build easy duration before frequency, then add hills or speed one variable at a time." },
@@ -3294,7 +3354,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-11-29",
+    "modifiedDate": "2026-12-12",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
@@ -3328,6 +3388,11 @@
     "equipment": "External weight, stable step or calf machine, floor markers, and court or running space",
     "checkpoint": "Review weekly morning symptoms, heel-raise quality, and sport exposure",
     "goal": "Restore running speed, braking, repeated jumping, and full basketball practice",
+    "sessionHints": {
+      "Plyometric ladder": "Impact progression",
+      "Return-to-running intervals": "Graded running",
+      "Basketball return-to-court exposure": "Return to court"
+    },
     "exercises": [
       {
         "name": "Heavy straight-knee calf raise",
@@ -3428,7 +3493,7 @@
     "shortTitle": "Insertional Achilles exercises",
     "conditionName": "Insertional Achilles tendinopathy",
     "publishedDate": "2026-11-17",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-12-12",
     "reviewStatus": "pending",
     "metaDescription": "Start calf raises on level ground for diagnosed insertional Achilles pain. Use your first steps each morning to adjust exercise and walking.",
     "breadcrumb": "Insertional Achilles exercises",
@@ -3470,11 +3535,17 @@
     "assessFirst": "Have the location checked if the main pain is underneath the heel, farther up the tendon, or deep in the bone. Arrange follow-up if pain at rest is increasing, swelling around the heel is getting worse, walking is getting harder, or several weeks pass with little improvement.",
     "redFlags": "Get same-day care for a sudden pop or kick-like feeling behind the ankle, loss of push-off, or inability to bear weight after injury. A tear can still allow some walking. Get same-day care for new unexplained swelling in one calf, or calf pain or tenderness with warmth or a change in skin color. Seek care right away if redness spreads quickly, even without fever, or if red, painful skin comes with fever or chills. Call 911 for sudden shortness of breath, chest pain, or fainting.",
     "programHeading": "Raise the heel from a flat floor",
-    "programIntro": "Choose one calf exercise per strength workout. In a guided session, skip the other two calf exercises. Start with a seated hold or raise you can control. As strength improves, switch to the next option at a later workout. Use a flat floor and skip off-step heel drops and deep calf stretches while the attachment is sore. Add a comfortable amount of level walking.",
+    "programIntro": "Choose one calf exercise per strength workout. In a guided session, leave the other two calf exercises unchecked. Start with a seated hold or raise you can control. As strength improves, switch to the next option at a later workout. Use a flat floor and skip off-step heel drops and deep calf stretches while the attachment is sore. Add a comfortable amount of level walking.",
     "frequency": "Strength on 2 to 3 nonconsecutive days per week. Walk on days your heel tolerates it.",
     "equipment": "Firm chair, stable counter, flat floor, and comfortable walking shoes",
     "checkpoint": "Each week, compare your average heel pain, how long morning stiffness lasts, and how far you can walk. Hold off on increases if pain or stiffness is getting worse. Allow at least 12 weeks to build strength.",
     "goal": "Walk with a comfortable push-off and rebuild calf strength for stairs or hills.",
+    "sessionHints": {
+      "Seated heel lift and hold": "Choose one calf exercise",
+      "Slow seated calf raise": "Choose one calf exercise",
+      "Supported standing calf raise": "Choose one calf exercise",
+      "Level walking": "Walking option"
+    },
     "exercises": [
       {
         "name": "Seated heel lift and hold",
@@ -3600,7 +3671,7 @@
     "shortTitle": "Proximal hamstring exercises",
     "conditionName": "Proximal hamstring tendinopathy",
     "publishedDate": "2026-11-17",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-12-12",
     "reviewStatus": "pending",
     "metaDescription": "Exercises for diagnosed proximal hamstring tendinopathy. Adjust sitting pressure, build hamstring strength, and gradually return to bending and walking uphill.",
     "breadcrumb": "Proximal hamstring exercises",
@@ -3647,6 +3718,12 @@
     "equipment": "Exercise mat or firm bed, a wall, and a low step with a stable rail or counter if you use the optional step-up",
     "checkpoint": "Track sitting and walking each week. Building strength for running or deep bending can take several months.",
     "goal": "Sit, walk uphill, and bend at the hips with less pain at the sit bone.",
+    "sessionHints": {
+      "Lying heel press": "Starting option",
+      "Slow two-leg bridge": "Replaces the heel press when ready",
+      "Supported low step-up": "Optional for stairs or hills",
+      "Shallow hip hinge": "Later stage. Check the readiness criteria first."
+    },
     "exercises": [
       {
         "name": "Lying heel press",
@@ -3779,7 +3856,7 @@
       "athlete"
     ],
     "publishedDate": "2026-11-17",
-    "modifiedDate": "2026-11-27",
+    "modifiedDate": "2026-12-12",
     "metaDescription": "Plan a return to overhand throwing after rotator cuff pain. Set the throw count and distance with your clinician and know when soreness means you need a rest day.",
     "breadcrumb": "Return to throwing",
     "kicker": "Shoulder rehabilitation · Athlete progression",
@@ -3825,6 +3902,10 @@
     "equipment": "Light resistance band, towel, stable wall, regulation ball, throwing partner and level open space",
     "checkpoint": "Record total throws (including warm-ups), distance and effort. Note how long soreness lasts after throwing and whether comfort and motion feel usual the next morning.",
     "goal": "Complete a full practice in your position with pain-free throwing and usual comfort and motion the next morning. Decide about competition with your treating clinician and team.",
+    "sessionHints": {
+      "Step and turn without a ball": "Without a ball",
+      "Short, easy catch on flat ground": "Only after your clinician clears you for catch"
+    },
     "exercises": [
       {
         "name": "Band rotation with elbow at your side",
@@ -3917,7 +3998,7 @@
         "label": "2022 Bern consensus statement on rehabilitation and return to sport after shoulder injury"
       },
       {
-        "href": "https://www.ortho.ufl.edu/protocols/interval-throwing-program",
+        "href": "https://ortho.ufl.edu/protocols/interval-throwing-program",
         "label": "University of Florida interval throwing program and soreness rules for the hour after throwing and the following day"
       },
       {

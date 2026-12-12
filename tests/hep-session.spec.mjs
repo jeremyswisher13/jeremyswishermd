@@ -80,6 +80,7 @@ async function offlineProduction(context) {
 async function visit(page, program = knee, origin = '') {
   await page.goto(`${origin}/${program.slug}/`);
   await expect(page.locator('[data-hep-launch]').first()).toBeVisible();
+  await expect(page.locator('.hep-fit-fallback')).toBeHidden();
   await expect(session(page)).toBeVisible();
 }
 
@@ -149,7 +150,7 @@ test('a phone user can follow a whole session with Done always on screen and fin
   await page.locator('[data-hep-launch-start]').click();
   const view = focusView(page);
   await expect(view.getByRole('heading', { name: 'Beginner Knee Osteoarthritis Exercises', exact: true })).toBeFocused();
-  await expect(view.locator('.hep-session-plan li')).toHaveText(knee.exercises.map(exercise => exercise.name));
+  await expect(view.locator('.hep-session-plan .hep-choice-name')).toHaveText(knee.exercises.map(exercise => exercise.name));
   await expect(view.locator('[data-hep-begin]')).toBeInViewport({ ratio: 1 });
   await view.locator('[data-hep-begin]').click();
   for (const exercise of knee.exercises) {
@@ -276,7 +277,10 @@ for (const program of programs) {
     await openIntro(page);
     const view = focusView(page);
     await expect(view.locator('.hep-first-stage')).toContainText(program.progression[0].text);
-    await expect(view.locator('.hep-session-plan li')).toHaveText(exercises.map(exercise => exercise.name));
+    await expect(view.locator('.hep-plan-instructions')).toHaveText(program.programIntro);
+    await expect(view.locator('.hep-session-plan input:checked')).toHaveCount(0);
+    await expect(view.locator('[data-hep-begin]')).toHaveText('Review all');
+    await expect(view.locator('.hep-session-plan .hep-choice-name')).toHaveText(exercises.map(exercise => exercise.name));
     await expect(view.locator('[data-hep-stop-signs]')).toHaveJSProperty('open', false);
     await view.locator('[data-hep-stop-signs] summary').click();
     await expect(view.locator('[data-hep-stop-signs] p')).toHaveText(program.red);
@@ -368,6 +372,9 @@ for (const slug of [
     await page.locator('[data-hep-launch-start]').click();
     const view = focusView(page);
     await expect(view.locator('.hep-first-stage')).toContainText(program.progression[0].text);
+    await expect(view.locator('.hep-plan-instructions')).toHaveText(program.programIntro);
+    await expect(view.locator('.hep-session-plan input:checked')).toHaveCount(0);
+    await expect(view.locator('[data-hep-begin]')).toHaveText('Review all');
     await view.locator('[data-hep-begin]').click();
     const exercises = guidedExercises(program);
     for (let index = 1; index < exercises.length; index += 1) await view.locator('[data-hep-skip]').click();
@@ -903,6 +910,8 @@ test('without JavaScript or a loaded session module the complete program remains
     try {
       await page.goto(new URL(`/${knee.slug}/`, baseURL).href);
       await expect(page.locator('[data-hep-launch]').first()).toBeHidden();
+      await expect(page.getByRole('link', {name: 'Check fit and safety', exact: true})).toHaveAttribute('href', '#fit');
+      await expect(page.locator('.hep-fit-fallback')).toBeVisible();
       await expect(session(page)).toBeHidden();
       await expect(page.locator('#program')).toBeVisible();
       await expect(page.locator('#response')).toBeVisible();
@@ -965,7 +974,8 @@ for (const program of mobilePrograms) {
     await page.keyboard.press('Tab');
     const focus = await page.evaluate(() => ({ tag: document.activeElement.tagName, inside: Boolean(document.activeElement.closest('[data-hep-focus]')) }));
     expect(focus.inside).toBe(true);
-    expect(['BUTTON', 'SUMMARY', 'A']).toContain(focus.tag);
+    expect(['BUTTON', 'SUMMARY', 'A', 'SELECT']).toContain(focus.tag);
+    if (focus.tag === 'SELECT') await expect(view.locator('[data-hep-dose-option]')).toBeFocused();
     const harderToggle = view.locator('[data-hep-harder]');
     await harderToggle.focus();
     await page.keyboard.press('Enter');

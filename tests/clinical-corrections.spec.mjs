@@ -222,7 +222,7 @@ for (const slug of ['patellofemoral-pain-exercises', 'patellofemoral-pain-return
     await page.goto(`/${slug}/`);
     const warning = await page.locator('#fit .urgent-panel p').innerText();
     expect(warning).toContain('Go to the emergency department now if your knee looks out of place');
-    expect(warning).toContain('same-day urgent assessment after a kneecap dislocation even if the kneecap moved back into place');
+    expect(warning).toContain('If the kneecap moved back into place after a kneecap dislocation, seek same-day urgent assessment');
     if (slug.includes('running')) {
       expect(warning).toContain('slipped hip growth plate (SCFE)');
       expect(warning).toContain('If you suspect this, go to the emergency department now');

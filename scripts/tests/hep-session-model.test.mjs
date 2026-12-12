@@ -195,3 +195,15 @@ test('a single set tracker only appears when it can describe the written dose', 
   }
 });
 
+
+test('only a consistent per-exercise log can omit exercises from the totals', () => {
+  const subset = { ...validRecord, completed: 1, skipped: 1, outcomes: ['done', 'skipped', 'not-planned', 'not-planned', 'not-planned'] };
+  assert.deepEqual(createSessionRecord(subset, 5), subset);
+  assert.notEqual(createSessionRecord(subset, 5).outcomes, subset.outcomes);
+  for (const fields of [{ completed: 2 }, { skipped: 0 }, { outcomes: undefined }, { outcomes: ['done','skipped'] },
+    { outcomes: ['done', 'skipped', 'bad', 'not-planned', 'not-planned'] },
+    { completed: 0, skipped: 0, outcomes: Array(5).fill('not-planned') }]) {
+    assert.equal(createSessionRecord({ ...subset, ...fields }, 5), null);
+  }
+  assert.deepEqual(createSessionRecord(validRecord, 5), validRecord);
+});

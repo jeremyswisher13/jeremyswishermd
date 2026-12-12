@@ -43,7 +43,7 @@ const requiredProgramFields = [
 ];
 const requiredExerciseFields = ['name', 'dose', 'frequency', 'how', 'easier', 'harder'];
 const guidedSessionSlugs = new Set(GUIDED_PROGRAM_SLUGS);
-const guidedSessionFields = ['slug', 'title', 'fitIntro', 'programIntro', 'frequency', 'equipment', 'checkpoint', 'goal', 'responseIntro', 'green', 'yellow', 'red', 'exercises'];
+const guidedSessionFields = ['slug', 'title', 'fitIntro', 'programIntro', 'frequency', 'equipment', 'checkpoint', 'goal', 'responseIntro', 'green', 'yellow', 'red', 'exercises', 'sessionHints'];
 const allowedProgramAudiences = new Set(['athlete']);
 const retiredSourceUrls = new Set([
     'https://www.massgeneral.org/assets/mgh/pdf/orthopaedics/sports-medicine/physical-therapy/rehabilitation-protocol-for-iliotibial-band-syndrome.pdf',
@@ -132,6 +132,11 @@ for (const program of programs) {
     assert(Array.isArray(program.sources) && program.sources.length >= 3, `${slug}: expected at least three sources`);
     assert(Array.isArray(program.related) && program.related.length === 3, `${slug}: expected three related links`);
 
+    for (const [name, hint] of Object.entries(program.sessionHints || {})) {
+        assert(program.exercises.some(exercise => exercise.name === name)
+            && typeof hint === 'string' && hint.trim() && hint.length <= 160,
+            `${slug}: invalid exercise choice hint for ${name}`);
+    }
     if (program.audiences !== undefined) {
         assert(Array.isArray(program.audiences) && program.audiences.length > 0, `${slug}: audiences must be a non-empty array`);
         assert(new Set(program.audiences).size === program.audiences.length, `${slug}: duplicate audience value`);
@@ -236,8 +241,8 @@ for (const program of programs) {
             }
         }
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
-        assert(page.includes('src="../hep-session.js?v=20261201-session-dates"'), `${slug}: guided-session module is missing`);
-        assert(page.includes('href="../hep-session.css?v=20261127-focus-session2"'), `${slug}: guided-session stylesheet is missing`);
+        assert(page.includes('src="../hep-session.js?v=20261212-session"'), `${slug}: guided-session module is missing`);
+        assert(page.includes('href="../hep-session.css?v=20261212-session"'), `${slug}: guided-session stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
     }
@@ -435,9 +440,9 @@ for (const program of programs) {
         `${program.slug}: library audience metadata does not match hep-programs.json`
     );
 
-    for (const token of getProgramSearchTokens(program.shortTitle)) {
-        const tokenMatches = programSearchEntryMatches(card.searchEntry, [token]);
-        assert(tokenMatches, `${program.slug}: search index is missing shortTitle token "${token}"`);
+    for (const title of [program.shortTitle, program.title, program.h1]) {
+        assert(programSearchEntryMatches(card.searchEntry, getProgramSearchTokens(title)),
+            `${program.slug}: the published title "${title}" does not return the program`);
     }
 }
 

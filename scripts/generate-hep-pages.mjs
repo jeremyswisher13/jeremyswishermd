@@ -15,7 +15,7 @@ const youtubeIdPattern = /^[A-Za-z0-9_-]{11}$/;
 const guidedSessionSlugs = new Set(GUIDED_PROGRAM_SLUGS);
 
 function renderGuidedSessionData(program, canonical, timerOptions) {
-    const fields = ['slug', 'title', 'fitIntro', 'programIntro', 'frequency', 'equipment', 'checkpoint', 'goal', 'responseIntro', 'green', 'yellow', 'red', 'exercises'];
+    const fields = ['slug', 'title', 'fitIntro', 'programIntro', 'frequency', 'equipment', 'checkpoint', 'goal', 'responseIntro', 'green', 'yellow', 'red', 'exercises', 'sessionHints'];
     const data = Object.fromEntries(fields.map(field => [field, program[field]]));
     if (program.guidedExerciseOrder) data.exercises = program.guidedExerciseOrder.map(index => program.exercises[index]);
     if (program.firstStrengthExercise !== undefined) {
@@ -181,6 +181,10 @@ function renderJumpLinks(program, indentation) {
     return links.filter(Boolean).map(link => indentation + link).join('\n');
 }
 
+function chapterTime(seconds) {
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+
 function renderVideoSection(video) {
     if (!video) return '';
 
@@ -213,6 +217,7 @@ function renderVideoSection(video) {
         '                            </div>',
         '                            <figcaption class="video-caption">',
         '                                <p>' + escapeHtml(video.description) + '</p>',
+        timingAttributes ? '                                <p>Suggested chapter from ' + chapterTime(video.startSeconds) + ' to ' + chapterTime(video.endSeconds) + '. YouTube may keep playing after this section.</p>' : '',
         '                                <a class="text-link" href="' + escapeHtml(watchUrl) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a>',
         '                            </figcaption>',
         '                        </figure>',
@@ -328,10 +333,10 @@ for (const program of programs) {
         PAGE_CLASS: 'hep-program-' + program.slug,
         PRINT_BUTTON_CLASS: guidedSession ? 'btn-outline' : 'btn-primary',
         SESSION_NOJS: guidedSession ? ',[data-hep-launch]' : '',
-        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261127-focus-session2">' : '',
+        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261212-session">' : '',
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261201-session-dates"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261212-session"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,
