@@ -210,11 +210,43 @@ export function createSessionRecord(value, exerciseCount) {
     return record;
 }
 
+// A tab still running the original v1 player rejects the entire log unless
+// every exercise is accounted for. For a partial session, use its supported
+// workout rows and reserve a label on empty skipped rows for unassigned items.
+// Older tabs preserve this label even when they rewrite the log. Do not use a
+// separate storage key, which could survive a patient's opt-out in another tab.
+const UNPLANNED_LABEL = 'Not planned';
+export function storedSessionRecord(record, options) {
+    if (!record.outcomes?.includes('not-planned')) return record;
+    const { outcomes, ...stored } = record;
+    stored.skipped = outcomes.length - record.completed;
+    stored.workout = outcomes.map((status, index) => {
+        const row = record.workout?.[index] || { status, measure: options?.[index]?.measure || 'reps', sets: [] };
+        return status === 'not-planned' ? { ...row, status: 'skipped', label: UNPLANNED_LABEL } : row;
+    });
+    return stored;
+}
+
+function readStoredRecord(value, exerciseCount) {
+    const record = createSessionRecord(value, exerciseCount);
+    if (!record?.workout || record.outcomes) return record;
+    const unassigned = row => row.status === 'skipped' && row.label === UNPLANNED_LABEL;
+    if (!record.workout.some(unassigned)) return record;
+    record.outcomes = record.workout.map(row => unassigned(row) ? 'not-planned' : row.status);
+    record.skipped = record.outcomes.filter(status => status === 'skipped').length;
+    if (record.workout.some(row => row.sets.length)) {
+        record.workout.forEach((row, index) => { row.status = record.outcomes[index]; });
+    } else {
+        delete record.workout;
+    }
+    return createSessionRecord(record, exerciseCount);
+}
+
 export function validateProgressStore(value, slug, exerciseCount) {
     if (!isObject(value) || value.version !== SESSION_STORAGE_VERSION || value.slug !== slug || !SUPPORTED_PROGRAM_SLUGS.has(slug)) return null;
     if (!Number.isInteger(exerciseCount) || exerciseCount < 1 || exerciseCount > 24) return null;
     if (!isText(value.goal, 140, true) || !Array.isArray(value.records)) return null;
-    const records = value.records.slice(0, MAX_RECORDS).map(record => createSessionRecord(record, exerciseCount));
+    const records = value.records.slice(0, MAX_RECORDS).map(record => readStoredRecord(record, exerciseCount));
     if (records.some(record => record === null) || new Set(records.map(record => record.id)).size !== records.length) return null;
     const store = { version: SESSION_STORAGE_VERSION, slug, goal: value.goal, records };
     for (const field of ['generation', 'clearRevision']) {
@@ -547,7 +579,7 @@ function initializeGuidedSession(root, program) {
                 version: SESSION_STORAGE_VERSION,
                 slug: program.slug,
                 goal: state.goal,
-                records: state.records.slice(0, MAX_RECORDS)
+                records: state.records.slice(0, MAX_RECORDS).map(record => storedSessionRecord(record, program.workoutOptions))
             };
             if (state.generation !== undefined) nextStore.generation = state.generation;
             if (state.clearRevision !== undefined) nextStore.clearRevision = state.clearRevision;
