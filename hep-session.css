@@ -69,6 +69,8 @@
     scroll-margin-top: 104px;
 }
 
+/* The program-fit link reserves a usable first action until the player is ready. */
+[data-hep-launch-start]:not([hidden]) + .hep-fit-fallback,
 [data-hep-launch][hidden],
 .hep-session[hidden],
 .hep-session [hidden],
@@ -903,6 +905,13 @@ html.hep-focus-open body {
     min-height: 54px;
 }
 
+.hep-session .hep-focus-foot [data-hep-choose] {
+    flex: 2 1 auto;
+    padding-inline: 10px;
+}
+.hep-session .hep-focus-foot [data-hep-choose][hidden] { display: none; }
+.hep-session .hep-focus-foot [data-hep-begin].is-secondary { padding-inline: 10px; }
+
 .hep-session .hep-focus-foot :is([data-hep-done], [data-hep-begin], [data-hep-finish-done]) {
     flex: 1 1 auto;
 }
@@ -1076,33 +1085,40 @@ html.hep-focus-open body {
     margin: 0 0 18px;
     padding: 0;
     list-style: none;
-    counter-reset: hep-plan;
     border-top: 1px solid var(--color-border);
 }
-
 .hep-session .hep-session-plan li {
-    display: flex;
-    gap: 12px;
-    padding: 11px 0;
     border-bottom: 1px solid var(--color-border);
+}
+.hep-session .hep-session-plan label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    padding: 13px 2px;
+    cursor: pointer;
     color: var(--color-dark);
     font-weight: 600;
-    counter-increment: hep-plan;
 }
-
-.hep-session .hep-session-plan li::before {
-    content: counter(hep-plan);
+.hep-session .hep-session-plan input {
     flex: none;
-    display: inline-grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #e7eff3;
-    color: var(--color-primary-dark);
-    font-size: 0.85rem;
-    font-weight: 700;
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+    accent-color: var(--color-primary-dark);
 }
+.hep-session .hep-session-plan small {
+    display: block;
+    margin-top: 3px;
+    font-size: .91rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+.hep-session .hep-session-plan label:has(:checked) {
+    color: var(--color-primary-dark);
+    background: rgba(22, 79, 121, 0.06);
+}
+.hep-session .hep-plan-instructions { margin: 6px 0 16px; }
 
 .hep-session .hep-focus-body > .hep-session-prescription {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -1152,4 +1168,42 @@ html.hep-focus-open body {
 
 @media print {
     .hep-session .hep-session-dialog { display: none !important; }
+}
+
+/* Choosing a tracking option is separate from reading the exercise cues. */
+.hep-dose-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 14px 0;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+.hep-dose-choice select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 7px 12px;
+    border: 1px solid var(--color-primary-dark);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: inherit;
+    font: inherit;
+}
+.hep-dose-cue:empty, .hep-dose-warning:empty { display: none; }
+.hep-dose-cue:not(:empty) {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 3px solid var(--color-primary-dark);
+    color: var(--color-dark);
+}
+.hep-session .hep-dose-tools .hep-workout-timer {
+    margin: 12px 0 16px;
+    padding: 0;
+    border: 0;
+}
+.hep-session .hep-session-modifier [data-hep-use-option] {
+    display: flex;
+    margin: 12px 0 4px;
+    border-color: var(--color-primary-dark);
 }

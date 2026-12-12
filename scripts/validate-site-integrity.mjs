@@ -231,7 +231,7 @@ for (const file of htmlFiles) {
     }
 
     const expectedScriptCacheKey = displayFile === 'home-exercise-programs/index.html'
-        ? '20261201-exercise-results' : sharedScriptCacheKey;
+        ? '20261212-exercise-results' : sharedScriptCacheKey;
     const sharedScriptReferences = [...html.matchAll(/<script\b[^>]*\bsrc="[^"]*script\.js\?v=([^"]+)"/gi)];
     if (sharedScriptReferences.length !== 1) {
         errors.push(displayFile + ': expected exactly one versioned shared script reference');
@@ -954,8 +954,8 @@ if (
 }
 
 const patientSearchExpectations = new Map([
-    ['OA', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/']],
-    ['O.A.', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/']],
+    ['OA', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/', '../thumb-cmc-osteoarthritis-exercises/']],
+    ['O.A.', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/', '../thumb-cmc-osteoarthritis-exercises/']],
     ['IT', ['../iliotibial-band-syndrome-exercises/']],
     ['I.T. band', ['../iliotibial-band-syndrome-exercises/']],
     ['ITBS', ['../iliotibial-band-syndrome-exercises/']],

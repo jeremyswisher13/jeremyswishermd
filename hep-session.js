@@ -1,6 +1,6 @@
 // Optional patient session tools. Clinical instructions come from the page's
 // generated program data; personal entries stay in memory or opted-in storage.
-import { MAX_PROGRESS_BYTES, MAX_SETS, appendWorkoutDetails, describeSet, hasRecordedSetDetails, mountExerciseTimer, stopActiveTimer, validateWorkoutEntries, validateWorkoutOptions } from './hep-workout.js?v=20261127-focus-session1';
+import { MAX_PROGRESS_BYTES, MAX_SETS, appendWorkoutDetails, describeSet, hasRecordedSetDetails, mountExerciseTimer, stopActiveTimer, validateWorkoutEntries, validateWorkoutOptions } from './hep-workout.js?v=20261212-session';
 export const SESSION_STORAGE_VERSION = 1;
 export const MAX_RECORDS = 30;
 export const NEXT_MORNING_RESPONSES = Object.freeze([
@@ -94,6 +94,34 @@ export function doseSetRange(dose) {
     return { minimum, maximum };
 }
 
+export function setTapInstruction(dose) {
+    if (/\b(?:per|each) side\b/i.test(dose)) return 'Tap one circle per set after completing both sides.';
+    if (/\beach selected direction\b/i.test(dose)) return 'Tap one circle per set after completing all selected directions.';
+    if (/\beach direction\b/i.test(dose)) return /, or /.test(dose)
+        ? 'Tap a circle after each set. For band walks, count both directions as one set.'
+        : 'Tap one circle per set after completing both directions.';
+    return 'Tap a circle after each set.';
+}
+
+// Only explicit set instructions count. A readiness criterion such as "after
+// 3 sets" or a weekly time increment must never become a selectable dose.
+export function doseOptions(exercise, presets = [], guided = true) {
+    const range = guided ? doseSetRange(exercise.dose) : null;
+    const starting = presets.filter(preset => !preset.variant);
+    const options = { starting: { range, timers: starting } };
+    for (const kind of ['easier', 'harder']) {
+        const instruction = range && /\b(?:use|toward|start with|progress to) ((?:one|\d+) sets?)\b/i.exec(exercise[kind]);
+        const sets = instruction && doseSetRange(instruction[1].replace(/^one/i, '1'));
+        const alternate = presets.filter(preset => preset.variant === kind);
+        if (!sets && !alternate.length) continue;
+        options[kind] = {
+            range: alternate.some(timer => timer.replacesSets) ? null : sets || range,
+            timers: alternate.length ? [...alternate, ...starting.filter(timer => timer.label.startsWith('Rest '))] : starting
+        };
+    }
+    return options;
+}
+
 export function validateProgramData(value) {
     if (!isObject(value) || !SUPPORTED_PROGRAM_SLUGS.has(value.slug)) return null;
     if (!PROGRAM_FIELDS.every(field => isText(value[field], 6000))) return null;
@@ -112,13 +140,22 @@ export function validateProgramData(value) {
     if (Number.isInteger(value.strengthStartIndex) && value.strengthStartIndex > 0 && value.strengthStartIndex < result.exercises.length) {
         result.strengthStartIndex = value.strengthStartIndex;
     }
+    if (isObject(value.sessionHints)) {
+        result.sessionHints = Object.fromEntries(result.exercises
+            .filter(({ name }) => isText(value.sessionHints[name], 160))
+            .map(({ name }) => [name, value.sessionHints[name]]));
+    }
     if (isObject(value.timerOptions)) {
         result.timerOptions = Object.fromEntries(result.exercises.flatMap(({ name }) => {
             const choices = value.timerOptions[name];
             if (!Array.isArray(choices) || !choices.length || choices.length > 12
                 || !choices.every(choice => isObject(choice) && isText(choice.label, 60)
-                    && Number.isInteger(choice.seconds) && choice.seconds > 0 && choice.seconds <= 3600)) return [];
-            return [[name, choices.map(({ label, seconds }) => ({ label, seconds }))]];
+                    && Number.isInteger(choice.seconds) && choice.seconds > 0 && choice.seconds <= 3600
+                    && (choice.variant === undefined || ['easier', 'harder'].includes(choice.variant))
+                    && (choice.replacesSets === undefined || (choice.variant && choice.replacesSets === true)))) return [];
+            return [[name, choices.map(({ label, seconds, variant, replacesSets }) => ({
+                label, seconds, ...(variant && { variant }), ...(replacesSets && { replacesSets })
+            }))]];
         }));
     }
     const options = validateWorkoutOptions(value.workoutOptions, result.exercises.length);
@@ -130,7 +167,18 @@ export function createSessionRecord(value, exerciseCount) {
     if (!isObject(value) || !Number.isInteger(exerciseCount) || exerciseCount < 1 || exerciseCount > 24) return null;
     if (!isText(value.id, 100) || !/^[a-zA-Z0-9_-]+$/.test(value.id) || !isValidSessionDate(value.date)) return null;
     if (!Number.isInteger(value.completed) || !Number.isInteger(value.skipped) || value.completed < 0 || value.skipped < 0) return null;
-    if (value.completed + value.skipped !== exerciseCount || !RESPONSE_VALUES.has(value.response)) return null;
+    if (!RESPONSE_VALUES.has(value.response)) return null;
+    // Old logs contain only totals. New ones distinguish an unassigned movement from a skip.
+    if (value.outcomes === undefined) {
+        if (value.completed + value.skipped !== exerciseCount) return null;
+    } else {
+        const outcomes = value.outcomes;
+        if (!Array.isArray(outcomes) || outcomes.length !== exerciseCount
+            || !outcomes.every(step => ['done', 'skipped', 'not-planned'].includes(step))
+            || value.completed + value.skipped === 0
+            || outcomes.filter(step => step === 'done').length !== value.completed
+            || outcomes.filter(step => step === 'skipped').length !== value.skipped) return null;
+    }
     if (!isText(value.notes, 200, true) || !isText(value.goal, 140, true)) return null;
     const record = {
         id: value.id,
@@ -147,9 +195,11 @@ export function createSessionRecord(value, exerciseCount) {
             record[field] = value[field];
         }
     }
+    if (value.outcomes) record.outcomes = [...value.outcomes];
     if (value.workout !== undefined) {
         const workout = validateWorkoutEntries(value.workout, exerciseCount, value.completed);
-        if (!workout) return null;
+        if (!workout || workout.some(({ status }, index) => record.outcomes
+            ? status !== record.outcomes[index] : status === 'not-planned')) return null;
         record.workout = workout;
     }
     if (value.setCounts !== undefined) {
@@ -160,11 +210,43 @@ export function createSessionRecord(value, exerciseCount) {
     return record;
 }
 
+// A tab still running the original v1 player rejects the entire log unless
+// every exercise is accounted for. For a partial session, use its supported
+// workout rows and reserve a label on empty skipped rows for unassigned items.
+// Older tabs preserve this label even when they rewrite the log. Do not use a
+// separate storage key, which could survive a patient's opt-out in another tab.
+const UNPLANNED_LABEL = 'Not planned';
+export function storedSessionRecord(record, options) {
+    if (!record.outcomes?.includes('not-planned')) return record;
+    const { outcomes, ...stored } = record;
+    stored.skipped = outcomes.length - record.completed;
+    stored.workout = outcomes.map((status, index) => {
+        const row = record.workout?.[index] || { status, measure: options?.[index]?.measure || 'reps', sets: [] };
+        return status === 'not-planned' ? { ...row, status: 'skipped', label: UNPLANNED_LABEL } : row;
+    });
+    return stored;
+}
+
+function readStoredRecord(value, exerciseCount) {
+    const record = createSessionRecord(value, exerciseCount);
+    if (!record?.workout || record.outcomes) return record;
+    const unassigned = row => row.status === 'skipped' && row.label === UNPLANNED_LABEL;
+    if (!record.workout.some(unassigned)) return record;
+    record.outcomes = record.workout.map(row => unassigned(row) ? 'not-planned' : row.status);
+    record.skipped = record.outcomes.filter(status => status === 'skipped').length;
+    if (record.workout.some(row => row.sets.length)) {
+        record.workout.forEach((row, index) => { row.status = record.outcomes[index]; });
+    } else {
+        delete record.workout;
+    }
+    return createSessionRecord(record, exerciseCount);
+}
+
 export function validateProgressStore(value, slug, exerciseCount) {
     if (!isObject(value) || value.version !== SESSION_STORAGE_VERSION || value.slug !== slug || !SUPPORTED_PROGRAM_SLUGS.has(slug)) return null;
     if (!Number.isInteger(exerciseCount) || exerciseCount < 1 || exerciseCount > 24) return null;
     if (!isText(value.goal, 140, true) || !Array.isArray(value.records)) return null;
-    const records = value.records.slice(0, MAX_RECORDS).map(record => createSessionRecord(record, exerciseCount));
+    const records = value.records.slice(0, MAX_RECORDS).map(record => readStoredRecord(record, exerciseCount));
     if (records.some(record => record === null) || new Set(records.map(record => record.id)).size !== records.length) return null;
     const store = { version: SESSION_STORAGE_VERSION, slug, goal: value.goal, records };
     for (const field of ['generation', 'clearRevision']) {
@@ -217,14 +299,12 @@ function initializeGuidedSession(root, program) {
     const firstStage = document.querySelector('#progress .care-step p')?.textContent;
     const exerciseCount = program.exercises.length;
     const perExercise = value => program.exercises.map(() => value);
-    // Only exercises the program marks as using resistance offer the optional box.
-    const canRecordLoad = Boolean(program.workoutOptions?.some(option => option.resistance));
     const state = {
         records: [], goal: '', draftGoal: null, keep: false, storageAvailable: true, hasStoredData: false,
         generation: undefined, clearRevision: undefined,
         changedIds: new Set(), goalChanged: false, historyNeedsRefresh: false,
-        steps: perExercise(null), setCounts: perExercise(0), loads: perExercise(''), shown: perExercise(''),
-        index: 0, started: false, recordLoad: false, settingsOpen: false, savedId: null, exerciseTimer: null,
+        steps: perExercise(null), setCounts: perExercise(0), loads: perExercise(''), shown: perExercise(''), variants: perExercise('starting'),
+        order: [], index: 0, started: false, recordLoad: false, settingsOpen: false, savedId: null, exerciseTimer: null,
         date: localDateString(), notes: '', response: 'not-checked', view: 'welcome', resumeView: 'exercise', afterClose: '',
         printout: null, printTimer: null, printing: false
     };
@@ -367,7 +447,7 @@ function initializeGuidedSession(root, program) {
     const storageDetails = element('details', 'hep-session-options');
     storageDetails.append(element('summary', '', 'What gets saved?'));
     paragraph(storageDetails, DRAFT_PROGRESS_HELP);
-    paragraph(storageDetails, 'Entries stay in this browser. Clearing browser data can erase them. Printing a summary does not send it to your doctor.');
+    paragraph(storageDetails, 'Saved entries include the exercises you mark done or skipped. Entries stay in this browser. Clearing browser data can erase them. Printing a summary does not send it to your doctor.');
     const privacyLink = element('a', '', 'Privacy and device storage');
     privacyLink.href = '../privacy/#exercise-progress';
     storageDetails.append(privacyLink);
@@ -408,8 +488,7 @@ function initializeGuidedSession(root, program) {
         if (clear) clear.disabled = !canClearProgress();
     }
     function updateStorageHelp() {
-        const saved = focusBody.querySelector('[data-hep-saved]');
-        if (saved) saved.textContent = savedEntryMessage();
+        refreshEntryStatus();
         if (!state.storageAvailable) {
             storageHelp.textContent = `Browser storage is unavailable. ${UNSAVED_ENTRIES_HELP}`;
         } else if (state.keep) {
@@ -474,7 +553,7 @@ function initializeGuidedSession(root, program) {
         clearProgressInMemory(revision);
         announce('Progress cleared for this program in another tab. Device saving is off.');
     }
-    function persistProgress({ explicitOptIn = false } = {}) {
+    function persistProgress({ explicitOptIn = false, newEntry = null } = {}) {
         if (!state.keep) return true;
         try {
             if (observeProgressClear(readClearRevision())) return false;
@@ -489,14 +568,18 @@ function initializeGuidedSession(root, program) {
                 return false;
             }
             if (explicitOptIn) state.generation = stored?.generation || newRecordId();
+            // A tab opened before opt-in may never have seen the saved goal.
+            // Only a deliberate goal edit (including clearing it) replaces it.
+            if (stored && !state.goalChanged) {
+                state.goal = stored.goal;
+                if (newEntry) newEntry.goal = stored.goal;
+            }
             state.records = mergeProgressRecords(state.records, stored?.records || [], state.changedIds);
-            const savedGoal = state.goalChanged || explicitOptIn ? state.goal : stored?.goal || '';
-            state.goal = savedGoal;
             const nextStore = {
                 version: SESSION_STORAGE_VERSION,
                 slug: program.slug,
-                goal: savedGoal,
-                records: state.records.slice(0, MAX_RECORDS)
+                goal: state.goal,
+                records: state.records.slice(0, MAX_RECORDS).map(record => storedSessionRecord(record, program.workoutOptions))
             };
             if (state.generation !== undefined) nextStore.generation = state.generation;
             if (state.clearRevision !== undefined) nextStore.clearRevision = state.clearRevision;
@@ -530,6 +613,7 @@ function initializeGuidedSession(root, program) {
         if (storageCheckbox.checked) {
             state.keep = true;
             if (persistProgress({ explicitOptIn: true })) announce(`Saving is on for completed log entries in this browser. ${DRAFT_PROGRESS_HELP}`);
+            refreshHistoryFromStorage();
         } else {
             state.keep = false;
             try {
@@ -736,12 +820,15 @@ function initializeGuidedSession(root, program) {
         heading.id = 'hep-focus-title';
         return heading;
     }
-    function startSession() {
-        state.steps = perExercise(null);
+    function startSession(order) {
+        // Keep every saved set, timer and load indexed by its original program position.
+        state.order = order;
+        state.steps = program.exercises.map((_, index) => order.includes(index) ? null : 'not-planned');
         state.setCounts = perExercise(0);
         state.loads = perExercise('');
         state.shown = perExercise('');
-        state.index = 0;
+        state.variants = perExercise('starting');
+        state.index = order[0];
         state.started = true;
         state.savedId = null;
         state.settingsOpen = false;
@@ -749,6 +836,7 @@ function initializeGuidedSession(root, program) {
         state.draftGoal = null;
         state.notes = '';
         state.response = 'not-checked';
+        refreshEntryStatus();
         renderExercise(true);
         announce('Session started. Follow the instructions for each exercise due today.');
     }
@@ -758,11 +846,13 @@ function initializeGuidedSession(root, program) {
         showInlineSections();
         if (state.started) {
             const heading = panelHeading('Session in progress');
-            if (state.resumeView === 'finish') {
+            if (hasPendingEntryEdits()) {
+                paragraph(panel, 'Your entry has unsaved changes. Return to the session to finish editing. Starting over discards your changes.');
+            } else if (state.resumeView === 'finish') {
                 const unmarked = state.steps.filter(step => step === null).length;
                 paragraph(panel, unmarked ? unmarkedMessage(unmarked) : 'Every exercise is marked. Return to save or finish this session.');
             } else {
-                paragraph(panel, `Exercise ${state.index + 1} of ${exerciseCount}: ${program.exercises[state.index].name}`);
+                paragraph(panel, `Exercise ${state.order.indexOf(state.index) + 1} of ${state.order.length}: ${program.exercises[state.index].name}`);
             }
             const actions = element('div', 'hep-session-actions');
             actions.append(button('Return to session', returnToSession, 'data-hep-resume'),
@@ -773,7 +863,7 @@ function initializeGuidedSession(root, program) {
             return;
         }
         const heading = panelHeading('Your next session');
-        paragraph(panel, `${exerciseCount} exercises, one screen at a time.`);
+        paragraph(panel, `${exerciseCount} exercises available. Choose the ones due today.`);
         const actions = element('div', 'hep-session-actions');
         actions.append(button('Start session', renderIntro, 'data-hep-start'), button('Progress log', () => renderHistory(true), 'data-hep-log', false, true));
         panel.append(actions, definitionList([['How often', program.frequency], ['Equipment', program.equipment]]));
@@ -795,17 +885,56 @@ function initializeGuidedSession(root, program) {
         openFocus();
         focusHead.append(closeButton(), element('p', 'hep-focus-label', 'Guided session'));
         const heading = focusHeadingElement(document.getElementById('page-title')?.textContent.trim() || program.title);
-        focusBody.append(heading, definitionList([['Today', `${exerciseCount} exercises`], ['How often', program.frequency], ['Equipment', program.equipment]]));
+        focusBody.append(heading, definitionList([['How often', program.frequency], ['Equipment', program.equipment]]));
+        focusBody.append(element('h4', '', 'Which exercises are due today?'));
+        paragraph(focusBody, program.programIntro, 'hep-plan-instructions');
         if (firstStage) {
             const cue = element('p', 'hep-first-stage');
             cue.append(element('strong', '', 'Where to start'), document.createTextNode(firstStage));
             focusBody.append(cue);
         }
-        const plan = element('ol', 'hep-session-plan');
-        plan.setAttribute('aria-label', 'Exercises in this session');
-        program.exercises.forEach(exercise => plan.append(element('li', '', exercise.name)));
-        focusBody.append(plan, stopSigns());
-        focusFoot.append(button('Begin', startSession, 'data-hep-begin'));
+        const choicesHeading = element('h4', '', 'Available exercises');
+        focusBody.append(stopSigns(), choicesHeading);
+        paragraph(focusBody, 'Check only the exercises in your plan for today. Leave the boxes empty to review all options one at a time.', 'hep-session-entry-meta');
+        const plan = element('ul', 'hep-session-plan');
+        plan.setAttribute('aria-label', 'Choose exercises for today');
+        const checked = () => boxes.flatMap((box, index) => box.checked ? [index] : []);
+        const jump = button('Choose exercises', () => focusHeading(choicesHeading), 'data-hep-choose');
+        const begin = button('Review all', () => {
+            const selected = checked();
+            startSession(selected.length ? selected : boxes.map((_, index) => index));
+        }, 'data-hep-begin', true);
+        const boxes = program.exercises.map((exercise, index) => {
+            const row = element('li');
+            const label = element('label');
+            const box = element('input');
+            box.type = 'checkbox';
+            const text = element('span');
+            const name = element('span', 'hep-choice-name', exercise.name);
+            name.id = `hep-choice-${index}`;
+            box.setAttribute('aria-labelledby', name.id);
+            text.append(name);
+            const hint = program.sessionHints?.[exercise.name];
+            if (hint) {
+                const note = element('small', '', hint);
+                note.id = `hep-choice-hint-${index}`;
+                box.setAttribute('aria-describedby', note.id);
+                text.append(note);
+            }
+            box.addEventListener('change', () => {
+                const size = checked().length;
+                jump.hidden = size > 0;
+                begin.classList.toggle('is-secondary', !size);
+                begin.textContent = size ? `Begin ${size} ${size === 1 ? 'exercise' : 'exercises'}` : 'Review all';
+                announce(begin.textContent);
+            });
+            label.append(box, text);
+            row.append(label);
+            plan.append(row);
+            return box;
+        });
+        focusBody.append(plan);
+        focusFoot.append(jump, begin);
         focusHeading(heading);
     }
     function stopSigns() {
@@ -839,7 +968,7 @@ function initializeGuidedSession(root, program) {
         group.setAttribute('role', 'group');
         const optional = maximum === minimum ? ''
             : maximum - minimum === 1 ? ` Set ${maximum} is optional.` : ` Sets ${minimum + 1} to ${maximum} are optional.`;
-        const label = element('p', 'hep-session-sets-label', `Tap a circle after each set.${optional}`);
+        const label = element('p', 'hep-session-sets-label', `${setTapInstruction(program.exercises[index].dose)}${optional}`);
         label.id = 'hep-sets-label';
         group.setAttribute('aria-labelledby', label.id);
         const row = element('div', 'hep-session-set-row');
@@ -898,7 +1027,69 @@ function initializeGuidedSession(root, program) {
         }
         return wrapper;
     }
-    function modifiers(exercise) {
+    function doseControls(card, exercise, index) {
+        const guided = index !== undefined;
+        const presets = program.timerOptions?.[exercise.name] || [];
+        const options = doseOptions(exercise, presets, guided);
+        const initial = guided ? state.variants[index] : 'starting';
+        if (Object.keys(options).length === 1) {
+            if (options.starting.range) card.append(setTracker(options.starting.range));
+            if (presets.length) {
+                const timer = mountExerciseTimer(card, presets);
+                if (guided) state.exerciseTimer = timer;
+            }
+            return null;
+        }
+        const label = element('label', 'hep-dose-choice', guided ? 'Track' : 'Timer for');
+        const select = element('select');
+        select.setAttribute('data-hep-dose-option', '');
+        const names = { starting: 'Starting dose', easier: 'Easier option', harder: 'Harder option' };
+        if (!guided && !options.starting.timers.length) names.starting = 'No starting timer';
+        if (options.easier?.timers.some(timer => timer.replacesSets)) names.easier = 'Easier timed holds';
+        for (const kind of Object.keys(options)) {
+            const option = element('option', '', names[kind]);
+            option.value = kind;
+            select.append(option);
+        }
+        label.append(select);
+        const status = element('div');
+        status.setAttribute('role', 'status');
+        const cue = element('p', 'hep-dose-cue');
+        const warning = element('p', 'hep-dose-warning');
+        status.append(warning, cue);
+        const tools = element('div', 'hep-dose-tools');
+        tools.addEventListener('click', () => { warning.textContent = ''; });
+        card.append(label, status, tools);
+        let timer, selected;
+        function choose(kind) {
+            warning.textContent = '';
+            if (selected === kind) return;
+            const { range, timers } = options[kind];
+            if (timer?.active || (guided && state.setCounts[index] > (range?.maximum || 0))) {
+                select.value = selected;
+                warning.textContent = timer?.active ? 'Finish or cancel the timer before switching options.'
+                    : 'Unmark extra sets before switching options.';
+                return;
+            }
+            selected = select.value = kind;
+            if (guided) {
+                state.variants[index] = kind;
+                card.querySelector('.hep-session-prescription dt').textContent = kind === 'starting' ? 'How much' : 'Starting dose';
+                const how = card.querySelector(':scope > h4');
+                if (how) how.textContent = kind === 'starting' ? 'How to do it' : 'How to do the starting exercise';
+            }
+            cue.textContent = kind === 'starting' ? '' : exercise[kind];
+            timer?.cleanup();
+            tools.replaceChildren();
+            if (range) tools.append(setTracker(range));
+            if (presets.length) timer = mountExerciseTimer(tools, timers);
+            if (guided) state.exerciseTimer = timer;
+        }
+        choose(initial);
+        select.addEventListener('change', () => choose(select.value));
+        return { options, use(kind) { choose(kind); focusInBody(select); } };
+    }
+    function modifiers(exercise, tracker) {
         const index = state.index;
         const wrapper = element('div', 'hep-session-modifiers');
         const toggles = element('div', 'hep-session-modifier-buttons');
@@ -915,6 +1106,9 @@ function initializeGuidedSession(root, program) {
             box.replaceChildren();
             if (!kind) return;
             box.append(element('h4', '', kinds.find(([name]) => name === kind)[2]), element('p', '', exercise[kind]));
+            if (tracker?.options[kind]) {
+                box.append(button('Use this option', () => tracker.use(kind), 'data-hep-use-option', true));
+            }
             if (kind === 'harder') box.append(pageLink('When to move to the next stage', 'progress'));
         };
         kinds.forEach(([kind, label]) => {
@@ -937,16 +1131,18 @@ function initializeGuidedSession(root, program) {
         const exercise = program.exercises[state.index];
         const { completed, skipped } = counts();
         const markedCount = completed + skipped;
-        const finishNext = state.index === exerciseCount - 1 ||
-            (markedCount === exerciseCount - 1 && state.steps[state.index] === null);
+        const current = state.order.indexOf(state.index);
+        const total = state.order.length;
+        const finishNext = current === total - 1 ||
+            (markedCount === total - 1 && state.steps[state.index] === null);
         const progressGroup = element('div', 'hep-session-progress');
-        const position = element('p', '', `Exercise ${state.index + 1} of ${exerciseCount}`);
+        const position = element('p', '', `Exercise ${current + 1} of ${total}`);
         position.id = 'hep-exercise-position';
         const progress = element('progress');
-        progress.max = exerciseCount;
+        progress.max = total;
         progress.value = markedCount;
         progress.setAttribute('aria-label', 'Exercises marked done or skipped');
-        progress.setAttribute('aria-valuetext', `${markedCount} of ${exerciseCount} exercises marked`);
+        progress.setAttribute('aria-valuetext', `${markedCount} of ${total} exercises marked`);
         progressGroup.append(position, progress);
         focusHead.append(closeButton(), progressGroup);
         const card = element('article', 'hep-session-exercise');
@@ -956,22 +1152,21 @@ function initializeGuidedSession(root, program) {
         heading.setAttribute('aria-describedby', position.id);
         const prescription = definitionList([['How much', exercise.dose], ['How often', exercise.frequency]]);
         card.append(heading, prescription);
-        if (state.index === 0 && program.strengthStartIndex !== undefined) {
+        if (current === 0 && program.strengthStartIndex !== undefined && state.index < program.strengthStartIndex) {
             // The first impact drill requires clearance. Put this choice before its running dose.
             const startingCue = element('p', 'hep-first-stage');
             startingCue.append(element('strong', '', 'Where to start'), document.createTextNode(firstStage || program.programIntro));
-            prescription.before(startingCue, button('Go to strength exercises', () => {
-                state.index = program.strengthStartIndex;
+            prescription.before(startingCue);
+            const strength = state.order.find(index => index >= program.strengthStartIndex);
+            if (strength !== undefined) prescription.before(button('Go to strength exercises', () => {
+                state.index = strength;
                 renderExercise(true);
             }, 'data-hep-strength-start', true));
         }
-        const range = doseSetRange(exercise.dose);
-        if (range) card.append(setTracker(range));
-        const presets = program.timerOptions?.[exercise.name] || [];
-        if (presets.length) state.exerciseTimer = mountExerciseTimer(card, presets);
-        const howHeading = element('h4', '', 'How to do it');
-        card.append(howHeading, element('p', '', exercise.how), modifiers(exercise));
-        if (canRecordLoad) {
+        const tracker = doseControls(card, exercise, state.index);
+        const howHeading = element('h4', '', state.variants[state.index] === 'starting' ? 'How to do it' : 'How to do the starting exercise');
+        card.append(howHeading, element('p', '', exercise.how), modifiers(exercise, tracker));
+        if (state.order.some(index => program.workoutOptions?.[index].resistance)) {
             const showLoad = () => {
                 card.querySelector('.hep-session-load')?.remove();
                 if (state.recordLoad && program.workoutOptions[state.index].resistance) howHeading.before(loadField());
@@ -992,7 +1187,7 @@ function initializeGuidedSession(root, program) {
             focusBody.append(options);
         }
         if (state.steps[state.index]) paragraph(card, `Previously marked ${state.steps[state.index] === 'done' ? 'done' : 'skipped'}. You can change this with the buttons below.`, 'hep-session-entry-meta');
-        if (state.index === 0) paragraph(card, 'Skip an exercise if it is for another day or a later stage, or if your clinician told you to leave it out.', 'hep-session-entry-meta');
+        if (current === 0) paragraph(card, 'Skip an exercise if it is for another day or a later stage, or if your clinician told you to leave it out.', 'hep-session-entry-meta');
         card.append(stopSigns());
         focusBody.append(card);
         const advance = choice => {
@@ -1001,15 +1196,15 @@ function initializeGuidedSession(root, program) {
                 if (state.savedId) saveExerciseCorrections();
                 renderFinish(true);
             } else {
-                state.index += 1;
+                state.index = state.order[current + 1];
                 renderExercise(true);
             }
         };
         const previous = iconButton('Previous exercise', 'back', () => {
-            state.index -= 1;
+            state.index = state.order[current - 1];
             renderExercise(true);
         }, 'data-hep-back');
-        previous.disabled = state.index === 0;
+        previous.disabled = current === 0;
         focusFoot.append(previous,
             button(finishNext ? 'Skip & finish' : 'Skip', () => advance('skipped'), 'data-hep-skip', true),
             button(finishNext ? 'Done & finish' : 'Done', () => advance('done'), 'data-hep-done'));
@@ -1060,7 +1255,7 @@ function initializeGuidedSession(root, program) {
     function exerciseResults() {
         const setCounts = state.steps.map((step, index) => step === 'done' ? state.setCounts[index] : 0);
         return {
-            ...counts(),
+            ...counts(), outcomes: [...state.steps],
             setCounts: setCounts.some(Boolean) ? setCounts : undefined,
             workout: sessionWorkout() || undefined
         };
@@ -1084,8 +1279,10 @@ function initializeGuidedSession(root, program) {
         dateField.input.required = true;
         dateField.input.min = '1000-01-01';
         dateField.input.max = '9999-12-31';
-        const savedGoal = state.records.find(record => record.id === state.savedId)?.goal ?? state.goal;
-        const goalField = textField('Activity goal (optional)', 'hep-session-goal', 'text', state.draftGoal ?? savedGoal, 140, value => { state.draftGoal = value; });
+        const savedGoal = () => state.records.find(record => record.id === state.savedId)?.goal;
+        const goalField = textField('Activity goal (optional)', 'hep-session-goal', 'text', state.draftGoal ?? savedGoal() ?? state.goal, 140, value => {
+            state.draftGoal = value === savedGoal() ? null : value;
+        });
         goalField.input.placeholder = 'For example: walk to the park comfortably';
         const notesField = textField('Notes (optional)', 'hep-session-notes', 'textarea', state.notes, 200, value => { state.notes = value; });
         notesField.input.placeholder = 'How it felt, what you changed, or anything to discuss at follow-up';
@@ -1120,7 +1317,7 @@ function initializeGuidedSession(root, program) {
         state.changedIds.add(record.id);
         commitDraftGoal();
         state.savedId = record.id;
-        const saved = persistProgress({ explicitOptIn: optIn });
+        const saved = persistProgress({ explicitOptIn: optIn, newEntry: record });
         updateStorageHelp();
         updateClearButton();
         renderFinish(false);
@@ -1132,22 +1329,53 @@ function initializeGuidedSession(root, program) {
         if (saved) announce(optIn ? 'Session saved on this device. Later sessions will save automatically.' : 'Session saved to your progress log on this device.');
         return true;
     }
+    function hasPendingEntryEdits() {
+        const current = state.records.find(record => record.id === state.savedId);
+        return Boolean(current && (state.date !== current.date || state.notes !== current.notes || state.draftGoal !== null));
+    }
+    function warnBeforeLeaving(event) {
+        event.preventDefault();
+        event.returnValue = true;
+    }
+    function refreshEntryStatus() {
+        if (hasPendingEntryEdits()) window.addEventListener('beforeunload', warnBeforeLeaving);
+        else window.removeEventListener('beforeunload', warnBeforeLeaving);
+        const saved = focusBody.querySelector('[data-hep-saved]');
+        if (!saved) return;
+        const message = savedEntryMessage();
+        if (saved.textContent !== message) saved.textContent = message;
+    }
     function updateSavedEntry(dateInput) {
         const current = state.records.find(record => record.id === state.savedId);
-        if (!current) return;
+        if (!current) return false;
         const updated = createSessionRecord({ ...current, date: state.date, notes: state.notes, goal: state.draftGoal ?? current.goal, updatedAt: Date.now() }, exerciseCount);
         if (!updated) {
             announce('Check the session date and field lengths before updating this entry.');
+            dateInput.closest('details').open = true;
             dateInput.focus();
-            return;
+            dateInput.reportValidity();
+            return false;
         }
         Object.assign(current, updated);
         state.changedIds.add(current.id);
         commitDraftGoal();
-        if (persistProgress()) announce(state.keep ? 'Entry updated and saved in this browser.' : `Entry updated. Device saving is off. ${UNSAVED_ENTRIES_HELP}`);
+        const saved = persistProgress();
+        refreshEntryStatus();
+        if (saved) announce(state.keep ? 'Entry updated and saved in this browser.' : `Entry updated. Device saving is off. ${UNSAVED_ENTRIES_HELP}`);
+        else {
+            const message = focusBody.querySelector('[data-hep-saved]');
+            if (message) focusInBody(message);
+        }
+        return saved;
     }
     function savedEntryMessage() {
-        return state.keep ? 'Saved to your progress log on this device.' : `Added to your progress log for this visit. ${UNSAVED_ENTRIES_HELP}`;
+        if (hasPendingEntryEdits()) {
+            return state.keep ? 'Unsaved changes. Choose Update entry, Done or View progress log to save them.'
+                : 'Saving is off. Choose Update entry, Done or View progress log to keep your changes for this visit.';
+        }
+        if (state.keep) return 'Saved to your progress log on this device.';
+        const reason = state.storageAvailable ? '' : 'This browser could not save the entry on this device. ';
+        return `${reason}Added to your progress log for this visit. ${UNSAVED_ENTRIES_HELP}`;
     }
     function saveSection() {
         const section = element('section', 'hep-session-save');
@@ -1157,6 +1385,11 @@ function initializeGuidedSession(root, program) {
             saved.tabIndex = -1;
             saved.setAttribute('data-hep-saved', '');
             const fields = entryFields(false);
+            fields.details.addEventListener('input', () => {
+                const previous = saved.textContent;
+                refreshEntryStatus();
+                if (saved.textContent !== previous) announce(saved.textContent);
+            });
             const update = button('Update entry', () => updateSavedEntry(fields.dateInput), 'data-hep-update-entry', true);
             fields.details.append(update);
             const log = button('View progress log', () => endSession(true), 'data-hep-log', false, true);
@@ -1197,7 +1430,7 @@ function initializeGuidedSession(root, program) {
         openFocus();
         focusHead.append(closeButton(), element('p', 'hep-focus-label', 'Guided session'));
         const totals = counts();
-        const unmarked = exerciseCount - totals.completed - totals.skipped;
+        const unmarked = state.order.length - totals.completed - totals.skipped;
         const heading = focusHeadingElement(unmarked ? 'Almost done' : 'Session complete');
         const summary = element('p', 'hep-session-entry-summary');
         const completed = element('span', '', `${totals.completed} done`);
@@ -1238,6 +1471,7 @@ function initializeGuidedSession(root, program) {
         if (moveFocus) focusHeading(heading);
     }
     function endSession(showLog) {
+        if (hasPendingEntryEdits() && !updateSavedEntry(focusBody.querySelector('#hep-session-date'))) return;
         const saved = Boolean(state.savedId);
         state.started = false;
         state.savedId = null;
@@ -1260,6 +1494,13 @@ function initializeGuidedSession(root, program) {
         return record.setCounts.map((count, index) => count ? `${program.exercises[index].name} ${count}` : '')
             .filter(Boolean).join(' · ');
     }
+    function describeOutcomes(record) {
+        return ['done', 'skipped'].flatMap(status => {
+            const names = program.exercises.filter((_, index) => record.outcomes[index] === status)
+                .map(exercise => exercise.name);
+            return names.length ? [`${status === 'done' ? 'Done' : 'Skipped'}: ${names.join(', ')}`] : [];
+        });
+    }
     function renderHistory(moveFocus = false) {
         state.view = 'history';
         resetPanel();
@@ -1275,6 +1516,17 @@ function initializeGuidedSession(root, program) {
         clearButton.disabled = !canClearProgress();
         actions.append(clearButton);
         panel.append(actions);
+        if (sessionsByDate().slice(0, 6).some(record => record.outcomes)) {
+            const label = element('label', 'hep-session-check');
+            const input = element('input');
+            input.type = 'checkbox';
+            input.setAttribute('data-hep-print-names', '');
+            label.append(input, element('span', '', 'Add a done and skipped list to each printed entry when available'));
+            panel.append(label);
+            if (sessionsByDate().slice(0, 6).some(record => record.setCounts || record.workout)) {
+                paragraph(panel, 'Saved set counts and workout details always include exercise names.', 'hep-session-entry-meta');
+            }
+        }
         const history = element('div', 'hep-session-history');
         history.setAttribute('data-hep-history', '');
         if (state.records.length === 0) {
@@ -1291,6 +1543,12 @@ function initializeGuidedSession(root, program) {
                 if (record.notes) paragraph(entry, `Notes: ${record.notes}`);
                 if (record.setCounts) paragraph(entry, `Sets: ${describeSetCounts(record)}`, 'hep-session-entry-meta');
                 if (record.workout) appendWorkoutDetails(entry, record.workout, program.exercises);
+                else if (record.outcomes) {
+                    const details = element('details', 'hep-workout-record');
+                    details.append(element('summary', '', 'Exercises done and skipped'));
+                    for (const line of describeOutcomes(record)) paragraph(details, line);
+                    entry.append(details);
+                }
                 const response = responseSelect(`Next-morning response for ${displayDate(record.date)}`, `hep-response-${index}`, record.response);
                 response.select.setAttribute('data-hep-next-response', '');
                 response.select.addEventListener('change', () => {
@@ -1394,7 +1652,10 @@ function initializeGuidedSession(root, program) {
             if (record.notes) paragraph(notesCell, record.notes);
             if (record.goal) paragraph(notesCell, `Goal: ${record.goal}`);
             if (record.setCounts) paragraph(notesCell, `Sets: ${describeSetCounts(record)}`);
-            if (!record.notes && !record.goal && !record.setCounts) notesCell.textContent = '—';
+            if (record.outcomes && panel.querySelector('[data-hep-print-names]')?.checked) {
+                for (const line of describeOutcomes(record)) paragraph(notesCell, line);
+            }
+            if (!notesCell.childElementCount) notesCell.textContent = '—';
             row.append(dateCell, element('td', '', String(record.completed)), element('td', '', String(record.skipped)), element('td', '', responseLabel(record.response)), notesCell);
             body.append(row);
         });
@@ -1474,6 +1735,10 @@ function initializeGuidedSession(root, program) {
             }, 0);
         });
     });
+    document.querySelectorAll('[data-hep-card-timer]').forEach(card => {
+        const exercise = program.exercises.find(item => item.name === card.dataset.hepCardTimer);
+        if (exercise) doseControls(card, exercise);
+    });
     if (restorationMessage) announce(restorationMessage);
 }
 
@@ -1486,10 +1751,6 @@ export function initGuidedSession() {
     if (!program) return false;
     try {
         initializeGuidedSession(root, program);
-        document.querySelectorAll('[data-hep-card-timer]').forEach(card => {
-            const presets = program.timerOptions?.[card.dataset.hepCardTimer];
-            if (presets?.length) mountExerciseTimer(card, presets);
-        });
         root.dataset.hepSessionReady = 'true';
         return true;
     } catch {

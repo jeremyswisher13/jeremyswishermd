@@ -225,6 +225,51 @@ test('fragment links only preselect maintained programs and unknown values stay 
     await expect(page.locator('[data-clinic-status]')).toContainText('Choose a program from the list.');
 });
 
+test('changing a clinic choice replaces its fragment and section links preserve the card', async ({ context, page, baseURL }) => {
+    await localOnly(context, baseURL);
+    const [first, second] = programs;
+    await page.goto(`/share-program/#program=${first.slug}`);
+    const select = page.getByLabel('Home exercise program', { exact: true });
+    const historyLength = await page.evaluate(() => history.length);
+    await select.selectOption(second.slug);
+    await expect(page).toHaveURL(`/share-program/#program=${second.slug}`);
+    expect(await page.evaluate(() => history.length)).toBe(historyLength);
+    await page.reload();
+    await expect(select).toHaveValue(second.slug);
+    await page.locator('.skip-link').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL('/share-program/#main-content');
+    await expect(select).toHaveValue(second.slug);
+    await page.goto('/share-program/#clinic-choose-title');
+    await expect(page.locator('[data-clinic-card-url]')).toHaveText(canonical(second));
+    await select.selectOption(first.slug);
+    await expect(page).toHaveURL(`/share-program/#program=${first.slug}`);
+    await select.selectOption('');
+    await expect(page).toHaveURL('/share-program/');
+    await page.reload();
+    await expect(page.locator('[data-clinic-card]')).toBeHidden();
+});
+
+for (const mode of ['unavailable', 'blocked', 'silent']) {
+    test(`clinic card keeps browser print instructions when printing is ${mode}`, async ({ context, page, baseURL }) => {
+        await localOnly(context, baseURL);
+        const failures = [];
+        page.on('pageerror', error => failures.push(error.message));
+        await context.addInitScript(printMode => {
+            window.print = printMode === 'unavailable' ? undefined : () => {
+                if (printMode === 'blocked') throw new Error('Printing blocked');
+            };
+        }, mode);
+        await page.goto(`/share-program/#program=${programs[0].slug}`);
+        await page.getByRole('button', { name: 'Print program card', exact: true }).click();
+        await expect(page.locator('[data-clinic-status]')).toContainText('Print from your browser menu');
+        await page.emulateMedia({ media: 'print' });
+        await expect(page.locator('[data-clinic-card-url]')).toHaveText(canonical(programs[0]));
+        await expect(page.locator('[data-clinic-card]')).toBeVisible();
+        expect(failures).toEqual([]);
+    });
+}
+
 test('QR script failure preserves a complete printable link card', async ({ context, page, baseURL }) => {
     await localOnly(context, baseURL);
     await context.route('**/share-program/vendor/qrcodegen-v1.8.0.js*', route => route.abort());

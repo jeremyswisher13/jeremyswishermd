@@ -216,3 +216,26 @@ for (const media of ['screen', 'print']) {
     await expect(response).not.toContainText('recover toward the usual baseline');
   });
 }
+
+for (const slug of ['patellofemoral-pain-exercises', 'patellofemoral-pain-return-to-running-exercises']) {
+  test(`${slug} shows the same urgent actions before exercise, in the player and on paper`, async ({ page }) => {
+    await page.goto(`/${slug}/`);
+    const warning = await page.locator('#fit .urgent-panel p').innerText();
+    expect(warning).toContain('Go to the emergency department now if your knee looks out of place');
+    expect(warning).toContain('If the kneecap moved back into place after a kneecap dislocation, seek same-day urgent assessment');
+    if (slug.includes('running')) {
+      expect(warning).toContain('slipped hip growth plate (SCFE)');
+      expect(warning).toContain('If you suspect this, go to the emergency department now');
+      expect(warning).toContain('Keep all weight off that leg until an orthopedic specialist evaluates the child');
+      expect(warning).not.toContain('limit walking');
+    }
+    await expect(page.locator('#response .symptom-red p')).toHaveText(warning);
+    await page.locator('[data-hep-start]').click();
+    await page.locator('[data-hep-stop-signs] summary').click();
+    await expect(page.locator('[data-hep-stop-signs] p')).toHaveText(warning);
+    await page.keyboard.press('Escape');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.print-program-stop p')).toBeVisible();
+    await expect(page.locator('.print-program-stop p')).toHaveText(warning);
+  });
+}

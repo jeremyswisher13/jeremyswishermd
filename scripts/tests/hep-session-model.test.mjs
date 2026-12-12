@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   GUIDED_PROGRAM_SLUGS, MAX_RECORDS, SESSION_STORAGE_VERSION, createSessionRecord, doseSetRange, isValidSessionDate,
-  localDateString, mergeProgressRecords, progressStorageKey, validateProgramData, validateProgressStore,
+  localDateString, mergeProgressRecords, progressStorageKey, storedSessionRecord, validateProgramData, validateProgressStore,
 } from '../../hep-session.js';
 
 const programs = JSON.parse(readFileSync(new URL('../hep-programs.json', import.meta.url), 'utf8'));
@@ -195,3 +195,53 @@ test('a single set tracker only appears when it can describe the written dose', 
   }
 });
 
+
+test('only a consistent per-exercise log can omit exercises from the totals', () => {
+  const subset = { ...validRecord, completed: 1, skipped: 1, outcomes: ['done', 'skipped', 'not-planned', 'not-planned', 'not-planned'] };
+  assert.deepEqual(createSessionRecord(subset, 5), subset);
+  assert.notEqual(createSessionRecord(subset, 5).outcomes, subset.outcomes);
+  for (const fields of [{ completed: 2 }, { skipped: 0 }, { outcomes: undefined }, { outcomes: ['done','skipped'] },
+    { outcomes: ['done', 'skipped', 'bad', 'not-planned', 'not-planned'] },
+    { completed: 0, skipped: 0, outcomes: Array(5).fill('not-planned') }]) {
+    assert.equal(createSessionRecord({ ...subset, ...fields }, 5), null);
+  }
+  assert.deepEqual(createSessionRecord(validRecord, 5), validRecord);
+});
+
+test('partial sessions survive the previous v1 reader and writer alongside older entries', () => {
+  const opts = JSON.parse(readFileSync(new URL('../hep-workout-options.json', import.meta.url), 'utf8'));
+  for (const { slug: name, exercises } of programs) {
+    const outcomes = exercises.map((_, i) => i === 0 ? 'done' : i === 2 ? 'skipped' : 'not-planned');
+    const chosen = { ...validRecord, id: 'partial', goal: 'Return to walking', notes: 'Short walk', completed: 1, skipped: 1, outcomes };
+    const older = { ...validRecord, completed: exercises.length - 1 };
+    const saved = storedSessionRecord(chosen, opts[name]);
+    assert.equal(saved.completed + saved.skipped, exercises.length);
+    assert.equal(saved.outcomes, undefined);
+    assert.ok(saved.workout.every(row => ['done', 'skipped'].includes(row.status) && !row.sets.length));
+    assert.deepEqual(createSessionRecord(saved, exercises.length), saved);
+    const rewrite = JSON.parse(JSON.stringify({ ...makeStore([saved, older]), slug: name }));
+    rewrite.records[0].response = 'baseline';
+    const result = validateProgressStore(rewrite, name, exercises.length);
+    assert.deepEqual(result.records, [{ ...chosen, response: 'baseline' }, older]);
+    assert.deepEqual(storedSessionRecord(result.records[0], opts[name]), rewrite.records[0]);
+    assert.equal(chosen.skipped, 1);
+  }
+});
+
+test('a selected workout keeps recorded sets separate from skipped and unassigned movements after storage', () => {
+  const outcomes = ['not-planned', 'skipped', 'done', 'not-planned', 'not-planned'];
+  const set = { amount: null, holdSeconds: null, load: null, unit: 'other', resistance: 'Blue band', note: '' };
+  const workout = outcomes.map(status => ({ status, measure: 'reps', label: 'Reps', sets: status === 'done' ? [set] : [] }));
+  const entry = { ...validRecord, completed: 1, skipped: 1, outcomes, workout, setCounts: [0, 0, 1, 0, 0] };
+  const saved = storedSessionRecord(entry);
+  assert.deepEqual(saved.workout.map(row => row.status), ['skipped', 'skipped', 'done', 'skipped', 'skipped']);
+  const [restored] = validateProgressStore(makeStore([saved]), slug, 5).records;
+  assert.deepEqual(restored.outcomes, outcomes);
+  assert.deepEqual(restored.workout.map(row => row.status), outcomes);
+  assert.deepEqual(restored.workout[2], workout[2]);
+  assert.deepEqual(restored.setCounts, entry.setCounts);
+  assert.equal(restored.skipped, 1);
+  assert.deepEqual(storedSessionRecord(restored), saved);
+  saved.workout[0].sets.push(set);
+  assert.equal(validateProgressStore(makeStore([saved]), slug, 5), null);
+});

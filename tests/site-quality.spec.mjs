@@ -148,29 +148,29 @@ test('exercise library combines athlete, region, and search filters and resets c
   await page.locator('label[for="hep-athlete-only"]').click();
   await expect(athleteFilter).toBeChecked();
   await expect(visibleCards).toHaveCount(8);
-  await expect(status).toHaveText('Showing 8 of 8 athlete progressions.');
+  await expect(status).toHaveText('Showing 8 of 8 athlete programs.');
 
   await page.locator('label[for="hep-filter-foot-ankle"]').click();
   await expect(page.locator('#hep-filter-foot-ankle')).toBeChecked();
   await expect(visibleCards).toHaveCount(2);
-  await expect(status).toHaveText('Showing 2 of 8 athlete progressions for foot and ankle.');
+  await expect(status).toHaveText('Showing 2 of 8 athlete programs for foot and ankle.');
 
   await search.fill('cutting');
   await expect(visibleCards).toHaveCount(1);
   await expect(visibleCards).toHaveAttribute('href', '../ankle-sprain-return-to-sport-exercises/');
-  await expect(status).toHaveText('Showing 1 of 8 athlete progressions for foot and ankle matching your search.');
+  await expect(status).toHaveText('Showing 1 of 8 athlete programs for foot and ankle matching your search.');
 
   await search.fill('patellofemoral');
   await expect(visibleCards).toHaveCount(0);
   await expect(page.locator('[data-program-empty]')).toBeVisible();
-  await expect(status).toHaveText('Showing 0 of 8 athlete progressions for foot and ankle matching your search.');
+  await expect(status).toHaveText('Showing 0 of 8 athlete programs for foot and ankle matching your search.');
   await expect(page.locator('[data-program-empty]').getByRole('link', { name: 'request an evaluation' }))
     .toHaveAttribute('href', '../locations/#scheduling');
 
   await page.locator('label[for="hep-filter-all"]').click();
   await search.fill('achilles');
   await expect(visibleCards).toHaveCount(1);
-  await expect(status).toHaveText('Showing 1 of 8 athlete progressions matching your search.');
+  await expect(status).toHaveText('Showing 1 of 8 athlete programs matching your search.');
 
   await page.locator('label[for="hep-athlete-only"]').click();
   await expect(visibleCards).toHaveCount(3);
@@ -228,7 +228,7 @@ test('returning to the exercise library reapplies the restored search and filter
   await expect(page.locator('#hep-filter-shoulder')).toBeChecked();
   await expect(page.locator('#hep-athlete-only')).toBeChecked();
   await expect(page.locator('[data-program-filter-status]')).toHaveText(
-    'Showing 1 of 8 athlete progressions for shoulder matching your search.',
+    'Showing 1 of 8 athlete programs for shoulder matching your search.',
   );
   await expect(results).toHaveCount(1);
   await expect(page.locator('[data-program-results-jump]')).toHaveText('View 1 matching program');
@@ -281,6 +281,57 @@ test('mobile exercise library links to programs and safety without JavaScript', 
   await context.close();
 });
 
+test('exercise search finds every program by its full heading, clinic title and library card', async ({ page }) => {
+  await blockThirdPartyRequests(page);
+  await page.goto('/home-exercise-programs/');
+  const search = page.getByRole('searchbox');
+  for (const program of exercisePrograms) {
+    const card = page.locator(`#program-grid .program-card[href="../${program.slug}/"]`);
+    const cardTitle = await card.locator('h3').textContent();
+    for (const query of [program.h1, program.title, cardTitle]) {
+      await search.fill(query);
+      await expect(search).toHaveValue(query);
+      await expect(card, query).toBeVisible();
+    }
+  }
+});
+
+test('exercise library sports links reach the athlete toggle or the complete fallback list', async ({ browser }) => {
+  const athletePaths = exercisePrograms.filter(program => program.audiences?.includes('athlete'))
+    .map(program => `../${program.slug}/`).sort();
+  for (const mode of ['disabled', 'blocked', 'enabled']) {
+    const context = await browser.newContext({ javaScriptEnabled: mode !== 'disabled', viewport: { width: 320, height: 800 } });
+    try {
+      const page = await context.newPage();
+      await blockThirdPartyRequests(page);
+      if (mode === 'blocked') await page.route('**/script.js*', route => route.abort());
+      for (const route of ['basketball-medicine', 'pickleball-medicine', 'sports-injuries']) {
+        await page.goto(`/${route}/`);
+        await page.locator('a[href="../home-exercise-programs/#athlete-programs"]').click();
+        await expect(page).toHaveURL(/home-exercise-programs\/#athlete-programs$/);
+        const target = page.locator('#athlete-programs');
+        await expect(target).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+        if (mode === 'enabled') {
+          await expect(target.locator('label')).toBeInViewport();
+          await target.locator('label').click();
+          await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(8);
+          await expect(page.locator('.program-card:visible .program-card-label').filter({ hasText: 'Includes early rehab' })).toHaveCount(3);
+          await expect(page.locator('.program-card:visible .program-card-label').filter({ hasText: 'After foundation rehab' })).toHaveCount(5);
+        } else {
+          await expect(target.locator('h3')).toBeInViewport();
+          const paths = await target.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')).sort());
+          expect(paths).toEqual(athletePaths);
+          await expect(target.locator('ul').first().locator('a')).toHaveCount(3);
+          await expect(target.locator('ul').last().locator('a')).toHaveCount(5);
+        }
+      }
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test('exercise search finds maintained programs for common phrasing and word forms', async ({ page }) => {
   await blockThirdPartyRequests(page);
   await page.goto('/home-exercise-programs/');
@@ -290,7 +341,7 @@ test('exercise search finds maintained programs for common phrasing and word for
     ['sprained ankle', 'ankle sprain', 2],
     ['torn meniscus', 'meniscus tear', 2],
     ['knees', 'knee', 8],
-    ['tendinosis', ['tendinopathy', 'tendonitis'], 11],
+    ['tendinosis', ['tendinopathy', 'tendonitis'], 12],
     ['planter fasciitis', 'plantar fasciitis', 1],
     ['rotater cuff', 'rotator cuff', 2],
     ['strained hamstring', 'hamstring strain', 1],
@@ -305,7 +356,10 @@ test('exercise search finds maintained programs for common phrasing and word for
     ['paddle-side elbow pain', 'elbow pain', 2],
     ['pickleball elbow', 'elbow pain', 2],
     ['pickleball outside elbow', 'tennis elbow', 1],
-    ['O.A.', 'OA', 3],
+    ['O.A.', 'OA', 4],
+    ['thumb OA', 'thumb CMC arthritis', 1],
+    ['left shoulder pain', 'shoulder pain', 3],
+    ['right shoulder pain', 'shoulder pain', 3],
     ['I.T. band', 'IT band', 1],
   ];
 
@@ -342,7 +396,8 @@ test('exercise search retains specific injury and patient qualifiers', async ({ 
   for (const query of [
     'torn rotator cuff', 'Achilles rupture', 'postoperative meniscus', 'child knee pain',
     'operative meniscus rehab', 'specific low back pain',
-    'post-op pain in my knee', 'numb knee', 'twisted ankle', 'unknowncondition',
+    'post-op pain in my knee', 'post-op right shoulder pain', 'child with left shoulder pain',
+    'right shoulder pain after a fall', 'left shoulder fracture', 'pediatric ankle sprain', 'numb knee', 'twisted ankle', 'unknowncondition',
   ]) {
     await search.fill(query);
     await expect(visibleCards, query).toHaveCount(0);

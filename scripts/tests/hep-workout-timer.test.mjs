@@ -36,7 +36,7 @@ class NodeStub {
 function timerHarness(t) {
   let now = 100000;
   let nextId = 0;
-  const intervals = new Map();
+  const timeouts = new Map();
   const announcements = [];
   const savedDocument = globalThis.document;
   const savedWindow = globalThis.window;
@@ -47,8 +47,8 @@ function timerHarness(t) {
   };
   globalThis.document = document;
   globalThis.window = {
-    setInterval(callback) { const id = ++nextId; intervals.set(id, callback); return id; },
-    clearInterval(id) { intervals.delete(id); },
+    setTimeout(callback) { const id = ++nextId; timeouts.set(id, callback); return id; },
+    clearTimeout(id) { timeouts.delete(id); },
   };
   t.mock.method(Date, 'now', () => now);
   const parent = new NodeStub('article');
@@ -64,9 +64,9 @@ function timerHarness(t) {
   const timer = parent.querySelector('[data-hep-timer]');
   const control = name => timer.querySelector(`[data-hep-timer-${name}]`);
   return {
-    control, announcements, intervals,
+    control, announcements, timeouts,
     advanceWithoutTick(milliseconds) { now += milliseconds; },
-    tick() { for (const callback of [...intervals.values()]) callback(); },
+    tick() { for (const callback of [...timeouts.values()]) callback(); },
     presets: () => timer.querySelectorAll('[data-hep-timer-preset]'),
     start(seconds) {
       timer.querySelectorAll('[data-hep-timer-preset]').find(button => button.textContent === `Hold ${seconds} sec`).dispatch('click');
@@ -82,7 +82,7 @@ test('pause immediately refreshes a countdown after a delayed callback and resum
   timer.control('pause').dispatch('click');
   assert.equal(timer.control('clock').textContent, '00:29');
   assert.equal(timer.control('pause').textContent, 'Resume');
-  assert.equal(timer.intervals.size, 0);
+  assert.equal(timer.timeouts.size, 0);
   assert.ok(timer.presets().every(button => button.disabled));
   assert.equal(timer.announcements.at(-1), 'Timer paused.');
   timer.advanceWithoutTick(10000);
@@ -100,11 +100,31 @@ test('pause after the deadline before a delayed callback finishes the timer and 
   timer.advanceWithoutTick(1000);
   timer.control('pause').dispatch('click');
   assert.equal(timer.control('clock').textContent, '00:00');
-  assert.equal(timer.intervals.size, 0);
+  assert.equal(timer.timeouts.size, 0);
   assert.equal(timer.announcements.at(-1), 'Hold 1 sec timer finished.');
   for (const name of ['pause', 'cancel']) assert.equal(timer.control(name).disabled, true, name);
   assert.ok(timer.presets().every(button => !button.disabled));
   timer.start(5);
   assert.equal(timer.control('clock').textContent, '00:05');
-  assert.equal(timer.intervals.size, 1);
+  assert.equal(timer.timeouts.size, 1);
+});
+
+test('three pauses between ticks preserve exactly five seconds of active time', t => {
+  const timer = timerHarness(t);
+  timer.start(5);
+  for (const displayed of ['00:05', '00:04', '00:03']) {
+    timer.advanceWithoutTick(950);
+    timer.control('pause').dispatch('click');
+    assert.equal(timer.control('clock').textContent, displayed);
+    timer.advanceWithoutTick(12345);
+    timer.control('pause').dispatch('click');
+  }
+  timer.advanceWithoutTick(2149);
+  timer.tick();
+  assert.equal(timer.control('clock').textContent, '00:01');
+  timer.advanceWithoutTick(1);
+  timer.tick();
+  assert.equal(timer.control('clock').textContent, '00:00');
+  assert.equal(timer.announcements.at(-1), 'Hold 5 sec timer finished.');
+  assert.equal(timer.timeouts.size, 0);
 });

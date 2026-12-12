@@ -5,7 +5,7 @@ test.use({ reducedMotion: 'reduce' });
 test.beforeEach(async ({ page }) => {
   await page.goto('/knee-osteoarthritis-exercises/');
   await page.locator('[data-hep-launch-start]').click();
-  await page.getByRole('button', { name: 'Begin', exact: true }).click();
+  await page.getByRole('button', { name: 'Review all', exact: true }).click();
 });
 
 test('rotating a phone keeps the session full screen and its actions reachable', async ({ page }) => {

@@ -902,9 +902,9 @@ const expectedProgramRegions = new Set(programRegionLabels.keys());
 const inputRegions = new Set(programFilterInputs.map(input => input.value));
 // Exercise-search helpers shared with the static validators.
 const programSearchStopWords = new Set([
-    'a', 'an', 'and', 'exercise', 'exercises', 'for', 'home', 'in', 'my', 'of', 'on', 'plan', 'plans',
-    'physical', 'program', 'programs', 'pt', 'rehab', 'rehabilitation', 'routine', 'routines',
-    'the', 'therapy', 'to', 'treatment', 'treatments'
+    'a', 'an', 'and', 'exercise', 'exercises', 'for', 'home', 'in', 'left', 'my', 'of', 'on', 'or', 'plan', 'plans',
+    'physical', 'program', 'programs', 'pt', 'rehab', 'rehabilitation', 'right', 'routine', 'routines',
+    'the', 'therapy', 'to', 'treatment', 'treatments', 'with'
 ]);
 // Keep this vocabulary explicit: spelling and word-form alternatives help
 // visitors find existing programs without inferring a diagnosis from symptoms.
@@ -936,6 +936,8 @@ const normalizeProgramSearch = value => String(value || '')
     .toLowerCase()
     .replace(/\b(?:o\.\s*a|i\.\s*t)\b/g, abbreviation => abbreviation.replace(/[.\s]/g, ''))
     .replace(/[^a-z0-9]+/g, ' ')
+    // Singularize audience labels without changing the diagnosis "runner’s knee".
+    .replace(/\bfor (athlete|runner)s\b/g, 'for $1')
     .replace(/\bnon (operative|specific)\b/g, 'non$1')
     .replace(/\bpost ?op(?:erative)?\b/g, 'postoperative')
     .trim();
@@ -995,15 +997,15 @@ if (hasCompleteProgramDiscovery) {
         if (!athleteOnly && selectedRegion === 'all' && !searchIsActive) {
             programFilterStatus.textContent = `Showing all ${programCards.length} programs.`;
         } else if (athleteOnly && selectedRegion === 'all' && !searchIsActive) {
-            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete progressions.`;
+            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete programs.`;
         } else if (athleteOnly && selectedRegion === 'all') {
-            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete progressions matching your search.`;
+            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete programs matching your search.`;
         } else if (!athleteOnly && selectedRegion === 'all') {
             programFilterStatus.textContent = `Showing ${visibleCount} of ${programCards.length} programs matching your search.`;
         } else if (athleteOnly && searchIsActive) {
-            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete progressions for ${programRegionLabels.get(selectedRegion)} matching your search.`;
+            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete programs for ${programRegionLabels.get(selectedRegion)} matching your search.`;
         } else if (athleteOnly) {
-            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete progressions for ${programRegionLabels.get(selectedRegion)}.`;
+            programFilterStatus.textContent = `Showing ${visibleCount} of ${athleteProgramCount} athlete programs for ${programRegionLabels.get(selectedRegion)}.`;
         } else if (searchIsActive) {
             programFilterStatus.textContent = `Showing ${visibleCount} of ${programCards.length} programs for ${programRegionLabels.get(selectedRegion)} matching your search.`;
         } else {
@@ -1072,6 +1074,13 @@ if (hasCompleteProgramDiscovery) {
     window.addEventListener('pageshow', () => window.setTimeout(updateProgramFilter, 0));
     updateProgramFilter();
     programFilter.hidden = false;
+    // Keep inbound sports links usable even when the controls never initialize.
+    const athleteFallback = document.querySelector('[data-athlete-fallback]');
+    const athleteToggle = programAudienceFilter.closest('.hep-athlete-toggle');
+    if (athleteFallback && athleteToggle) {
+        athleteFallback.remove();
+        athleteToggle.id = 'athlete-programs';
+    }
 }
 
 // Show the knee OA mobile call bar only after the hero is out of view, then
