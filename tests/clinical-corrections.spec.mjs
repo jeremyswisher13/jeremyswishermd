@@ -239,3 +239,23 @@ for (const slug of ['patellofemoral-pain-exercises', 'patellofemoral-pain-return
     await expect(page.locator('.print-program-stop p')).toHaveText(warning);
   });
 }
+
+test('library and care pages give the running guide’s emergency action for suspected SCFE', async ({ page }) => {
+  await page.goto('/patellofemoral-pain-return-to-running-exercises/');
+  const guide = await page.locator('#fit .urgent-panel p').innerText();
+  const message = guide.match(/In a child or teen, [^.]+\(SCFE\)\. If you suspect this, go to the emergency department now\. Keep all weight off that leg until an orthopedic specialist evaluates the child\./)?.[0];
+  expect(message).toBeTruthy();
+  for (const [path, panels] of [
+    ['home-exercise-programs', ['#safety .urgent-panel']],
+    ['locations', ['#urgent-care']],
+    ['knee-hip-shoulder-pain', ['.urgent-panel']],
+    ['sports-injuries', ['#bone-stress .note-panel', '.urgent-panel']],
+  ]) {
+    await page.goto('/' + path + '/');
+    for (const panel of panels) {
+      await expect(page.locator(panel)).toBeVisible();
+      await expect(page.locator(panel)).toContainText(message);
+    }
+    await expect(page.locator('main')).not.toContainText('limit weight bearing until assessed');
+  }
+});
