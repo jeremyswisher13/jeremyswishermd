@@ -18,8 +18,8 @@ const ignoredHtmlDirectories = new Set([
     'test-results'
 ]);
 const analyticsEventCounts = new Map();
-const expectedAssetCacheKey = '20261012-reliability1';
-const expectedLandingStyleCacheKey = '20261127-compact-library2';
+const expectedAssetCacheKey = '20261222-spacing1';
+const expectedLandingStyleCacheKey = '20261222-spacing1';
 const sharedScriptCacheKey = '20261117-exercise-reliability1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',
@@ -717,6 +717,31 @@ if (homepagePublicationToggleCount !== publicationCardCount) {
     errors.push(
         `Homepage publication button says ${homepagePublicationToggleCount} scholarly works, but the disclosure contains ${publicationCardCount}`
     );
+}
+const publicationIntroCounts = /<p class="section-subtitle">(\d+) peer-reviewed articles[^<]*plus (\d+) book chapters and (\d+) other scholarly/
+    .exec(homePage)?.slice(1).map(Number) || [];
+if (publicationIntroCounts.join() !== publicationCounts.join()) {
+    errors.push(
+        `Homepage research introduction counts ${publicationIntroCounts.join(', ') || 'none'} works, but the publication filters contain ${publicationCounts.join(', ')}`
+    );
+}
+// Featured papers repeat entries from the full list, so both must carry the same number.
+const publicationNumbers = (markup) => new Map([...markup.matchAll(
+    /<div class="pub-number">(\d+)<\/div>[\s\S]*?<h3 class="pub-title">([\s\S]*?)<\/h3>/g
+)].map((match) => [match[2], match[1]]));
+const fullPublicationNumbers = publicationNumbers(publicationPanel);
+const featuredPublicationNumbers = publicationNumbers(
+    /<div class="pub-list pub-highlights">([\s\S]*?)<div class="pub-full-list hidden"/.exec(homePage)?.[1] || ''
+);
+if (featuredPublicationNumbers.size === 0) {
+    errors.push('Homepage must feature publications above the full list');
+}
+for (const [title, number] of featuredPublicationNumbers) {
+    if (fullPublicationNumbers.get(title) !== number) {
+        errors.push(
+            `Homepage features "${title}" as number ${number}, but the full list numbers it ${fullPublicationNumbers.get(title) || 'nowhere'}`
+        );
+    }
 }
 if (
     !sharedScript.includes("pubFullList?.querySelectorAll('.pub-card').length")
