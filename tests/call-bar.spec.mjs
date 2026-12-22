@@ -113,3 +113,20 @@ test('keyboard focus is never hidden behind the call bar', async ({ page }) => {
     expect(bottom, name).toBeLessThanOrEqual(limit);
   }
 });
+
+test('enlarged text never lets the call bar take over a phone screen', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 780 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/basketball-medicine/');
+    for (const size of ['150%', '200%']) {
+      await page.addStyleTag({ content: `html { font-size: ${size}; }` });
+      await scrollTo(page, 3000);
+      await expect(callBar(page)).toBeVisible();
+      const bar = await callBar(page).boundingBox();
+      const button = await callBar(page).locator('strong').boundingBox();
+      expect(bar.height, `${size} at ${viewport.width}px`).toBeLessThan(viewport.height * 0.2);
+      expect(button.x).toBeGreaterThanOrEqual(0);
+      expect(button.x + button.width).toBeLessThanOrEqual(viewport.width);
+    }
+  }
+});
