@@ -225,6 +225,7 @@
     .court-assessment > div:first-child { padding-top: 18px; border-top: 1px solid var(--court-rule); }
     .court-paper { padding: 24px; }
 }
+@media (max-width: 200px) { .court-contents a { white-space: normal; } }
 @media (max-width: 410px) {
     .court-cover .court-cover-copy h1 { font-size: clamp(2.65rem, 11.2vw, 3rem); }
     .court-cover-image { aspect-ratio: 1.65; }
@@ -255,10 +256,22 @@ ul.court-warning { list-style: none; }
 .court-warning li + li { margin-top: 11px; }
 .court-page .court-sources { margin-top: 16px; font-size: .84rem; line-height: 1.7; }
 .court-warning a, .court-sources a { color: var(--court-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-/* The width-based cap keeps every column on screen when text is enlarged on a phone. */
-.court-limits { width: 100%; border-collapse: collapse; font-size: min(.98rem, 6vw); line-height: 1.35; }
+/* Youth limits table. Zoom or large text on a phone leaves too little width for four
+   columns, so each age group becomes a short list. Sideways scrolling is a backstop
+   for browsers that enlarge only the letters. */
+.court-table { container-type: inline-size; overflow-x: auto; }
+.court-limits { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.35; }
 .court-limits caption { margin-bottom: 12px; font: 500 1.48rem/1.2 var(--font-display); letter-spacing: -.025em; text-align: left; }
-.court-limits :is(th, td) { padding: 13px 8px; border-top: 1px solid var(--court-rule); text-align: center; }
+.court-limits :is(th, td) { padding: 13px 4px; border-top: 1px solid var(--court-rule); text-align: center; }
 .court-limits th { font-weight: 600; }
 .court-limits thead th { padding-top: 0; border: 0; font-size: .84em; vertical-align: bottom; }
 .court-limits :is(th, td):first-child { padding-left: 0; text-align: left; }
+.court-limits :is(th, td):last-child { padding-right: 0; }
+@container (max-width: 13rem) {
+    .court-limits, .court-limits :is(caption, tbody, tr, th) { display: block; }
+    .court-limits thead { display: none; }
+    .court-limits tr { padding-block: 13px; border-top: 1px solid var(--court-rule); }
+    .court-limits tbody :is(th, td) { padding: 0; border: 0; text-align: left; }
+    .court-limits td { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
+    .court-limits [data-label]::before { content: attr(data-label) " "; }
+}
