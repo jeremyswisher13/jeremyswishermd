@@ -3467,7 +3467,7 @@
     .landing-page .program-card-grid,
     .landing-page .location-grid,
     .landing-page .landing-sidebar {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
 
@@ -5249,4 +5249,34 @@
 
 .hep-page .hep-source-details > summary {
     cursor: pointer;
+}
+
+/* Reached only by zooming in; see the matching note in styles.css. */
+@media (max-width: 319px) {
+    .landing-page :where(.note-panel, .urgent-panel, .clinician-panel):has(> .material-symbols-outlined),
+    .landing-page .video-stage,
+    .hep-page .program-summary,
+    .knee-oa-page .oa-comparison-callout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .landing-page :is(.note-panel, .urgent-panel, .clinician-panel) {
+        padding: 22px 17px;
+    }
+
+    .landing-page .landing-hero h1 {
+        font-size: min(2.65rem, 17vw);
+    }
+
+    .landing-page .video-facade > * {
+        max-width: 100%;
+    }
+
+    .knee-oa-page .content-section .oa-comparison-callout h3 {
+        font-size: min(1.68rem, 11.5vw);
+    }
+
+    .knee-oa-page .oa-comparison-callout .btn-outline {
+        white-space: normal;
+    }
 }

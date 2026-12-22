@@ -2341,6 +2341,11 @@ html.mobile-nav-open body {
     text-decoration: none;
 }
 
+/* Break before the phone number, not inside it. */
+.text-link[href^="tel:"] {
+    text-wrap: balance;
+}
+
 .text-link .material-symbols-outlined {
     font-size: 18px;
     transition: transform 0.2s ease;
@@ -3308,7 +3313,7 @@ html.mobile-nav-open body {
     }
 
     .audience-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 48px;
     }
 
@@ -3411,7 +3416,7 @@ html.mobile-nav-open body {
     .media-grid,
     .contact-grid,
     .clinic-locations {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .audience-grid {
@@ -3441,7 +3446,7 @@ html.mobile-nav-open body {
 @media (max-width: 560px) {
     .logo-name,
     .logo-suffix {
-        font-size: 1.35rem;
+        font-size: min(1.35rem, 6.75vw);
     }
 
     .hero-text {
@@ -3625,5 +3630,73 @@ html.mobile-nav-open body {
             flex: 1;
             padding-inline: 6px;
         }
+    }
+}
+
+/* Phones are at least 320px wide, so these rules apply only when a reader has
+   zoomed in. Safari then lays the page out on a narrower screen. */
+@media (max-width: 319px) {
+    body {
+        overflow-wrap: break-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        -webkit-hyphenate-limit-before: 5;
+        -webkit-hyphenate-limit-after: 3;
+        hyphenate-limit-chars: 9 5 3;
+    }
+
+    .nav-container {
+        gap: 8px;
+        padding-inline: 5vw;
+    }
+
+    .hero-title {
+        font-size: min(2.75rem, 15vw);
+    }
+
+    .section-title {
+        font-size: min(2.75rem, 13vw);
+    }
+
+    .nav-link,
+    .hero-referral-link,
+    .btn[href^="tel:"] {
+        white-space: normal;
+    }
+
+    .nav-link,
+    .nav-appointment {
+        flex-shrink: 0;
+    }
+
+    .nav-appointment,
+    .btn[href^="tel:"],
+    .court-button[href^="tel:"] {
+        gap: 8px;
+        padding-inline: 10px;
+    }
+
+    .nav-appointment {
+        font-size: min(0.82rem, 6.4vw);
+    }
+
+    .audience-card > * {
+        max-width: 100%;
+    }
+}
+
+/* Keep the phone number whole on call buttons, up to 250% zoom. */
+@media (min-width: 150px) and (max-width: 319px) {
+    .btn[href^="tel:"],
+    .court-button[href^="tel:"] {
+        white-space: nowrap;
+    }
+
+    .btn[href^="tel:"] {
+        font-size: min(0.95rem, 7vw);
+    }
+
+    .court-button[href^="tel:"] {
+        font-size: min(0.875rem, 6.4vw);
     }
 }

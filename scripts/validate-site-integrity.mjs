@@ -18,8 +18,8 @@ const ignoredHtmlDirectories = new Set([
     'test-results'
 ]);
 const analyticsEventCounts = new Map();
-const expectedAssetCacheKey = '20261222-callbar1';
-const expectedLandingStyleCacheKey = '20261222-callbar1';
+const expectedAssetCacheKey = '20261222-zoom1';
+const expectedLandingStyleCacheKey = '20261222-zoom1';
 const sharedScriptCacheKey = '20261222-callbar1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',

@@ -206,7 +206,7 @@
 }
 @media (max-width: 760px) {
     .court-page { --court-gutter: clamp(20px, 6vw, 42px); }
-    .court-cover { grid-template-columns: 1fr; }
+    .court-cover { grid-template-columns: minmax(0, 1fr); }
     .court-cover-copy { padding: 34px var(--court-gutter) 27px; }
     .court-cover .court-cover-copy h1 { margin: 17px 0 12px; font-size: clamp(3.45rem, 9vw, 4.8rem); }
     .court-cover h1 em { display: inline; }
@@ -214,7 +214,7 @@
     .court-cover-image { min-height: 0; aspect-ratio: 1.82; }
     .court-cover-image figcaption { padding: 50px var(--court-gutter) 9px; font-size: .7rem; }
     .court-cover-image small { font-size: .64rem; }
-    .court-spread, .court-guides, .court-research-layout, .court-visit-grid { grid-template-columns: 1fr; row-gap: 32px; }
+    .court-spread, .court-guides, .court-research-layout, .court-visit-grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
     .court-spread, .court-guides, .court-research-layout { padding-block: 48px; }
     .court-spread-intro > p:not([class]), .court-perspective > p:not([class]), .court-visit-grid > div > p:not([class]) { margin-top: 14px; font-size: 1rem; }
     .court-page .court-label { margin-bottom: 14px; }
@@ -227,7 +227,7 @@
 }
 @media (max-width: 200px) { .court-contents a { white-space: normal; } }
 @media (max-width: 410px) {
-    .court-cover .court-cover-copy h1 { font-size: clamp(2.65rem, 11.2vw, 3rem); }
+    .court-cover .court-cover-copy h1 { font-size: min(clamp(2.65rem, 11.2vw, 3rem), 15vw); }
     .court-cover-image { aspect-ratio: 1.65; }
 }
 @media print {
