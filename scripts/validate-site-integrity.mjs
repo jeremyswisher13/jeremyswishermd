@@ -18,8 +18,8 @@ const ignoredHtmlDirectories = new Set([
     'test-results'
 ]);
 const analyticsEventCounts = new Map();
-const expectedAssetCacheKey = '20261012-reliability1';
-const expectedLandingStyleCacheKey = '20261127-compact-library2';
+const expectedAssetCacheKey = '20261222-spacing1';
+const expectedLandingStyleCacheKey = '20261222-spacing1';
 const sharedScriptCacheKey = '20261117-exercise-reliability1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',

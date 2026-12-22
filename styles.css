@@ -1420,6 +1420,10 @@ ul {
     margin-top: 4px;
 }
 
+.contact-card .contact-actions + p {
+    margin-top: 16px;
+}
+
 .btn-outline {
     border: 1px solid var(--color-primary);
     background: transparent;
