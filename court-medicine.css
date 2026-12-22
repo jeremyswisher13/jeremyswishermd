@@ -255,9 +255,10 @@ ul.court-warning { list-style: none; }
 .court-warning li + li { margin-top: 11px; }
 .court-page .court-sources { margin-top: 16px; font-size: .84rem; line-height: 1.7; }
 .court-warning a, .court-sources a { color: var(--court-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.court-limits { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.35; }
+/* The width-based cap keeps every column on screen when text is enlarged on a phone. */
+.court-limits { width: 100%; border-collapse: collapse; font-size: min(.98rem, 6vw); line-height: 1.35; }
 .court-limits caption { margin-bottom: 12px; font: 500 1.48rem/1.2 var(--font-display); letter-spacing: -.025em; text-align: left; }
-.court-limits :is(th, td) { padding: 13px 10px; border-top: 1px solid var(--court-rule); text-align: center; }
+.court-limits :is(th, td) { padding: 13px 8px; border-top: 1px solid var(--court-rule); text-align: center; }
 .court-limits th { font-weight: 600; }
-.court-limits thead th { padding-top: 0; border: 0; font-size: .82rem; vertical-align: bottom; }
+.court-limits thead th { padding-top: 0; border: 0; font-size: .84em; vertical-align: bottom; }
 .court-limits :is(th, td):first-child { padding-left: 0; text-align: left; }
