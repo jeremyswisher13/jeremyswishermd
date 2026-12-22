@@ -391,10 +391,6 @@
     font-weight: 650;
 }
 
-.knee-oa-page .mobile-call-bar {
-    display: none;
-}
-
 @media (max-width: 1180px) {
     .knee-oa-page .landing-hero-inner {
         grid-template-columns: minmax(0, 1.18fr) minmax(290px, 0.82fr);
@@ -407,10 +403,6 @@
 }
 
 @media (max-width: 820px) {
-    .knee-oa-page {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom));
-    }
-
     .knee-oa-page .landing-hero-inner {
         grid-template-columns: minmax(0, 1fr);
         padding-block: 48px;
@@ -446,43 +438,6 @@
     .knee-oa-page .oa-call-card .btn {
         width: 100%;
     }
-
-    .knee-oa-page .mobile-call-bar {
-        position: fixed;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        z-index: 900;
-        display: block;
-        padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
-        border-top: 1px solid rgba(255, 255, 255, 0.18);
-        background: rgba(15, 35, 52, 0.97);
-        box-shadow: 0 -8px 26px rgba(15, 25, 35, 0.14);
-        backdrop-filter: blur(12px);
-    }
-
-    .knee-oa-page .mobile-call-bar a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        min-height: 50px;
-        padding: 8px 14px;
-        color: #ffffff;
-    }
-
-    .knee-oa-page .mobile-call-bar span {
-        color: rgba(255, 255, 255, 0.68);
-        font-size: 0.69rem;
-        font-weight: 650;
-        letter-spacing: 0.03em;
-    }
-
-    .knee-oa-page .mobile-call-bar strong {
-        flex: 0 0 auto;
-        color: #ffffff;
-        font-size: 0.82rem;
-    }
 }
 
 @media (max-width: 560px) {
@@ -514,20 +469,6 @@
     .knee-oa-page .oa-comparison-callout,
     .knee-oa-page .oa-call-card {
         padding: 27px 23px;
-    }
-
-    .knee-oa-page .mobile-call-bar span {
-        display: none;
-    }
-
-    .knee-oa-page .mobile-call-bar a {
-        justify-content: center;
-    }
-}
-
-@media print {
-    .knee-oa-page .mobile-call-bar {
-        display: none !important;
     }
 }
 
@@ -818,14 +759,33 @@
     content: '';
 }
 
-.landing-page .authority-list li:has(> .material-symbols-outlined)::before {
+.landing-page .authority-list li:has(> .material-symbols-outlined)::before,
+.landing-page .authority-list li:has(> .rating-star)::before {
     display: none;
+}
+
+.landing-page .authority-list .rating-star {
+    margin-top: 1px;
+    fill: #e0b84e;
 }
 
 .landing-page .authority-list .material-symbols-outlined {
     margin-top: 1px;
     color: #e0b84e;
     font-size: 20px;
+}
+
+/* The answers run taller than the opening text, so keep the call button near the top. */
+.landing-page .landing-hero-copy:has(+ .landing-authority .authority-answers) {
+    align-self: start;
+}
+
+.landing-page .authority-answers a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 3px;
+    font-size: 0.94rem;
+    font-weight: 650;
 }
 
 .landing-page .authority-label {
@@ -848,6 +808,14 @@
     text-decoration: underline;
     text-decoration-color: rgba(255, 255, 255, 0.36);
     text-underline-offset: 4px;
+}
+
+@media print {
+    /* Paper drops the navy background, so the white text has to darken. */
+    .landing-page .landing-authority,
+    .landing-page .landing-authority :is(h2, li, a, strong) {
+        color: #111111;
+    }
 }
 
 .landing-page .authority-list a:hover {
@@ -4613,22 +4581,6 @@
     .knee-oa-page .page-jump {
         box-shadow: inset -26px 0 22px -28px rgba(15, 25, 35, 0.72);
     }
-
-    .knee-oa-page .mobile-call-bar {
-        display: block;
-        visibility: hidden;
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(100%);
-        transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
-    }
-
-    .knee-oa-page .mobile-call-bar.is-visible {
-        visibility: visible;
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
 }
 
 @media (max-width: 560px) {
@@ -4646,12 +4598,6 @@
     .knee-oa-page .landing-footer-nav a {
         align-items: flex-start;
         padding-block: 7px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .knee-oa-page .mobile-call-bar {
-        transition: none;
     }
 }
 

@@ -18,9 +18,9 @@ const ignoredHtmlDirectories = new Set([
     'test-results'
 ]);
 const analyticsEventCounts = new Map();
-const expectedAssetCacheKey = '20261222-spacing1';
-const expectedLandingStyleCacheKey = '20261222-spacing1';
-const sharedScriptCacheKey = '20261117-exercise-reliability1';
+const expectedAssetCacheKey = '20261222-callbar1';
+const expectedLandingStyleCacheKey = '20261222-callbar1';
+const sharedScriptCacheKey = '20261222-callbar1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',
     'Appointments &amp; Insurance',
@@ -230,13 +230,11 @@ for (const file of htmlFiles) {
         errors.push(displayFile + ': missing the local Material Symbols preload');
     }
 
-    const expectedScriptCacheKey = displayFile === 'home-exercise-programs/index.html'
-        ? '20261212-exercise-results' : sharedScriptCacheKey;
     const sharedScriptReferences = [...html.matchAll(/<script\b[^>]*\bsrc="[^"]*script\.js\?v=([^"]+)"/gi)];
     if (sharedScriptReferences.length !== 1) {
         errors.push(displayFile + ': expected exactly one versioned shared script reference');
-    } else if (sharedScriptReferences[0][1] !== expectedScriptCacheKey) {
-        errors.push(displayFile + ': shared script cache key is not ' + expectedScriptCacheKey);
+    } else if (sharedScriptReferences[0][1] !== sharedScriptCacheKey) {
+        errors.push(displayFile + ': shared script cache key is not ' + sharedScriptCacheKey);
     }
 
     if (!/<script\b[^>]*\bsrc="[^"]*script\.js\?v=[^"]+"[^>]*onerror="document\.documentElement\.classList\.add\('nav-load-failed'\)"/.test(html)) {
@@ -748,6 +746,20 @@ if (
     || /TOTAL_PUBLICATIONS\s*=\s*\d+/.test(sharedScript)
 ) {
     errors.push('Shared script must derive the publication disclosure count from the rendered publication cards');
+}
+
+// The rating is quoted in several places, so one update must change them all.
+const patientRatings = htmlFiles.flatMap((file) => [...readFileSync(file, 'utf8').matchAll(
+    /<a href="https:\/\/www\.uclahealth\.org\/providers\/jeremy-swisher"[^>]*>([\d.]+ out of 5 from \d+\+) UCLA Health patient ratings/g
+)].map((match) => match[1]));
+const patientRatingMentions = htmlFiles.reduce(
+    (total, file) => total + (readFileSync(file, 'utf8').match(/ out of 5\b/g) || []).length, 0
+);
+if (patientRatings.length === 0 || new Set(patientRatings).size !== 1) {
+    errors.push(`Patient rating must be quoted consistently, found: ${[...new Set(patientRatings)].join('; ') || 'none'}`);
+}
+if (patientRatingMentions !== patientRatings.length) {
+    errors.push('Every patient rating must link to the UCLA Health profile it comes from');
 }
 
 for (const [eventName, minimum] of expectedAnalyticsMinimums) {
