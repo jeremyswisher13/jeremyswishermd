@@ -170,3 +170,21 @@ test('mobile sharing renders the canonical QR link and supports clipboard denial
   await expect(page.locator('[data-clinic-status]')).toContainText('The program link is selected');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('the phone call bar appears mid-page and leaves the footer clear', async ({ page }) => {
+  const bar = page.getByRole('region', { name: 'Call to schedule' });
+  for (const path of ['/', '/prp-knee-osteoarthritis/', '/basketball-medicine/', '/knee-osteoarthritis-exercises/']) {
+    await page.goto(path);
+    await expect(bar).toBeHidden();
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    await expect(bar).toBeVisible();
+    await expect(bar.getByRole('link')).toHaveAttribute('href', 'tel:+13103191234');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(bar).toBeHidden();
+  }
+  // Large text must not let the bar cover the page.
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await expect(bar).toBeVisible();
+  expect((await bar.boundingBox()).height).toBeLessThan(page.viewportSize().height * 0.2);
+});

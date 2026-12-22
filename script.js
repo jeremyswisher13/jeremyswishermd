@@ -1083,49 +1083,43 @@ if (hasCompleteProgramDiscovery) {
     }
 }
 
-// Show the knee OA mobile call bar only after the hero is out of view, then
-// hide it when the final scheduling section is visible. This keeps the first
-// screen and the final call to action free of duplicate controls.
-const contextualMobileCallBar = document.querySelector('.knee-oa-page .mobile-call-bar');
-const contextualMobileCallLink = contextualMobileCallBar?.querySelector('a');
-const contextualMobileCallHero = document.querySelector('.knee-oa-page .landing-hero');
-const contextualMobileCallDestination = document.querySelector('.knee-oa-page .conversion-band');
+// Phone call bar
+//
+// On phones, keep the scheduling number in reach between a page's opening
+// section and its closing appointment section. It stays hidden while either one
+// is on screen, so the number never appears twice. styles.css limits it to phones.
+const callBarOpening = document.querySelector('.hero, .landing-hero, .court-cover, .pt-cover');
+const callBarClosing = document.querySelector('.conversion-band, #contact, .court-visit, .pt-page #visit')
+    || document.querySelector('footer');
 
-if (
-    contextualMobileCallBar
-    && contextualMobileCallHero
-    && contextualMobileCallDestination
-    && 'IntersectionObserver' in window
-) {
-    let isContextualHeroVisible = true;
-    let isContextualDestinationVisible = false;
+if (callBarOpening && callBarClosing && 'IntersectionObserver' in window) {
+    const callBar = document.createElement('div');
+    callBar.className = 'mobile-call-bar';
+    callBar.setAttribute('role', 'region');
+    callBar.setAttribute('aria-label', 'Call to schedule');
+    callBar.innerHTML = '<a href="tel:+13103191234" data-analytics-location="mobile_sticky">'
+        + '<span>Schedule with Dr. Swisher</span> <strong>Call 310-319-1234</strong></a>';
+    document.body.append(callBar);
 
-    const updateContextualMobileCallBar = () => {
-        const shouldShowContextualMobileCallBar = !isContextualHeroVisible && !isContextualDestinationVisible;
-        contextualMobileCallBar.classList.toggle(
-            'is-visible',
-            shouldShowContextualMobileCallBar
-        );
-        contextualMobileCallBar.setAttribute('aria-hidden', String(!shouldShowContextualMobileCallBar));
-        if (contextualMobileCallLink) {
-            contextualMobileCallLink.tabIndex = shouldShowContextualMobileCallBar ? 0 : -1;
-        }
+    let isOpeningOnScreen = true;
+    let isClosingReached = false;
+    const updateCallBar = () => {
+        const isVisible = !isOpeningOnScreen && !isClosingReached;
+        callBar.classList.toggle('is-visible', isVisible);
+        document.documentElement.classList.toggle('call-bar-visible', isVisible);
     };
 
-    const contextualHeroObserver = new IntersectionObserver(entries => {
-        isContextualHeroVisible = entries.some(entry => entry.isIntersecting);
-        updateContextualMobileCallBar();
-    });
+    new IntersectionObserver(entries => {
+        isOpeningOnScreen = entries[entries.length - 1].isIntersecting;
+        updateCallBar();
+    }).observe(callBarOpening);
 
-    const contextualDestinationObserver = new IntersectionObserver(entries => {
-        isContextualDestinationVisible = entries.some(entry => (
-            entry.isIntersecting || entry.boundingClientRect.top < 0
-        ));
-        updateContextualMobileCallBar();
-    });
-
-    contextualHeroObserver.observe(contextualMobileCallHero);
-    contextualDestinationObserver.observe(contextualMobileCallDestination);
+    // Extending the observed area upward means a closing section still counts as
+    // reached after a link or a reload jumps past it, so the footer stays clear.
+    new IntersectionObserver(entries => {
+        isClosingReached = entries[entries.length - 1].isIntersecting;
+        updateCallBar();
+    }, { rootMargin: '1000000px 0px 0px 0px' }).observe(callBarClosing);
 }
 
 // Privacy-safe action measurement
