@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+
+const programs = JSON.parse(readFileSync(new URL('../scripts/hep-programs.json', import.meta.url), 'utf8'));
 
 // Readers who enlarge text on a phone must still see every column and line.
 const sections = {
@@ -108,14 +111,14 @@ const splitNumbers = selector => [...document.querySelectorAll(selector)].filter
 }).map(link => link.textContent.trim());
 
 // Below 320px long medical words may be hyphenated. Shorter words, and the name Swisher, must stay whole.
-const choppedWords = () => {
+const choppedWords = (longest = 8) => {
   const chopped = new Set();
   const range = document.createRange();
   const text = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (text.nextNode()) {
     if (text.currentNode.parentElement.closest('.sr-only, .skip-link, script, style, noscript')) continue;
     for (const { 0: word, index } of text.currentNode.data.matchAll(/[^\s/\u2013-]{2,}/g)) {
-      if (word.length > 8 && !/swisher\P{L}/iu.test(`${word} `)) continue;
+      if (word.length > longest && !/swisher\P{L}/iu.test(`${word} `)) continue;
       range.setStart(text.currentNode, index);
       range.setEnd(text.currentNode, index + word.length);
       const boxes = [...range.getClientRects()].filter(box => box.width > 1);
@@ -165,6 +168,20 @@ test('phone links keep the number on one line at every phone size', async ({ pag
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(settled);
     expect(await page.evaluate(splitNumbers, callLinks), `phone number split at ${width}px`).toEqual([]);
+  }
+});
+
+test('small phones keep the words in exercise facts and the patellar guide whole', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['patellar-tendinopathy', ...programs.map(program => program.slug)]) {
+    await page.goto(`/${path}/`);
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    // The smallest phones may hyphenate words of eleven letters or more.
+    for (const [width, longest] of [[320, 10], [360, 99], [375, 99]]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.evaluate(settled);
+      expect(await page.evaluate(choppedWords, longest), `words split on ${path} at ${width}px`).toEqual([]);
+    }
   }
 });
 
