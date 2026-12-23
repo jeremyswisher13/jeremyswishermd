@@ -5264,6 +5264,13 @@
     }
 }
 
+/* An even split leaves the middle fact, padded on both sides, too little room for "nonconsecutive". */
+@media screen and (min-width: 360px) and (max-width: 389px) {
+    .hep-page .landing-proof {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.96fr);
+    }
+}
+
 @media screen and (min-width: 320px) and (max-width: 359px) {
     .hep-page .proof-stat strong {
         font-size: 1rem;
