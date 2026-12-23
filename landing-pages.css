@@ -3467,7 +3467,7 @@
     .landing-page .program-card-grid,
     .landing-page .location-grid,
     .landing-page .landing-sidebar {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
 
@@ -5249,4 +5249,111 @@
 
 .hep-page .hep-source-details > summary {
     cursor: pointer;
+}
+
+/* Reached only by zooming in; see the matching note in styles.css. */
+@media (max-width: 319px) {
+    .landing-page :where(.note-panel, .urgent-panel, .clinician-panel):has(> .material-symbols-outlined),
+    .landing-page .video-stage,
+    .hep-page .program-summary,
+    .knee-oa-page .oa-comparison-callout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .landing-page :is(.note-panel, .urgent-panel, .clinician-panel) {
+        padding: 22px 17px;
+    }
+
+    .hep-page .landing-proof {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hep-page .proof-stat + .proof-stat {
+        padding-left: 0;
+        border-top: 1px solid var(--color-border);
+        border-left: 0;
+    }
+
+    .landing-page .exercise-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .landing-page.hep-page .hep-session-button {
+        padding-inline: 10px;
+    }
+
+    .landing-page .landing-authority {
+        padding-inline: 18px;
+    }
+
+    .landing-page .authority-list li {
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .landing-page :is(.landing-kicker, .authority-eyebrow),
+    .landing-page .related-card > span:first-child:not(.material-symbols-outlined, .related-number) {
+        letter-spacing: 0.05em;
+    }
+
+    .knee-oa-page .landing-footer-nav {
+        grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    }
+
+    .knee-oa-page .oa-referrer-details {
+        padding-inline: 14px;
+    }
+
+    .knee-oa-page .oa-referrer-details > summary {
+        padding-right: 30px;
+    }
+
+    /* Large type shrinks just enough to keep everyday words whole. */
+    .landing-page .landing-hero h1 {
+        font-size: min(2.65rem, 12vw);
+        line-height: 1;
+    }
+
+    .landing-page.ultrasound-page .landing-hero h1 {
+        font-size: min(2.55rem, 10.5vw);
+    }
+
+    .landing-page.injection-comparison-page .landing-hero h1,
+    .landing-page.hep-page:not(.hep-hub-page) .landing-hero h1 {
+        font-size: min(2rem, 12vw);
+    }
+
+    .landing-page .content-section h2,
+    .landing-page .related-care h2,
+    .landing-page .conversion-band h2,
+    .landing-page .authority-title,
+    .landing-page :is(.not-found-destinations-header, .not-found-panel) h2 {
+        font-size: min(1.85rem, 12vw);
+    }
+
+    .landing-page .content-section :is(.note-panel, .video-facade) h3 {
+        font-size: min(1.4rem, 9.5vw);
+    }
+
+    .landing-page .care-step :is(h3, h4),
+    .landing-page :is(.guide-handoff-option, .not-found-card) h3,
+    .hep-hub-page .program-card h3,
+    .hep-page .content-section .exercise-heading h3,
+    .knee-oa-page .content-section .oa-injection-card h3,
+    .knee-oa-page .oa-referrer-details > summary strong {
+        font-size: min(1.32rem, 9vw);
+    }
+
+    .landing-page .video-facade > * {
+        max-width: 100%;
+    }
+
+    .knee-oa-page .content-section .oa-comparison-callout h3 {
+        font-size: min(1.68rem, 11.5vw);
+    }
+
+    .knee-oa-page .oa-comparison-callout .btn-outline {
+        white-space: normal;
+    }
 }

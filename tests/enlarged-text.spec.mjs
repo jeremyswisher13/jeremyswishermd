@@ -58,3 +58,124 @@ test('every youth limit stays on screen beside its label at any zoom', async ({ 
     expect(table, `${width}px at ${size}`).toEqual({ hiddenPixels: 0, labeled: true });
   }
 });
+
+// Anything past the right edge is lost: the page does not scroll sideways.
+const cutOff = () => {
+  const reachable = element => {
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden') return true;
+      if (node.matches('.sr-only, .skip-link, script, style, noscript')) return true;
+      if (/auto|scroll/.test(style.overflowX) && node.scrollWidth > node.clientWidth + 1) return true;
+    }
+    return false;
+  };
+  const lost = new Set();
+  const text = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (text.nextNode()) {
+    const range = document.createRange();
+    range.selectNodeContents(text.currentNode);
+    const right = Math.max(0, ...[...range.getClientRects()].filter(box => box.width > 1).map(box => box.right));
+    if (text.currentNode.data.trim() && right > innerWidth + 1 && !reachable(text.currentNode.parentElement)) {
+      lost.add(text.currentNode.data.trim().slice(0, 50));
+    }
+  }
+  for (const control of document.querySelectorAll('a, button, summary, input, select')) {
+    const box = control.getBoundingClientRect();
+    if (box.width > 1 && box.height > 1 && box.right > innerWidth + 1 && !reachable(control)) {
+      lost.add(control.getAttribute('aria-label') || control.textContent.trim().slice(0, 50));
+    }
+  }
+  return [...lost];
+};
+
+// Sizes change through transitions, even with reduced motion, so measure only once those have finished.
+const settled = async () => {
+  do await new Promise(requestAnimationFrame);
+  while (document.getAnimations().some(animation => animation instanceof CSSTransition && animation.playState === 'running'));
+};
+
+const callLinks = '.nav-appointment, :is(.btn, .court-button, .pt-button, .text-link)[href^="tel:"]';
+const splitNumbers = selector => [...document.querySelectorAll(selector)].filter(link => {
+  const number = /\d{3}-\d{3}-\d{4}/;
+  const text = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+  while (text.nextNode() && !number.test(text.currentNode.data));
+  const start = text.currentNode.data.search(number);
+  const range = document.createRange();
+  range.setStart(text.currentNode, start);
+  range.setEnd(text.currentNode, start + 12);
+  return new Set([...range.getClientRects()].map(box => Math.round(box.top))).size > 1;
+}).map(link => link.textContent.trim());
+
+// Below 320px long medical words may be hyphenated. Shorter words, and the name Swisher, must stay whole.
+const choppedWords = () => {
+  const chopped = new Set();
+  const range = document.createRange();
+  const text = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (text.nextNode()) {
+    if (text.currentNode.parentElement.closest('.sr-only, .skip-link, script, style, noscript')) continue;
+    for (const { 0: word, index } of text.currentNode.data.matchAll(/[^\s/\u2013-]{2,}/g)) {
+      if (word.length > 8 && !/swisher\P{L}/iu.test(`${word} `)) continue;
+      range.setStart(text.currentNode, index);
+      range.setEnd(text.currentNode, index + word.length);
+      const boxes = [...range.getClientRects()].filter(box => box.width > 1);
+      const [first, last] = [boxes[0], boxes.at(-1)];
+      // A large first letter is its own box too, but the rest of its word sits to the right, not on the next line.
+      if (boxes.length > 1 && last.top > first.top + 3 && last.left < first.right - 1) chopped.add(word);
+    }
+  }
+  return [...chopped];
+};
+
+// The word fonts load as "optional", so a slow connection keeps the wider stand-in font for the whole visit.
+// Some browsers also have no hyphenation dictionary, so the second run does without hyphens.
+for (const [fonts, blocked] of [['site fonts', null], ['stand-in fonts and no hyphens', /(inter|newsreader)-site\.woff2/]]) {
+  for (const path of ['/', '/locations/', '/prp-knee-osteoarthritis/', '/knee-osteoarthritis/', '/patellar-tendinopathy/', '/basketball-medicine/', '/pickleball-medicine/', '/home-exercise-programs/', '/knee-osteoarthritis-exercises/', '/404.html']) {
+    test(`${path} keeps its menu, words and buttons on screen when zoomed, ${fonts}`, async ({ page }) => {
+      if (blocked) await page.route(blocked, route => route.abort());
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(path);
+      if (blocked) await page.addStyleTag({ content: 'body { -webkit-hyphens: manual !important; hyphens: manual !important; }' });
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      await page.locator('details').evaluateAll(all => all.forEach(details => { details.open = true; }));
+      // 402px iPhones at 125, 150, 175 and 200%.
+      for (const width of [322, 268, 230, 201]) {
+        await page.setViewportSize({ width, height: 2 * width });
+        await page.evaluate(settled);
+        expect(await page.evaluate(cutOff), `cut off at ${width}px`).toEqual([]);
+        if (width < 320) expect(await page.evaluate(choppedWords), `words split at ${width}px`).toEqual([]);
+        await page.locator('#navToggle').click();
+        await page.evaluate(settled);
+        const menu = await page.locator('#navLinks').evaluate(list => ({
+          pastEdge: list.scrollWidth - list.clientWidth,
+          squeezed: [...list.children].filter(link => link.scrollHeight > link.clientHeight + 1).map(link => link.textContent),
+        }));
+        expect(menu, `menu at ${width}px`).toEqual({ pastEdge: 0, squeezed: [] });
+        expect(await page.evaluate(splitNumbers, callLinks), `phone number split at ${width}px`).toEqual([]);
+        await page.locator('#navToggle').click();
+      }
+    });
+  }
+}
+
+test('phone links keep the number on one line at every phone size', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/knee-osteoarthritis-exercises/');
+  for (const width of [320, 375, 390, 402, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(settled);
+    expect(await page.evaluate(splitNumbers, callLinks), `phone number split at ${width}px`).toEqual([]);
+  }
+});
+
+test('the menu button stays on screen when text is enlarged', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 780 });
+    await page.goto('/');
+    for (const size of ['100%', '150%', '200%']) {
+      await page.addStyleTag({ content: `html { font-size: ${size}; }` });
+      const right = await page.locator('#navToggle').evaluate(button => button.getBoundingClientRect().right);
+      expect(right, `${width}px at ${size}`).toBeLessThanOrEqual(width);
+    }
+  }
+});

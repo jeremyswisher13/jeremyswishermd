@@ -135,7 +135,7 @@
 }
 @media (max-width:680px) {
     .pt-crumb { min-height:42px; font-size:.72rem; }
-    .pt-cover-grid { grid-template-columns:1fr; gap:25px; padding:30px 0 24px; }
+    .pt-cover-grid { grid-template-columns:minmax(0,1fr); gap:25px; padding:30px 0 24px; }
     .pt-page .pt-cover h1 { font-size:clamp(3.35rem,12.7vw,5rem); }
     .pt-cover-copy .pt-alias { margin-top:7px; }
     .pt-cover-copy .pt-deck { margin-top:14px; }
@@ -173,8 +173,18 @@
 .pt-quick-alert { margin-left:auto; text-decoration:underline; }
 @media (max-width:359px) {
     .pt-crumb { gap:6px; font-size:.67rem; }
-    .pt-page .pt-cover h1 { font-size:clamp(2.75rem,15.4vw,3.2rem); }
+    .pt-page .pt-cover h1 { font-size:min(clamp(2.75rem,15.4vw,3.2rem),15.4vw); }
     .pt-rail nav { gap:0 10px; }
+}
+/* Reached only by zooming in; see the matching note in styles.css. */
+@media (max-width:319px) {
+    .pt-page main .pt-button[href^="tel:"] { padding-inline:10px; font-size:min(.85rem,6.4vw); white-space:nowrap; }
+    .pt-page .pt-cover h1 { font-size:14.5vw; }
+    .pt-crumb, .pt-label, .pt-planner .pt-button { flex-wrap:wrap; }
+    .pt-kicker span, .pt-rail nav a span { flex-shrink:0; }
+    .pt-format { padding-left:0; border-left:0; white-space:nowrap; }
+    .pt-crumb { padding-block:8px; }
+    .pt-rail nav { grid-template-columns:minmax(0,1fr); }
 }
 @media print { .pt-quick-alert { display:none; } }
 
