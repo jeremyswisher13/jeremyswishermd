@@ -3640,9 +3640,10 @@ html.mobile-nav-open body {
         overflow-wrap: break-word;
         -webkit-hyphens: auto;
         hyphens: auto;
-        -webkit-hyphenate-limit-before: 5;
+        /* Six letters before a break, so the name Swisher is never split. */
+        -webkit-hyphenate-limit-before: 6;
         -webkit-hyphenate-limit-after: 3;
-        hyphenate-limit-chars: 9 5 3;
+        hyphenate-limit-chars: 9 6 3;
     }
 
     .nav-container {
@@ -3650,12 +3651,69 @@ html.mobile-nav-open body {
         padding-inline: 5vw;
     }
 
-    .hero-title {
-        font-size: min(2.75rem, 15vw);
+    /* Large type shrinks just enough to keep everyday words whole. */
+    .hero .hero-title {
+        font-size: min(2.65rem, 15vw);
     }
 
-    .section-title {
-        font-size: min(2.75rem, 13vw);
+    .section-title,
+    .audience-header .section-title {
+        font-size: min(2.75rem, 12vw);
+    }
+
+    .court-features .court-feature h3 {
+        font-size: min(2rem, 11vw);
+    }
+
+    .media-card .media-title,
+    .media-card.featured .media-title {
+        font-size: min(1.55rem, 10vw);
+    }
+
+    .procedure-card {
+        padding-left: 0;
+    }
+
+    .procedure-icon {
+        position: static;
+        margin-bottom: 10px;
+    }
+
+    .procedure-card h3 {
+        font-size: min(1.35rem, 9.5vw);
+    }
+
+    .pub-card,
+    .audience-card-heading {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .pub-number {
+        text-align: left;
+    }
+
+    .section-label {
+        letter-spacing: 0.05em;
+    }
+
+    .btn {
+        padding-inline: 18px;
+    }
+
+    .contact-links {
+        padding-inline: 18px;
+    }
+
+    .social-link-text {
+        flex-wrap: wrap;
+    }
+
+    /* Page titles and photo credits are never hyphenated. */
+    h1,
+    figcaption {
+        -webkit-hyphens: manual;
+        hyphens: manual;
     }
 
     .nav-link,
@@ -3680,8 +3738,14 @@ html.mobile-nav-open body {
         font-size: min(0.82rem, 6.4vw);
     }
 
-    .audience-card > * {
+    .audience-card > *,
+    .audience-card-heading > * {
         max-width: 100%;
+    }
+
+    /* Without the icon beside it, the phone number fits on one line. */
+    .text-link[href^="tel:"] > .material-symbols-outlined {
+        display: none;
     }
 }
 

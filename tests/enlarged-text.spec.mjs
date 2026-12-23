@@ -95,7 +95,7 @@ const settled = async () => {
   while (document.getAnimations().some(animation => animation instanceof CSSTransition && animation.playState === 'running'));
 };
 
-const callButtons = '.nav-appointment, .btn[href^="tel:"], .court-button[href^="tel:"], .pt-button[href^="tel:"]';
+const callLinks = '.nav-appointment, :is(.btn, .court-button, .pt-button, .text-link)[href^="tel:"]';
 const splitNumbers = selector => [...document.querySelectorAll(selector)].filter(link => {
   const number = /\d{3}-\d{3}-\d{4}/;
   const text = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
@@ -107,19 +107,43 @@ const splitNumbers = selector => [...document.querySelectorAll(selector)].filter
   return new Set([...range.getClientRects()].map(box => Math.round(box.top))).size > 1;
 }).map(link => link.textContent.trim());
 
+// Below 320px long medical words may be hyphenated. Shorter words, and the name Swisher, must stay whole.
+const choppedWords = () => {
+  const chopped = new Set();
+  const range = document.createRange();
+  const text = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (text.nextNode()) {
+    if (text.currentNode.parentElement.closest('.sr-only, .skip-link, script, style, noscript')) continue;
+    for (const { 0: word, index } of text.currentNode.data.matchAll(/[^\s/\u2013-]{2,}/g)) {
+      if (word.length > 8 && !/swisher\P{L}/iu.test(`${word} `)) continue;
+      range.setStart(text.currentNode, index);
+      range.setEnd(text.currentNode, index + word.length);
+      const boxes = [...range.getClientRects()].filter(box => box.width > 1);
+      const [first, last] = [boxes[0], boxes.at(-1)];
+      // A large first letter is its own box too, but the rest of its word sits to the right, not on the next line.
+      if (boxes.length > 1 && last.top > first.top + 3 && last.left < first.right - 1) chopped.add(word);
+    }
+  }
+  return [...chopped];
+};
+
 // The word fonts load as "optional", so a slow connection keeps the wider stand-in font for the whole visit.
-for (const [fonts, blocked] of [['site fonts', null], ['stand-in fonts', /(inter|newsreader)-site\.woff2/]]) {
+// Some browsers also have no hyphenation dictionary, so the second run does without hyphens.
+for (const [fonts, blocked] of [['site fonts', null], ['stand-in fonts and no hyphens', /(inter|newsreader)-site\.woff2/]]) {
   for (const path of ['/', '/locations/', '/prp-knee-osteoarthritis/', '/knee-osteoarthritis/', '/patellar-tendinopathy/', '/basketball-medicine/', '/pickleball-medicine/', '/home-exercise-programs/', '/knee-osteoarthritis-exercises/', '/404.html']) {
     test(`${path} keeps its menu, words and buttons on screen when zoomed, ${fonts}`, async ({ page }) => {
       if (blocked) await page.route(blocked, route => route.abort());
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
+      if (blocked) await page.addStyleTag({ content: 'body { -webkit-hyphens: manual !important; hyphens: manual !important; }' });
       await page.evaluate(() => document.fonts.ready.then(() => true));
+      await page.locator('details').evaluateAll(all => all.forEach(details => { details.open = true; }));
       // 402px iPhones at 125, 150, 175 and 200%.
       for (const width of [322, 268, 230, 201]) {
         await page.setViewportSize({ width, height: 2 * width });
         await page.evaluate(settled);
         expect(await page.evaluate(cutOff), `cut off at ${width}px`).toEqual([]);
+        if (width < 320) expect(await page.evaluate(choppedWords), `words split at ${width}px`).toEqual([]);
         await page.locator('#navToggle').click();
         await page.evaluate(settled);
         const menu = await page.locator('#navLinks').evaluate(list => ({
@@ -127,7 +151,7 @@ for (const [fonts, blocked] of [['site fonts', null], ['stand-in fonts', /(inter
           squeezed: [...list.children].filter(link => link.scrollHeight > link.clientHeight + 1).map(link => link.textContent),
         }));
         expect(menu, `menu at ${width}px`).toEqual({ pastEdge: 0, squeezed: [] });
-        expect(await page.evaluate(splitNumbers, callButtons), `phone number split at ${width}px`).toEqual([]);
+        expect(await page.evaluate(splitNumbers, callLinks), `phone number split at ${width}px`).toEqual([]);
         await page.locator('#navToggle').click();
       }
     });
@@ -140,7 +164,7 @@ test('phone links keep the number on one line at every phone size', async ({ pag
   for (const width of [320, 375, 390, 402, 430]) {
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(settled);
-    expect(await page.evaluate(splitNumbers, `${callButtons}, .text-link[href^="tel:"]`), `phone number split at ${width}px`).toEqual([]);
+    expect(await page.evaluate(splitNumbers, callLinks), `phone number split at ${width}px`).toEqual([]);
   }
 });
 

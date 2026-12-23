@@ -230,6 +230,11 @@
     .court-cover .court-cover-copy h1 { font-size: min(clamp(2.65rem, 11.2vw, 3rem), 15vw); }
     .court-cover-image { aspect-ratio: 1.65; }
 }
+/* Reached only by zooming in; see the matching note in styles.css. */
+@media (max-width: 319px) {
+    .court-page main h2 { font-size: min(2.4rem, 14vw); }
+    .court-page .court-paper h3 { font-size: min(2.05rem, 11vw); }
+}
 @media print {
     .court-page main { padding-top: 0; }
     .court-cover { display: block; }
