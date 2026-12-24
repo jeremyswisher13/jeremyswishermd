@@ -181,6 +181,7 @@
                         <ol class="exercise-list">
 {{EXERCISES}}
                         </ol>
+{{OPTIONAL_LOAD_GUIDE}}
                     </section>
 
                     <section class="content-section" id="response">
@@ -201,6 +202,7 @@
                         <div class="print-heading-group">
                             <p class="section-label">Progression</p>
                             <h2>Build capacity in stages.</h2>
+{{OPTIONAL_PROGRESS_INTRO}}
                         </div>
                         <ol class="care-steps">
 {{PROGRESSION}}
@@ -211,8 +213,10 @@
 {{READY_ITEMS}}
                             </ul>
                         </div>
+{{OPTIONAL_SAMPLE_WEEK}}
                         <div class="clinician-panel"><span class="material-symbols-outlined" aria-hidden="true" data-icon="medical_services"></span><div><h3>When to schedule an evaluation</h3><p>{{EVALUATION}}</p><a href="tel:+13103191234" class="text-link">Call UCLA Orthopedics at 310-319-1234 <span class="material-symbols-outlined" aria-hidden="true" data-icon="call"></span></a></div></div>
                     </section>
+{{OPTIONAL_NEXT_STEPS}}
 
                     <div class="print-only print-program-record">
                     <section class="print-only print-progress-tracker" aria-labelledby="print-tracker-title">

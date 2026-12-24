@@ -187,7 +187,9 @@
     { "measure": "seconds", "label": "Seconds held", "resistance": false },
     { "measure": "reps", "label": "Reps", "resistance": true },
     { "measure": "reps", "label": "Reps", "resistance": true },
-    { "measure": "minutes", "label": "Walking minutes", "resistance": false }
+    { "measure": "minutes", "label": "Walking minutes", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": true },
+    { "measure": "reps", "label": "Reps", "resistance": false }
   ],
   "proximal-hamstring-tendinopathy-exercises": [
     { "measure": "seconds", "label": "Seconds held", "resistance": false },

@@ -77,6 +77,32 @@ function validateDate(value, field, slug) {
     assert(!Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value, `${slug}: invalid ${field}`);
 }
 
+// Every visible string in the optional blocks, so a missing or stale one is reported.
+function optionalProgramText(program) {
+    const { progressIntro, progression = [], loadGuide, sampleWeek, nextSteps } = program;
+    const labeled = (group, items) => (items || []).flatMap((item, index) => [
+        [`${group} ${index + 1} label`, item.label], [`${group} ${index + 1} text`, item.text]
+    ]);
+    return [
+        ...(progressIntro === undefined ? [] : [['progressIntro', progressIntro]]),
+        ...progression.flatMap((stage, index) => stage.calfWork === undefined ? [] : [[`stage ${index + 1} calfWork`, stage.calfWork]]),
+        ...(loadGuide ? [['loadGuide.title', loadGuide.title], ...labeled('loadGuide', loadGuide.items)] : []),
+        ...(sampleWeek ? [
+            ...['title', 'intro', 'restTitle', 'restIntro'].map(field => [`sampleWeek.${field}`, sampleWeek[field]]),
+            ...(sampleWeek.days || []).map((item, index) => [`sampleWeek day ${index + 1}`, item.text]),
+            ...labeled('sampleWeek rest', sampleWeek.rest)
+        ] : []),
+        ...(nextSteps ? [
+            ...['title', 'intro', 'optionsTitle'].map(field => [`nextSteps.${field}`, nextSteps[field]]),
+            ...(nextSteps.checks || []).flatMap((item, index) => [
+                [`nextSteps check ${index + 1} title`, item.title], [`nextSteps check ${index + 1} text`, item.text]
+            ]),
+            ...labeled('nextSteps option', nextSteps.options),
+            ['nextSteps link', nextSteps.link?.label]
+        ] : [])
+    ];
+}
+
 function validateLocalHref(href, pagePath, page, slug) {
     if (
         !href
@@ -131,6 +157,18 @@ for (const program of programs) {
     assert(Array.isArray(program.faqs) && program.faqs.length >= 4, `${slug}: expected at least four FAQs`);
     assert(Array.isArray(program.sources) && program.sources.length >= 3, `${slug}: expected at least three sources`);
     assert(Array.isArray(program.related) && program.related.length === 3, `${slug}: expected three related links`);
+
+    if (program.loadGuide) assert(program.loadGuide.items?.length >= 3, `${slug}: expected at least three loading steps`);
+    if (program.sampleWeek) {
+        assert(program.sampleWeek.days?.map(item => item.day).join(' ') === 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday',
+            `${slug}: sample week must list the seven days in order`);
+        assert(program.sampleWeek.rest?.length >= 3, `${slug}: expected at least three rest guides`);
+    }
+    if (program.nextSteps) {
+        assert(program.nextSteps.checks?.length === 2 && program.nextSteps.options?.length >= 3,
+            `${slug}: next steps need two checks and at least three options`);
+        assert(/^\.\.\/[a-z0-9-]+\/(?:#[a-z0-9-]+)?$/.test(program.nextSteps.link?.href || ''), `${slug}: next-steps link must stay on this site`);
+    }
 
     for (const [name, hint] of Object.entries(program.sessionHints || {})) {
         assert(program.exercises.some(exercise => exercise.name === name)
@@ -241,8 +279,8 @@ for (const program of programs) {
             }
         }
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
-        assert(page.includes('src="../hep-session.js?v=20261212-session"'), `${slug}: guided-session module is missing`);
-        assert(page.includes('href="../hep-session.css?v=20261212-session"'), `${slug}: guided-session stylesheet is missing`);
+        assert(page.includes('src="../hep-session.js?v=20261223-stages"'), `${slug}: guided-session module is missing`);
+        assert(page.includes('href="../hep-session.css?v=20261223-stages"'), `${slug}: guided-session stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
     }
@@ -284,6 +322,13 @@ for (const program of programs) {
     ];
     for (const field of renderedProgramFields) {
         assert(page.includes(escapeHtml(program[field])), `${slug}: generated page is stale for ${field}`);
+    }
+
+    for (const [field, value] of optionalProgramText(program)) {
+        assert(typeof value === 'string' && value.trim() && page.includes(escapeHtml(value)), `${slug}: missing or stale ${field}`);
+    }
+    for (const [field, marker] of [['sampleWeek', 'class="hep-extra-block hep-week"'], ['nextSteps', 'id="next-steps"']]) {
+        assert(page.includes(marker) === Boolean(program[field]), `${slug}: ${field} block does not match the program data`);
     }
 
     const renderedGroups = [

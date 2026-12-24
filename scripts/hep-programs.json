@@ -497,7 +497,7 @@
     "shortTitle": "Midportion Achilles exercises",
     "conditionName": "Midportion Achilles tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-23",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
@@ -527,8 +527,8 @@
     "programHeading": "Use two calf angles and one clear progression.",
     "programIntro": "Perform the straight-knee and bent-knee loading exercises on the same day. Use the isometric hold as an entry option on more painful days, not as mandatory extra volume. When you reach the single-leg heel-raise progression, use it in place of the slow straight-knee heel raise rather than as extra volume. Keep all work on a flat floor for this midportion starter plan.",
     "frequency": "Loading at least 3 days per week",
-    "equipment": "Wall or counter, chair, optional backpack or dumbbell",
-    "checkpoint": "Commit to at least 12 weeks",
+    "equipment": "Wall or counter, chair, and later a backpack or dumbbell for weight",
+    "checkpoint": "Check in at week 6. Give it at least 12 weeks.",
     "goal": "Stronger push-off, walking, stairs, running, and jumping",
     "sessionHints": {
       "Single-leg heel raise progression": "Progression",
@@ -549,7 +549,7 @@
         "frequency": "At least 3 days per week",
         "how": "Stand on a flat floor with both feet pointing forward and a counter within reach. Keep the knees straight, rise onto the forefeet for two to three seconds, then lower the heels to the floor for two to three seconds. Keep the ankles centered and use both legs to start.",
         "easier": "Use more hand support or a smaller range.",
-        "harder": "Once both-leg raises are controlled and morning pain and stiffness stay stable, move to the single-leg progression below in place of this exercise. Add a backpack or dumbbell only while heel height and control remain consistent."
+        "harder": "When 3 sets of 15 feel easy and morning pain and stiffness stay stable, move to the single-leg progression below in place of this exercise. Save added weight for after that."
       },
       {
         "name": "Slow bent-knee heel raise",
@@ -557,7 +557,7 @@
         "frequency": "At least 3 days per week",
         "how": "Stand on a flat floor with a counter for balance. Keep a small, steady bend in both knees as you slowly lift and lower the heels. Keep the knees over the middle toes and hold the knee bend throughout the movement.",
         "easier": "Use the supported wall-sit position with a smaller heel lift, keeping both feet on the flat floor.",
-        "harder": "Keep the knee bend steady and shift more weight toward one leg, or add external load. Choose one change while heel height, control, and next-morning symptoms remain stable."
+        "harder": "Keep the knee bend steady and shift more weight toward one leg. When 3 sets of 15 feel easy that way, add about 10 pounds (4.5 kg) in a backpack. Make one change at a time while heel height, control, and next-morning symptoms remain stable."
       },
       {
         "name": "Single-leg heel raise progression",
@@ -565,7 +565,7 @@
         "frequency": "3 days per week when ready",
         "how": "Use this in place of the slow straight-knee heel raise when ready. Stand on the involved leg on a flat floor with a counter for balance. Rise and lower slowly with the knee straight, ankle stable, and similar heel height across repetitions.",
         "easier": "Use the other foot lightly for assistance.",
-        "harder": "Add a backpack or dumbbell while preserving heel height and control. Hold the current level if next-morning pain or stiffness increases."
+        "harder": "When you can do 3 sets of 12 at full heel height, add about 10 pounds (4.5 kg) in a backpack or hold a dumbbell. The last two raises should feel hard while your heel still rises to the same height. Hold the current level if next-morning pain or stiffness increases."
       },
       {
         "name": "Initial two-leg pogo readiness",
@@ -576,13 +576,22 @@
         "harder": "For single-leg plyometrics, running, repeated jumping, and court exposure, use the athlete return-to-sport program and its entry criteria. Keep this starter drill small while slow strength, daily activity, and morning symptoms remain stable."
       }
     ],
+    "loadGuide": {
+      "title": "How heavy should it be?",
+      "items": [
+        { "label": "Change legs first.", "text": "Go from two legs to one before you add weight." },
+        { "label": "Then add about 10 pounds (4.5 kg).", "text": "Use a backpack or hold a dumbbell. Wait until you can finish every set at the top of the rep range." },
+        { "label": "Make the last two reps hard.", "text": "Your heel should still rise as high as it did on the first rep. If it doesn't, use less weight." },
+        { "label": "Keep building.", "text": "Add a little more when every set feels easy again and your mornings are steady. The 2024 treatment guideline recommends working as heavy as you can tolerate." }
+      ]
+    },
     "responseIntro": "Some tendon discomfort during loading can be acceptable when mechanics remain controlled and next-morning pain or stiffness does not increase. Complete rest is usually unnecessary.",
     "green": "Tolerable discomfort, good heel-raise control, and morning pain or stiffness that is unchanged or improving.",
     "yellow": "Next-morning pain or stiffness increases, the heel-raise height falls, or running and strengthening together create a cumulative flare. Reduce load or total contacts.",
     "red": "Stop. Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf warmth or swelling, a sudden pop or the feeling of being kicked at the back of the ankle, new bruising, a gap in the tendon, new weakness pushing off, a new inability to do a single-leg heel raise on the painful side, or acute major swelling. Being able to walk or point your foot does not rule out a rupture.",
     "progression": [
       { "title": "Stage 1: establish a tolerable load", "text": "Use two-leg slow raises and optional isometric holds. Continue general activity within pain tolerance rather than resting completely." },
-      { "title": "Stage 2: increase tendon strength", "text": "Progress from two legs to one leg, then add external load. Choose a resistance that makes the final repetitions challenging while controlled." },
+      { "title": "Stage 2: increase tendon strength", "text": "Move from two legs to one, then add weight. Start with about 10 pounds (4.5 kg) and build to a weight that makes the last two raises hard while you stay in control." },
       { "title": "Stage 3: establish initial impact readiness", "text": "Add fast calf work and a small dose of two-leg pogo contacts after slow strength and daily activities are stable. Use the separate athlete progression for running volume, single-leg plyometrics, repeated jumping, speed, and court exposure." }
     ],
     "readyItems": [
@@ -592,7 +601,24 @@
       "Walking, stairs, and repeated heel raises are controlled without a sustained flare.",
       "These markers guide progression but do not independently clear high-demand or competitive sport."
     ],
-    "evaluation": "Seek same-day urgent assessment for signs of an Achilles tendon rupture. Schedule a visit if the pain is at the heel attachment, the diagnosis is uncertain, symptoms are worsening, or a consistent twelve-week loading trial does not improve function.",
+    "evaluation": "Seek same-day urgent assessment for signs of an Achilles tendon rupture. Schedule a visit if the pain is at the heel attachment, the diagnosis is uncertain, symptoms are worsening, nothing has changed after six weeks of steady loading, or a consistent twelve-week loading trial does not improve function.",
+    "nextSteps": {
+      "title": "What if 12 weeks doesn't help?",
+      "intro": "Check these two things before you think about a procedure.",
+      "checks": [
+        { "icon": "diagnosis", "title": "Is it the right diagnosis?", "text": "A partial tear, irritation of the sheath around the tendon, pain at the heel attachment, or a nearby tendon or nerve can feel similar. An exam comes first. Ultrasound or MRI can help when the answer isn't clear." },
+        { "icon": "fitness_center", "title": "Was it enough work?", "text": "In a study of 127 people, those who finished their sets and reps and used more weight tended to report better function. If you missed a lot of sets or never added weight, start there." }
+      ],
+      "optionsTitle": "What studies show about procedures",
+      "options": [
+        { "label": "Shockwave.", "text": "A 2026 review found no meaningful benefit, so it isn't a routine treatment. If you try it, keep exercising and keep your expectations modest." },
+        { "label": "PRP injection.", "text": "In a trial of 240 adults, one PRP injection worked no better than a pretend (sham) injection at six months." },
+        { "label": "High-volume injection.", "text": "In a 2026 trial of 192 adults, it worked no better than a sham injection at one year." },
+        { "label": "Steroid injection.", "text": "Not recommended into the tendon itself. Injections next to the tendon are used only in selected cases because of concern about tears." },
+        { "label": "Surgery.", "text": "Considered when pain lasts after many months of well-done rehab." }
+      ],
+      "link": { "href": "../orthobiologics/", "label": "Compare PRP evidence by diagnosis" }
+    },
     "faqs": [
       { "q": "Should I stretch the tendon over the edge of a step?", "a": "Not automatically. This midportion starter plan uses a flat floor. Heel drops below a step can aggravate insertional Achilles pain and should be matched to the diagnosis." },
       { "q": "Do I need eccentric heel drops specifically?", "a": "No. Eccentric, concentric, heavy slow resistance, and combined loading can all work. The important principle is progressive tendon loading at a challenging, tolerated intensity." },
@@ -604,6 +630,11 @@
       { "href": "https://www.orthopt.org/content/s/achilles-pain-stiffness-and-muscle-power-deficits-midportion-achilles-tendinopathy-revision-2024", "label": "JOSPT Clinical Practice Guideline: Midportion Achilles Tendinopathy, 2024" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/26018970/", "label": "Beyer et al.: Heavy Slow Resistance Versus Eccentric Training, 2015" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/17307888/", "label": "Silbernagel et al.: Pain-Monitoring Model and Continued Activity, 2007" },
+      { "href": "https://pubmed.ncbi.nlm.nih.gov/32267723/", "label": "Silbernagel, Hanlon, and Sprague: Conservative Management and Return to Sport, 2020" },
+      { "href": "https://pubmed.ncbi.nlm.nih.gov/40494036/", "label": "Kenny et al.: Completed Sets, Added Weight, and Outcomes, 2025" },
+      { "href": "https://pubmed.ncbi.nlm.nih.gov/42063301/", "label": "Korakakis et al.: Systematic Review of Shockwave Therapy, 2026" },
+      { "href": "https://pubmed.ncbi.nlm.nih.gov/34255009/", "label": "Kearney et al.: PRP Versus Sham Injection, 2021" },
+      { "href": "https://pubmed.ncbi.nlm.nih.gov/42951276/", "label": "Malliaras et al.: High-Volume Injection Versus Sham Injection, 2026" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/27226389/", "label": "Bern Consensus Statement on Return to Sport, 2016" },
       { "href": "https://pubmed.ncbi.nlm.nih.gov/40240126/", "label": "Achilles Tendinopathy Diagnostic and Medical-Attention Delphi Consensus, 2025" },
       { "href": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0", "label": "FDA-Approved Ciprofloxacin Label and Medication Guide, Current DailyMed Label" }
@@ -3354,7 +3385,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-23",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
@@ -3374,7 +3405,7 @@
       { "icon": "sports_basketball", "text": "Running and court minutes progressed separately" }
     ],
     "proof": [
-      { "strong": "6 elements", "span": "strength through full practice" },
+      { "strong": "5 stages", "span": "from shooting to games" },
       { "strong": "36 to 72 hours", "span": "often used after higher tendon-load sessions" },
       { "strong": "Next morning", "span": "checked before progressing" }
     ],
@@ -3438,7 +3469,7 @@
         "name": "Basketball return-to-court exposure",
         "dose": "Begin with 15 to 25 minutes of low-intensity skill work and record court minutes and jump contacts",
         "frequency": "1 to 2 court sessions per week initially",
-        "how": "Start with shooting, easy jogging, and controlled shuffling, recording court minutes and jump contacts. Add closeouts, planned deceleration, submaximal layups and jumps, planned cutting, repeated jumping, and sprint efforts before modified and full practice. Count court work as tendon loading rather than adding it on top of the week without adjustment.",
+        "how": "Follow the five court stages under Progression. Start with shooting, ball handling, and easy footwork. Running, planned cuts and jumps, defenders, and games come later, in that order. Record your court minutes and jump contacts. Court work loads the tendon, so let it replace other running or jumping that week instead of adding to it.",
         "easier": "Use stationary shooting, walking patterns, fewer contacts, or shorter court time.",
         "harder": "Increase intensity, jump contacts, or court minutes one at a time when morning and delayed symptoms and function stay at baseline. Move from modified to full practice before competitive return through a shared decision with the clinician and rehabilitation team."
       }
@@ -3447,12 +3478,35 @@
     "green": "Activity pain remains tolerable, heel height and mechanics stay controlled, and next-morning pain, stiffness, and function remain at the usual baseline. After a demanding session, also check the delayed 24- to 72-hour response. Increase the next exposure only when symptoms and function are at the usual baseline and are not worsening from week to week.",
     "yellow": "Morning pain or stiffness increases, the delayed 24- to 72-hour response worsens, heel-rise height or rebound quality falls, or running plus strength creates a cumulative flare. Do not increase the next exposure. Allow recovery and repeat or reduce the previous dose; reduce total contacts, external load, running, or court exposure rather than changing everything at once. Progress only once symptoms and function have returned to the usual baseline.",
     "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek same-day urgent assessment for a sudden pop or the feeling of being kicked at the back of the ankle, new bruising, a gap in the tendon, loss of push-off, a new inability to do a single-leg heel raise on the painful side, substantial acute swelling, or new one-sided calf warmth or swelling. Being able to walk or point your foot does not rule out a rupture.",
+    "progressIntro": "Move up when your Achilles feels usual the next morning and for the next two to three days. If it doesn't, repeat the stage or drop back one. Stages can overlap, and finishing them does not clear you to play. Runners can follow the calf work and running intervals and skip the court drills.",
     "progression": [
-      { "title": "Stage 1: establish heavy calf capacity", "text": "Progress straight-knee and bent-knee loading while walking and morning symptoms remain stable. External load should rise without loss of heel height." },
-      { "title": "Stage 2: restore faster force", "text": "Add fast calf raises, then low bilateral and unilateral contacts. Allow 36 to 72 hours after higher tendon-load sessions when needed for recovery." },
-      { "title": "Stage 3: rebuild running and jumping exposure", "text": "Use flat run-walk intervals and a counted plyometric ladder. Build duration and contacts before speed, direction, or repeated high-intensity efforts." },
-      { "title": "Stage 4: restore basketball workload", "text": "Progress court skills, braking, cutting, repeated jumping, and sprinting, then modified practice, full practice, limited competition, and unrestricted participation through a shared decision." }
+      { "title": "Stage 1: shooting and ball handling", "text": "Shoot, handle the ball, and do easy footwork for 15 to 25 minutes, once or twice a week. Skip full-speed moves and repeated jumps.", "calfWork": "Slow, heavy raises at least 3 days a week." },
+      { "title": "Stage 2: running, starting, and stopping", "text": "Add easy jogging, half-speed defensive slides, planned speed-ups and slow-downs, and easy layups.", "calfWork": "Add weight to the slow raises. Start fast calf raises twice a week. Do run-walk intervals on a separate day from court work." },
+      { "title": "Stage 3: jumping and planned cuts", "text": "Add planned cuts, closeouts, repeated jumps, and short sprints. Then try noncontact drills and a short, limited scrimmage.", "calfWork": "Keep the heavy raises. Add the plyometric ladder once or twice a week." },
+      { "title": "Stage 4: practice with defenders", "text": "React to a defender, then add contact. Go from part of practice to all of it.", "calfWork": "Keep the heavy raises. Do fewer hops as practice brings more jumping." },
+      { "title": "Stage 5: games", "text": "Agree on this stage with your clinician and rehabilitation team. Start with limited minutes. Reach your usual minutes before you add back-to-back games or a busy travel week.", "calfWork": "Heavy raises 2 to 3 days a week, between games." }
     ],
+    "sampleWeek": {
+      "title": "A sample week",
+      "intro": "This example fits stages 2 and 3. Shift the days around your schedule, but keep the easy days.",
+      "days": [
+        { "day": "Monday", "text": "Heavy calf raises, straight knee and bent knee" },
+        { "day": "Tuesday", "text": "Fast calf raises, then your court session" },
+        { "day": "Wednesday", "text": "Easy day: walking, cycling, or upper body" },
+        { "day": "Thursday", "text": "Heavy calf raises" },
+        { "day": "Friday", "text": "Easy day" },
+        { "day": "Saturday", "text": "Fast calf raises, run-walk intervals or hops, then heavy calf raises" },
+        { "day": "Sunday", "text": "Easy day or rest" }
+      ],
+      "restTitle": "How much rest between sessions?",
+      "restIntro": "Use these as starting points. How your Achilles feels over the next three days matters more than the calendar.",
+      "rest": [
+        { "label": "Easy:", "text": "little or no Achilles pain and light work for the tendon, such as shooting around. Fine every day." },
+        { "label": "Medium:", "text": "pain of 2 or 3 out of 10, or moderate work, such as easy running. Usually about two days before the next medium or hard session." },
+        { "label": "Hard:", "text": "pain of 4 or 5 out of 10, or sprinting, repeated jumping, or live play. Usually about three days." },
+        { "label": "Slow calf raises", "text": "can go on the days between if your mornings stay steady." }
+      ]
+    },
     "readyItems": [
       "Morning pain and stiffness are stable and are not increasing from week to week.",
       "Single-leg heel-rise height and endurance are controlled for the athlete's current phase.",
@@ -3482,7 +3536,7 @@
     ],
     "related": [
       { "href": "../achilles-tendinopathy-exercises/", "eyebrow": "Build the base first", "title": "Starter midportion Achilles program" },
-      { "href": "../sports-injuries/#athlete-programs", "eyebrow": "All athlete pathways", "title": "Sports injury return-to-sport hub" },
+      { "href": "../basketball-medicine/#achilles-pain", "eyebrow": "During the season", "title": "Can I keep playing with Achilles pain?" },
       { "href": "../insertional-achilles-tendinopathy-exercises/", "eyebrow": "Pain at the heel attachment", "title": "Insertional Achilles tendinopathy exercises" }
     ]
   },
@@ -3493,14 +3547,14 @@
     "shortTitle": "Insertional Achilles exercises",
     "conditionName": "Insertional Achilles tendinopathy",
     "publishedDate": "2026-11-17",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-23",
     "reviewStatus": "pending",
-    "metaDescription": "Start calf raises on level ground for diagnosed insertional Achilles pain. Use your first steps each morning to adjust exercise and walking.",
+    "metaDescription": "Flat-floor calf exercises for diagnosed insertional Achilles pain, from first holds to weights, running, and sport. Use your mornings to guide each step.",
     "breadcrumb": "Insertional Achilles exercises",
-    "kicker": "Foot and ankle · Starter home exercise plan",
+    "kicker": "Foot and ankle · Home exercise plan",
     "h1": "Insertional Achilles Tendinopathy Exercises",
     "summary": "When the Achilles tendon is sore where it attaches to the back of the heel, the bottom of a heel drop can pinch. Start on a flat floor. How the heel feels an hour later and on your first steps the next morning helps you choose how much to do.",
-    "programLevel": "Starter program",
+    "programLevel": "From first holds to sport",
     "authorityTitle": "Start on level ground",
     "authorityItems": [
       {
@@ -3519,7 +3573,7 @@
     "proof": [
       {
         "strong": "Flat floor",
-        "span": "for all starting calf exercises"
+        "span": "for every calf exercise"
       },
       {
         "strong": "2 to 3 days",
@@ -3530,21 +3584,23 @@
         "span": "to build calf capacity"
       }
     ],
-    "fitIntro": "Use this starter plan if you are an adult and your clinician has diagnosed insertional Achilles tendinopathy. Follow your treating team's separate instructions after a tear, fracture, or operation.",
+    "fitIntro": "Use this plan if you are an adult and your clinician has diagnosed insertional Achilles tendinopathy. Follow your treating team's separate instructions after a tear, fracture, or operation.",
     "fit": "The tender spot is at the back of the heel, within about 2 cm (three-quarters of an inch) of the tendon attachment. Symptoms came on gradually. The first steps after rest, a shoe pressing on the heel, or an uphill walk may bring on familiar pain.",
-    "assessFirst": "Have the location checked if the main pain is underneath the heel, farther up the tendon, or deep in the bone. Arrange follow-up if pain at rest is increasing, swelling around the heel is getting worse, walking is getting harder, or several weeks pass with little improvement.",
+    "assessFirst": "Have the location checked if the main pain is underneath the heel, farther up the tendon, or deep in the bone. Arrange follow-up if pain at rest is increasing, swelling around the heel is getting worse, walking is getting harder, or six weeks pass with little improvement.",
     "redFlags": "Get same-day care for a sudden pop or kick-like feeling behind the ankle, loss of push-off, or inability to bear weight after injury. A tear can still allow some walking. Get same-day care for new unexplained swelling in one calf, or calf pain or tenderness with warmth or a change in skin color. Seek care right away if redness spreads quickly, even without fever, or if red, painful skin comes with fever or chills. Call 911 for sudden shortness of breath, chest pain, or fainting.",
     "programHeading": "Raise the heel from a flat floor",
-    "programIntro": "Choose one calf exercise per strength workout. In a guided session, leave the other two calf exercises unchecked. Start with a seated hold or raise you can control. As strength improves, switch to the next option at a later workout. Use a flat floor and skip off-step heel drops and deep calf stretches while the attachment is sore. Add a comfortable amount of level walking.",
+    "programIntro": "Choose one calf exercise per strength workout. In a guided session, leave the others unchecked. Start with a seated hold or raise you can control. As strength improves, switch to the next option at a later workout, ending with weighted raises on one leg. Quick raises and small hops come last, with a physical therapist or clinician guiding you, and only if you want to run, jump, or play a sport. Use a flat floor and skip off-step heel drops and deep calf stretches while the attachment is sore. Add a comfortable amount of level walking.",
     "frequency": "Strength on 2 to 3 nonconsecutive days per week. Walk on days your heel tolerates it.",
-    "equipment": "Firm chair, stable counter, flat floor, and comfortable walking shoes",
-    "checkpoint": "Each week, compare your average heel pain, how long morning stiffness lasts, and how far you can walk. Hold off on increases if pain or stiffness is getting worse. Allow at least 12 weeks to build strength.",
-    "goal": "Walk with a comfortable push-off and rebuild calf strength for stairs or hills.",
+    "equipment": "Firm chair, stable counter, flat floor, comfortable walking shoes, and later a backpack or dumbbell for weight",
+    "checkpoint": "Each week, compare your average heel pain, how long morning stiffness lasts, and how far you can walk. Hold off on increases if pain or stiffness is getting worse. Check in at week 6. Allow at least 12 weeks to build strength.",
+    "goal": "Walk with a comfortable push-off and rebuild calf strength for stairs, hills, or sport.",
     "sessionHints": {
       "Seated heel lift and hold": "Choose one calf exercise",
       "Slow seated calf raise": "Choose one calf exercise",
       "Supported standing calf raise": "Choose one calf exercise",
-      "Level walking": "Walking option"
+      "Level walking": "Walking option",
+      "Weighted one-leg calf raise": "Choose one calf exercise",
+      "Quick raises and small hops": "Last stage, guided by a physical therapist"
     },
     "exercises": [
       {
@@ -3569,7 +3625,7 @@
         "frequency": "Choose only one calf exercise per strength workout, 2 to 3 nonconsecutive days per week.",
         "how": "Choose standing raises once seated raises feel easy. Stand facing a stable counter with your feet hip-width apart on the floor. Hold the counter. Keep knees straight but relaxed. Rise evenly on both forefeet, pause, and lower slowly until both heels touch the floor.",
         "easier": "Take more weight through your hands or use the seated calf raise.",
-        "harder": "Build to 12 even raises per set. Shift more weight to the sore leg over several sessions, then try a supported one-leg raise. Once that feels easy, ask your clinician how to add resistance gradually on level ground."
+        "harder": "Build to 12 even raises per set. Shift more weight to the sore leg over several sessions, then try a supported one-leg raise. When you can do 2 sets of 12 on one leg, switch to weighted raises at a later workout."
       },
       {
         "name": "Level walking",
@@ -3578,12 +3634,29 @@
         "how": "Pick an even route close to home and wear shoes that let the heel move comfortably. Five minutes is a possible starting point if that already feels easy. Use a natural stride and turn back before pain changes how you walk.",
         "easier": "Shorten the route or split it into two brief walks with a break.",
         "harder": "After several comfortable walks with steady or improving pain and stiffness across the week, extend the time by a few minutes. Keep the route flat while testing the longer walk. Add inclines only after level walking stays comfortable."
+      },
+      {
+        "name": "Weighted one-leg calf raise",
+        "dose": "3 to 4 sets of 6 to 12, with 1 to 2 minutes of rest",
+        "frequency": "Choose only one calf exercise per strength workout, 2 to 3 nonconsecutive days per week.",
+        "how": "Use these once one-leg raises without weight feel easy. Stand on the sore leg on a flat floor and hold a counter for balance. Wear a backpack with about 10 pounds (4.5 kg) in it, or hold a dumbbell. Rise slowly, pause, and lower until your heel touches the floor.",
+        "easier": "Take out the weight, or let the other foot help.",
+        "harder": "Over several weeks, add a little weight at a time and work toward heavier sets of 6. The last two raises should feel hard while your heel still rises to the same height."
+      },
+      {
+        "name": "Quick raises and small hops",
+        "dose": "3 sets of 6 to 10, with 1 to 2 minutes of rest",
+        "frequency": "About every third day, only if you are returning to running, jumping, or sport.",
+        "how": "Start this only with a physical therapist or clinician guiding you, after at least two steady weeks of weighted raises. Stand on a flat floor next to a counter. Rise quickly onto the balls of both feet, then lower with control. When that feels easy for a week, try small two-leg hops in place. Stay on the balls of your feet and land softly.",
+        "easier": "Stay with quick raises and hold the counter.",
+        "harder": "Try one-leg hops, a few at a time. When your heel feels usual an hour later and the next morning, begin short walk-jog intervals on a different day."
       }
     ],
     "responseIntro": "Notice heel pain during exercise, an hour later, and with your first steps the next morning. Note how long the morning stiffness lasts. Before increasing the load, compare your average pain and stiffness with the previous week.",
     "green": "A familiar ache stays mild during exercise and an hour later. You walk normally. First-step pain and morning stiffness return to their usual level. If these checks hold for several sessions and pain and stiffness are steady or improving week to week, try one small increase.",
     "yellow": "Hold off on increasing if pain builds, you limp, your heel aches more an hour later, or the next morning is worse. If pain or stiffness is increasing from week to week, return to the last comfortable dose or walking time. Shorten the motion if the heel feels pinched.",
     "red": "Stop exercising. Get same-day care for a sudden pop or kick-like feeling behind the ankle, loss of push-off, or inability to bear weight after injury. A tear can still allow some walking. Get same-day care for new unexplained swelling in one calf, or calf pain or tenderness with warmth or a change in skin color. Seek care right away if redness spreads quickly, even without fever, or if red, painful skin comes with fever or chills. Call 911 for sudden shortness of breath, chest pain, or fainting.",
+    "progressIntro": "Stay at each stage for at least two weeks. Stages 2 and 3 can overlap. Check the signs below before you move on.",
     "progression": [
       {
         "title": "Find a comfortable starting load",
@@ -3595,16 +3668,64 @@
       },
       {
         "title": "Rebuild the walking you need",
-        "text": "Once level walking and repeated standing raises feel comfortable, try a short, gentle incline at your usual pace. When supported one-leg raises feel easy, work with your clinician to increase resistance gradually. Discuss running or jumping before adding impact."
+        "text": "Once level walking and repeated standing raises feel comfortable, try a short, gentle incline at your usual pace."
+      },
+      {
+        "title": "Add weight",
+        "text": "When one-leg raises feel easy, switch to weighted raises and build them up over several weeks. If you don't plan to run, jump, or play a sport, this is your last stage. Keep doing weighted raises twice a week."
+      },
+      {
+        "title": "Get back to running and sport",
+        "text": "Do this stage with a physical therapist or clinician guiding you. Everyone in the study behind this program saw a therapist each week. Add quick raises and small hops about every third day for at least two weeks. Then start walk-jog intervals on flat ground every two to three days: about 1 minute of each, for 20 minutes in all. Keep weighted raises going twice a week. The earliest return to sport in that study was eight weeks, and yours may take longer."
       }
     ],
     "readyItems": [
       "Pain stays mild an hour after several workouts. First steps feel usual the next morning, and average pain and stiffness are steady or improving from week to week.",
       "You can lower each heel smoothly to the floor without a pinch or loss of control.",
       "A level walk at your usual pace leaves your stride comfortable that day and the next.",
-      "Before adding hills, you can do repeated standing raises with steady height and comfortable push-off."
+      "Before adding hills, you can do repeated standing raises with steady height and comfortable push-off.",
+      "Before hopping or running, you can do weighted one-leg raises with steady height, and your mornings have been steady for at least two weeks."
     ],
-    "evaluation": "Arrange follow-up for increasing pain at rest, worsening heel swelling, more difficulty walking, or little improvement after several weeks. Get same-day care for a sudden pop or kick-like feeling behind the ankle, loss of push-off, or inability to bear weight after injury. A tear can still allow some walking. Get same-day care for new unexplained swelling in one calf, or calf pain or tenderness with warmth or a change in skin color. Seek care right away if redness spreads quickly, even without fever, or if red, painful skin comes with fever or chills. Call 911 for sudden shortness of breath, chest pain, or fainting.",
+    "evaluation": "Arrange follow-up for increasing pain at rest, worsening heel swelling, more difficulty walking, or little improvement after six weeks. Get same-day care for a sudden pop or kick-like feeling behind the ankle, loss of push-off, or inability to bear weight after injury. A tear can still allow some walking. Get same-day care for new unexplained swelling in one calf, or calf pain or tenderness with warmth or a change in skin color. Seek care right away if redness spreads quickly, even without fever, or if red, painful skin comes with fever or chills. Call 911 for sudden shortness of breath, chest pain, or fainting.",
+    "nextSteps": {
+      "title": "What if 12 weeks doesn't help?",
+      "intro": "Check these two things before you think about a procedure.",
+      "checks": [
+        {
+          "icon": "diagnosis",
+          "title": "Is it the right diagnosis?",
+          "text": "Pain here can also come from an irritated fluid sac (bursa), a bony bump that rubs on the shoe, a stress injury in the heel bone, or a type of arthritis that affects tendons. An exam comes first. An X-ray, ultrasound, or MRI can help when the answer isn't clear."
+        },
+        {
+          "icon": "fitness_center",
+          "title": "Was it enough work?",
+          "text": "Did you do most of your workouts, stay on a flat floor instead of a step, and reach weighted raises? If not, start there."
+        }
+      ],
+      "optionsTitle": "What studies show about procedures",
+      "options": [
+        {
+          "label": "Shockwave.",
+          "text": "A 2026 review found no meaningful benefit over a pretend (sham) treatment for pain at the heel attachment."
+        },
+        {
+          "label": "PRP and high-volume injections.",
+          "text": "Most studies were done for pain higher in the tendon, so less is known about the heel attachment."
+        },
+        {
+          "label": "Steroid injection.",
+          "text": "Not recommended into the tendon itself because of concern about tears. In selected cases, a clinician may use ultrasound to inject an irritated bursa next to it."
+        },
+        {
+          "label": "Surgery.",
+          "text": "Considered when pain lasts after many months of well-done rehab. It may remove damaged tendon or extra bone at the heel."
+        }
+      ],
+      "link": {
+        "href": "../orthobiologics/",
+        "label": "Compare PRP evidence by diagnosis"
+      }
+    },
     "faqs": [
       {
         "q": "Why keep my heels on floor level at the bottom?",
@@ -3612,15 +3733,19 @@
       },
       {
         "q": "Would a heel lift help?",
-        "a": "Ask your clinician if a temporary lift fits your shoes and walking pattern. A trial in 42 sport-active adults with longstanding insertional pain found better outcomes at 12 and 24 weeks with a program combining heel lifts, limited ankle bend, and progressive exercise. The trial tested those changes together."
+        "a": "It may. A trial in 42 sport-active adults with longstanding insertional pain found better outcomes at 12 and 24 weeks with a program combining heel lifts, limited ankle bend, and progressive exercise. The lifts were about half an inch (12 mm). People wore them in daily life and for easy running, went to half height for moderate running, and took them out for hard running. The trial tested those changes together, so ask your clinician if a temporary lift fits your shoes and walking pattern."
       },
       {
         "q": "Should I stretch my calf?",
-        "a": "Skip prolonged wall stretches and off-step heel drops during the sore early stage. If ankle motion later limits an activity you need, your clinician can help you reintroduce it gradually."
+        "a": "Skip prolonged wall stretches and off-step heel drops during the sore early stage. In the trial behind this program, people massaged the calf muscle with a ball each day instead. If ankle motion later limits an activity you need, your clinician can help you reintroduce it gradually."
       },
       {
         "q": "Can I start running again?",
-        "a": "First build comfortable level walking and repeated calf raises. A clinician can check strength and how you tolerate impact, then help you choose a starting walk-jog dose. A better day alone does not establish readiness."
+        "a": "Build up to it with a physical therapist or clinician guiding you. You should walk comfortably, do weighted one-leg raises, and handle small hops without a flare the next morning. Then start with short walk-jog intervals on flat ground. In the trial behind this program, returning to sport took at least eight weeks. A better day alone does not establish readiness."
+      },
+      {
+        "q": "When can I play basketball or another court sport?",
+        "a": "Wait until you have done at least eight weeks of this program and walk-jog intervals feel fine the next morning. Then use the five court stages in the return-to-sport program, starting with shooting. That program was written for pain higher in the tendon, so keep every calf raise on a flat floor and skip deep calf stretches. Work with your clinician or physical therapist through these stages."
       }
     ],
     "sources": [
@@ -3631,6 +3756,18 @@
       {
         "href": "https://pubmed.ncbi.nlm.nih.gov/34187784/",
         "label": "de Vos and colleagues, 2021. Dutch multidisciplinary guideline on Achilles tendinopathy"
+      },
+      {
+        "href": "https://doi.org/10.1016/j.basket.2026.100007",
+        "label": "Swisher, Waldrop, and Sitton, 2026. Achilles tendinopathy in basketball"
+      },
+      {
+        "href": "https://pubmed.ncbi.nlm.nih.gov/32267723/",
+        "label": "Silbernagel and colleagues, 2020. Starting weights, running, and return to sport"
+      },
+      {
+        "href": "https://pubmed.ncbi.nlm.nih.gov/42063301/",
+        "label": "Korakakis and colleagues, 2026. Systematic review of shockwave therapy for Achilles tendinopathy"
       },
       {
         "href": "https://www.orthoinfo.org/bodypart/foot-ankle/achilles-tendon-rupture-tear/",
@@ -3657,9 +3794,9 @@
         "title": "Plantar heel pain exercises"
       },
       {
-        "href": "../tendon-pain/",
-        "eyebrow": "Tendon care",
-        "title": "How tendon pain is evaluated and treated"
+        "href": "../achilles-tendinopathy-return-to-sport-exercises/#progress",
+        "eyebrow": "Getting back on the court",
+        "title": "Five court stages, from shooting to games"
       }
     ],
     "guidedSession": true

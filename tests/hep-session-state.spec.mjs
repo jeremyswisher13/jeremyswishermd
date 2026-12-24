@@ -54,6 +54,36 @@ test('correcting saved exercise decisions, sets and weight updates the same log 
   await expect(page.locator('[data-hep-entry]')).toContainText('4 done · 1 skipped');
 });
 
+test('a log saved before the heel-attachment program grew still opens, updates, and stays saved', async ({ page }) => {
+  const slug = 'insertional-achilles-tendinopathy-exercises';
+  const storageKey = 'swishermd:hep-progress:v1:' + slug;
+  const saved = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey);
+  const base = { response: 'not-checked', notes: '', goal: '' };
+  await page.goto('/' + slug + '/');
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [storageKey, JSON.stringify({
+    version: 1, slug, goal: 'Walk the dog', records: [
+      { ...base, id: 'december', date: '2026-12-14', completed: 1, skipped: 1, outcomes: ['skipped', 'done', 'not-planned', 'not-planned'], setCounts: [0, 2, 0, 0] },
+      { ...base, id: 'november', date: '2026-11-30', completed: 3, skipped: 1, setCounts: [0, 1, 1, 0] },
+    ],
+  })]);
+  await page.reload();
+  await panel(page).locator('[data-hep-log]').click();
+  const entries = page.locator('[data-hep-entry]');
+  await expect(entries).toHaveCount(2);
+  await expect(entries.first()).toContainText('1 done · 1 skipped');
+  await expect(entries.first()).toContainText('Sets: Slow seated calf raise 2');
+  await expect(entries.last()).toContainText('3 done · 1 skipped');
+  await expect(page.locator('[data-hep-storage]')).toBeChecked();
+  await entries.last().locator('[data-hep-next-response]').selectOption('baseline');
+  await expect.poll(async () => (await saved()).records.map(record => [record.id, record.response]))
+    .toEqual([['december', 'not-checked'], ['november', 'baseline']]);
+  await page.reload();
+  await panel(page).locator('[data-hep-log]').click();
+  await expect(entries).toHaveCount(2);
+  await expect(entries.last().locator('[data-hep-next-response]')).toHaveValue('baseline');
+  await expect(page.locator('[data-hep-storage]')).toBeChecked();
+});
+
 test('opening session settings and recording weight preserve the timed exercise', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 568 });
   await begin(page, 'patellar-tendinopathy-exercises');
