@@ -8,7 +8,9 @@ const sections = {
   '/': ['.hero-proof'],
   '/locations/': ['.landing-authority'],
   '/prp-knee-osteoarthritis/': ['.landing-authority'],
-  '/basketball-medicine/': ['.court-contents', '#return-to-play', '#ankle-sprains', '#young-players', '.court-limits'],
+  '/basketball-medicine/': ['.court-contents', '#return-to-play', '#achilles-pain', '#ankle-sprains', '#young-players', '.court-limits'],
+  '/achilles-tendinopathy-return-to-sport-exercises/': ['#progress'],
+  '/insertional-achilles-tendinopathy-exercises/': ['#next-steps'],
 };
 
 test.beforeEach(async ({ context, baseURL }) => {
@@ -193,6 +195,20 @@ test('the menu button stays on screen when text is enlarged', async ({ page }) =
       await page.addStyleTag({ content: `html { font-size: ${size}; }` });
       const right = await page.locator('#navToggle').evaluate(button => button.getBoundingClientRect().right);
       expect(right, `${width}px at ${size}`).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test('the court pages keep their section menu clear of the link to the other sport', async ({ page }) => {
+  for (const path of ['/basketball-medicine/', '/pickleball-medicine/']) {
+    await page.goto(path);
+    for (const width of [768, 820, 900, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const last = await page.locator('.court-jumps a').last().boundingBox();
+      const other = await page.locator('.court-switch').boundingBox();
+      const clear = other.y >= last.y + last.height || other.x >= last.x + last.width + 16;
+      expect(clear, `${path} at ${width}px`).toBe(true);
+      expect(other.x + other.width, `${path} at ${width}px`).toBeLessThanOrEqual(width);
     }
   }
 });

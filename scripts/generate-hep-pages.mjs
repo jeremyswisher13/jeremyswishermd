@@ -101,13 +101,75 @@ function renderExercises(items, timerOptions) {
 function renderProgression(items) {
     return items.map((item) => [
         '                            <li class="care-step">',
-        '                                <div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.text) + '</p></div>',
+        '                                <div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.text) + '</p>'
+            + (item.calfWork ? '<p><strong>Calf work:</strong> ' + escapeHtml(item.calfWork) + '</p>' : '') + '</div>',
         '                            </li>'
     ].join('\n')).join('\n');
 }
 
 function renderReadyItems(items) {
     return items.map((item) => '                            <li>' + escapeHtml(item) + '</li>').join('\n');
+}
+
+function renderLabeledItems(items) {
+    return items.map((item) =>
+        '                                <li><strong>' + escapeHtml(item.label) + '</strong> ' + escapeHtml(item.text) + '</li>'
+    ).join('\n');
+}
+
+// Optional blocks. A program without one leaves no trace of it on the page.
+function renderLoadGuide(guide) {
+    if (!guide) return '';
+    return [
+        '                        <div class="hep-extra-block">',
+        '                            <h3>' + escapeHtml(guide.title) + '</h3>',
+        '                            <ul class="option-list">',
+        renderLabeledItems(guide.items),
+        '                            </ul>',
+        '                        </div>'
+    ].join('\n');
+}
+
+function renderSampleWeek(week) {
+    if (!week) return '';
+    return [
+        '                        <div class="hep-extra-block hep-week">',
+        '                            <h3>' + escapeHtml(week.title) + '</h3>',
+        '                            <p>' + escapeHtml(week.intro) + '</p>',
+        '                            <dl>',
+        ...week.days.map((item) => '                                <div><dt>' + escapeHtml(item.day) + '</dt><dd>' + escapeHtml(item.text) + '</dd></div>'),
+        '                            </dl>',
+        '                        </div>',
+        '                        <div class="hep-extra-block">',
+        '                            <h3>' + escapeHtml(week.restTitle) + '</h3>',
+        '                            <p>' + escapeHtml(week.restIntro) + '</p>',
+        '                            <ul class="option-list">',
+        renderLabeledItems(week.rest),
+        '                            </ul>',
+        '                        </div>'
+    ].join('\n');
+}
+
+function renderNextSteps(next) {
+    if (!next) return '';
+    return [
+        '',
+        '                    <section class="content-section print-secondary" id="next-steps" aria-labelledby="next-steps-title">',
+        '                        <p class="section-label">Next steps</p>',
+        '                        <h2 id="next-steps-title">' + escapeHtml(next.title) + '</h2>',
+        '                        <p class="section-intro">' + escapeHtml(next.intro) + '</p>',
+        '                        <div class="topic-grid">',
+        ...next.checks.map((item) => '                            <div class="topic-card"><span class="material-symbols-outlined" aria-hidden="true" data-icon="' + escapeHtml(item.icon) + '"></span><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.text) + '</p></div>'),
+        '                        </div>',
+        '                        <div class="hep-extra-block">',
+        '                            <h3>' + escapeHtml(next.optionsTitle) + '</h3>',
+        '                            <ul class="option-list">',
+        renderLabeledItems(next.options),
+        '                            </ul>',
+        '                            <a class="text-link" href="' + escapeHtml(next.link.href) + '">' + escapeHtml(next.link.label) + '</a>',
+        '                        </div>',
+        '                    </section>'
+    ].join('\n');
 }
 
 function renderFaqs(items) {
@@ -176,6 +238,7 @@ function renderJumpLinks(program, indentation) {
         '<a href="#program">The program</a>',
         '<a href="#response">Symptom rules</a>',
         '<a href="#progress">Progression</a>',
+        program.nextSteps && '<a href="#next-steps">After 12 weeks</a>',
         '<a href="#sources">Evidence</a>'
     ];
     return links.filter(Boolean).map(link => indentation + link).join('\n');
@@ -333,10 +396,10 @@ for (const program of programs) {
         PAGE_CLASS: 'hep-program-' + program.slug,
         PRINT_BUTTON_CLASS: guidedSession ? 'btn-outline' : 'btn-primary',
         SESSION_NOJS: guidedSession ? ',[data-hep-launch]' : '',
-        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261212-session">' : '',
+        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261223-stages">' : '',
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261212-session"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261223-stages"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,
@@ -371,6 +434,10 @@ for (const program of programs) {
         CHECKPOINT: program.checkpoint,
         GOAL: program.goal,
         EXERCISES: renderExercises(program.exercises, timerOptions),
+        OPTIONAL_LOAD_GUIDE: renderLoadGuide(program.loadGuide),
+        OPTIONAL_PROGRESS_INTRO: program.progressIntro ? '                            <p class="section-intro">' + escapeHtml(program.progressIntro) + '</p>' : '',
+        OPTIONAL_SAMPLE_WEEK: renderSampleWeek(program.sampleWeek),
+        OPTIONAL_NEXT_STEPS: renderNextSteps(program.nextSteps),
         MOBILE_JUMP_LINKS: renderJumpLinks(program, '                                '),
         DESKTOP_JUMP_LINKS: renderJumpLinks(program, '                '),
         VIDEO_SECTION: renderVideoSection(program.video),
@@ -391,7 +458,7 @@ for (const program of programs) {
     let output = template.replace(/^[ \t]*\{\{#REVIEWED\}\}\r?\n([\s\S]*?)^[ \t]*\{\{\/REVIEWED\}\}\r?\n/gm,
         (_, section) => reviewedDate ? section : '');
     for (const [token, value] of Object.entries(replacements)) {
-        if (value === '' && token.startsWith('SESSION_')) {
+        if (value === '' && /^(?:SESSION|OPTIONAL)_/.test(token)) {
             if (token === 'SESSION_SECTION') output = output.replace('{{SESSION_SECTION}}\n\n', '');
             output = output.replace(new RegExp('^[ \\t]*\\{\\{' + token + '\\}\\}\\r?\\n', 'gm'), '');
         }
@@ -407,6 +474,10 @@ for (const program of programs) {
         'AUTHORITY_ITEMS',
         'PROOF_ITEMS',
         'EXERCISES',
+        'OPTIONAL_LOAD_GUIDE',
+        'OPTIONAL_PROGRESS_INTRO',
+        'OPTIONAL_SAMPLE_WEEK',
+        'OPTIONAL_NEXT_STEPS',
         'MOBILE_JUMP_LINKS',
         'DESKTOP_JUMP_LINKS',
         'VIDEO_SECTION',

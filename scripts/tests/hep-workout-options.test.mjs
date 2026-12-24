@@ -12,7 +12,7 @@ const measures = new Set(['reps', 'seconds', 'minutes', 'contacts']);
 const firstProgram = programs[0];
 const firstOptions = optionsBySlug[firstProgram.slug];
 
-test('the manually maintained logging sidecar covers all 28 programs and 146 exercises in source order', () => {
+test('the manually maintained logging sidecar covers all 28 programs and 148 exercises in source order', () => {
   assert.equal(programs.length, 28);
   assert.deepEqual(Object.keys(optionsBySlug).sort(), programs.map(program => program.slug).sort());
   let exerciseCount = 0;
@@ -32,7 +32,7 @@ test('the manually maintained logging sidecar covers all 28 programs and 146 exe
       assert.ok(!/[<>\r\n\u0000-\u001f]/.test(option.label), context);
     }
   }
-  assert.equal(exerciseCount, 146);
+  assert.equal(exerciseCount, 148);
 });
 
 test('optional logging metadata does not modify or extend the maintained clinical prescriptions', () => {
@@ -44,7 +44,7 @@ test('optional logging metadata does not modify or extend the maintained clinica
   // Changing the logging UI must not silently rewrite an existing dose, cue, or progression.
   const prescriptions = JSON.stringify(programs.map(program => ({ slug: program.slug, exercises: program.exercises })));
   assert.equal(createHash('sha256').update(prescriptions).digest('hex'),
-    'fc1582e24a64c9f5a6b0ac6788db78be2336c2875a01200873aaa16fbc1abc74');
+    '089cb37076a2c63b258ad57cd4357a4d9fea75b16a5051d046d97077a15f26fb');
 });
 
 test('logging option validation enforces coverage, literal units, exact fields, and bounded labels', () => {

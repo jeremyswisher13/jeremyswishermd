@@ -56,13 +56,30 @@ def normalize(text):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text).replace("\u00ad", ""))
 
 
+def printed_blocks(program):
+    """Optional blocks that print, each kept together on one page."""
+    blocks = {}
+    if "loadGuide" in program:
+        guide = program["loadGuide"]
+        blocks["loading guide"] = [guide["title"], *(f"{item['label']} {item['text']}" for item in guide["items"])]
+    if "sampleWeek" in program:
+        week = program["sampleWeek"]
+        blocks["sample week"] = [week["title"], week["intro"], *(f"{item['day']} {item['text']}" for item in week["days"])]
+        blocks["rest guide"] = [week["restTitle"], week["restIntro"], *(f"{item['label']} {item['text']}" for item in week["rest"])]
+    return blocks
+
+
 def expected_fields(program):
     fields = {key: program[key] for key in PROGRAM_FIELDS}
     for index, exercise in enumerate(program["exercises"], 1):
         fields.update({f"exercise {index}.{key}": exercise[key] for key in EXERCISE_FIELDS})
     for index, stage in enumerate(program["progression"], 1):
-        fields.update({f"stage {index}.{key}": stage[key] for key in ("title", "text")})
+        fields.update({f"stage {index}.{key}": stage[key] for key in ("title", "text", "calfWork") if key in stage})
     fields.update({f"ready item {index}": text for index, text in enumerate(program["readyItems"], 1)})
+    if "progressIntro" in program:
+        fields["progression introduction"] = program["progressIntro"]
+    for group, block in printed_blocks(program).items():
+        fields.update({f"{group} {index}": text for index, text in enumerate(block, 1)})
     fields.update({
         "canonical guide URL": f"https://jeremyswishermd.com/{program['slug']}/",
         "emergency disclosure": EMERGENCY_DISCLOSURE,
@@ -119,7 +136,9 @@ def validate_pdf(path, program, fields):
     for index, exercise in enumerate(program["exercises"], 1):
         same_page(f"exercise {index} ({exercise['name']})", [exercise[key] for key in EXERCISE_FIELDS])
     for index, stage in enumerate(program["progression"], 1):
-        same_page(f"stage {index} ({stage['title']})", [stage["title"], stage["text"]])
+        same_page(f"stage {index} ({stage['title']})", [stage[key] for key in ("title", "text", "calfWork") if key in stage])
+    for group, block in printed_blocks(program).items():
+        same_page(group, block)
     same_page("program heading and introduction", [program["programHeading"], program["programIntro"]])
     same_page("progression heading and first stage", [PROGRESSION_HEADING, program["progression"][0]["title"]])
     same_page("readiness heading and first item", [READINESS_HEADING, program["readyItems"][0]])

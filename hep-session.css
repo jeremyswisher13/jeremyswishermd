@@ -31,6 +31,32 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+/* On small tablets, wrap the section menu instead of hiding its last links off screen. */
+.hep-page .page-jump.hep-guide-desktop-jump { flex-wrap: wrap; }
+/* The print-only log sits between these sections, so the usual section spacing misses the questions. */
+@media screen {
+    .hep-page .print-program-record + .content-section { padding-top: var(--landing-section-space); }
+}
+
+/* Optional program blocks: loading guide, sample week, rest guide, and next steps. */
+.hep-page .care-step p + p { margin-top: 6px; }
+.hep-page .care-step p strong { color: var(--color-dark); }
+.hep-page .content-section .hep-extra-block { margin-top: 34px; }
+.hep-page .hep-extra-block > p { margin: 0; max-width: 66ch; }
+.hep-page .hep-extra-block .option-list { margin-top: 18px; }
+.hep-page .hep-extra-block > .text-link { margin-top: 18px; }
+.hep-page .hep-week dl { margin: 18px 0 0; }
+.hep-page .hep-week dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-border);
+    font-size: .92rem;
+    line-height: 1.6;
+}
+.hep-page .hep-week dt { flex: 0 0 6.4rem; color: var(--color-dark); font-weight: 600; }
+.hep-page .hep-week dd { flex: 1 1 11rem; min-width: 0; margin: 0; color: var(--color-text); }
 .hep-session .hep-first-stage {
     margin: 0 0 18px;
     padding-left: 13px;
@@ -667,6 +693,18 @@
     .hep-summary-printout {
         display: none !important;
     }
+
+    .hep-page .content-section .hep-extra-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-top: 5mm;
+    }
+
+    .hep-page .care-step p + p { margin-top: 1mm; }
+    .hep-page .hep-extra-block > p { max-width: none; font-size: 9pt; line-height: 1.42; }
+    .hep-page .hep-extra-block .option-list,
+    .hep-page .hep-week dl { margin-top: 2.5mm; }
+    .hep-page .hep-week dl > div { padding: 1.5mm 0; font-size: 9pt; line-height: 1.42; }
 
     @page hep-summary {
         size: auto;

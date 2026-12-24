@@ -115,8 +115,9 @@
 
 .court-contents { border-bottom: 1px solid var(--court-rule); }
 .court-contents .court-width, .court-jumps { display: flex; align-items: center; }
-.court-contents .court-width { justify-content: space-between; }
-.court-jumps { gap: clamp(22px, 3vw, 46px); }
+/* The link to the other sport drops to its own row when the section links need the space. */
+.court-contents .court-width { flex-wrap: wrap; justify-content: space-between; column-gap: 32px; }
+.court-jumps { flex-wrap: wrap; column-gap: clamp(22px, 3vw, 46px); }
 .court-contents a {
     display: inline-flex;
     white-space: nowrap;
@@ -135,6 +136,7 @@
     column-gap: clamp(48px, 8vw, 130px);
 }
 .court-spread, .court-guides { padding-block: clamp(60px, 6.3vw, 112px); }
+.court-spread + .court-spread { border-top: 1px solid var(--court-rule); }
 .court-page .court-label { color: var(--court-link); margin-bottom: 21px; }
 .court-spread-intro > p:not([class]), .court-perspective > p:not([class]), .court-visit-grid > div > p:not([class]) {
     max-width: 48ch;

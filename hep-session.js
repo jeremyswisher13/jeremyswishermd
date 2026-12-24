@@ -242,11 +242,30 @@ function readStoredRecord(value, exerciseCount) {
     return createSessionRecord(record, exerciseCount);
 }
 
+// Programs that gained exercises at the end of their list, with the number they had before.
+// Logs saved earlier stay readable: the added exercises are unassigned, never skipped.
+const EARLIER_EXERCISE_COUNTS = Object.freeze({ 'insertional-achilles-tendinopathy-exercises': 4 });
+
+function readEarlierRecord(value, earlierCount, exerciseCount) {
+    const record = readStoredRecord(value, earlierCount);
+    if (!record) return null;
+    const outcomes = record.outcomes || record.workout?.map(row => row.status);
+    // The oldest logs hold only totals, so they have no exercise list to extend.
+    if (!outcomes) return record;
+    const added = Array.from({ length: exerciseCount - earlierCount });
+    record.outcomes = [...outcomes, ...added.map(() => 'not-planned')];
+    if (record.setCounts) record.setCounts.push(...added.map(() => 0));
+    if (record.workout) record.workout.push(...added.map(() => ({ status: 'not-planned', measure: 'reps', label: UNPLANNED_LABEL, sets: [] })));
+    return createSessionRecord(record, exerciseCount);
+}
+
 export function validateProgressStore(value, slug, exerciseCount) {
     if (!isObject(value) || value.version !== SESSION_STORAGE_VERSION || value.slug !== slug || !SUPPORTED_PROGRAM_SLUGS.has(slug)) return null;
     if (!Number.isInteger(exerciseCount) || exerciseCount < 1 || exerciseCount > 24) return null;
     if (!isText(value.goal, 140, true) || !Array.isArray(value.records)) return null;
-    const records = value.records.slice(0, MAX_RECORDS).map(record => readStoredRecord(record, exerciseCount));
+    const earlierCount = EARLIER_EXERCISE_COUNTS[slug];
+    const records = value.records.slice(0, MAX_RECORDS).map(record => readStoredRecord(record, exerciseCount)
+        || (earlierCount < exerciseCount ? readEarlierRecord(record, earlierCount, exerciseCount) : null));
     if (records.some(record => record === null) || new Set(records.map(record => record.id)).size !== records.length) return null;
     const store = { version: SESSION_STORAGE_VERSION, slug, goal: value.goal, records };
     for (const field of ['generation', 'clearRevision']) {
@@ -296,7 +315,7 @@ function newRecordId() {
 function initializeGuidedSession(root, program) {
     const key = progressStorageKey(program.slug);
     const clearKey = `${key}:clear`;
-    const firstStage = document.querySelector('#progress .care-step p')?.textContent;
+    const firstStage = Array.from(document.querySelectorAll('#progress .care-step:first-child p'), line => line.textContent).join(' ');
     const exerciseCount = program.exercises.length;
     const perExercise = value => program.exercises.map(() => value);
     const state = {

@@ -4,7 +4,9 @@ const durationsByProgram = {
     'insertional-achilles-tendinopathy-exercises': {
         'Seated heel lift and hold': [['Hold', '15 to 30 seconds'], ['Rest', '45 to 60 seconds'], ['Hold', '5 to 10 seconds', 'easier']],
         'Slow seated calf raise': [['Rest', '1 minute']],
-        'Supported standing calf raise': [['Rest', '1 to 2 minutes']]
+        'Supported standing calf raise': [['Rest', '1 to 2 minutes']],
+        'Weighted one-leg calf raise': [['Rest', '1 to 2 minutes']],
+        'Quick raises and small hops': [['Rest', '1 to 2 minutes']]
     },
     'proximal-hamstring-tendinopathy-exercises': {
         'Lying heel press': [['Hold', '15 to 30 seconds'], ['Rest', '45 to 60 seconds'], ['Hold', '5- to 10-second', 'easier']],

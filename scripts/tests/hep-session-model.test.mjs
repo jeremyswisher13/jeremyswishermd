@@ -245,3 +245,38 @@ test('a selected workout keeps recorded sets separate from skipped and unassigne
   saved.workout[0].sets.push(set);
   assert.equal(validateProgressStore(makeStore([saved]), slug, 5), null);
 });
+
+test('logs saved before a program gained exercises stay readable and never gain skips', () => {
+  const name = 'insertional-achilles-tendinopathy-exercises';
+  const count = programs.find(item => item.slug === name).exercises.length;
+  assert.equal(count, 6);
+  const opts = JSON.parse(readFileSync(new URL('../hep-workout-options.json', import.meta.url), 'utf8'))[name];
+  const load = { amount: null, holdSeconds: null, load: null, unit: 'other', resistance: '10 lb backpack', note: '' };
+  const row = (status, sets = []) => ({ status, measure: 'reps', label: 'Reps', sets });
+  const earlier = [
+    { ...validRecord, id: 'totals', completed: 3, skipped: 1 },
+    { ...validRecord, id: 'totals-with-sets', completed: 3, skipped: 1, setCounts: [2, 0, 1, 0] },
+    { ...validRecord, id: 'weights-only', completed: 2, skipped: 2, workout: [row('done', [load]), row('skipped'), row('done'), row('skipped')] },
+    { ...validRecord, id: 'exercise-list', completed: 1, skipped: 1, setCounts: [2, 0, 0, 0], outcomes: ['done', 'skipped', 'not-planned', 'not-planned'] },
+    storedSessionRecord({ ...validRecord, id: 'partial', completed: 1, skipped: 1, outcomes: ['done', 'not-planned', 'skipped', 'not-planned'] }, opts.slice(0, 4)),
+  ];
+  const store = { ...makeStore(earlier), slug: name };
+  const original = structuredClone(store);
+  const { records } = validateProgressStore(store, name, count);
+  assert.deepEqual(store, original);
+  assert.deepEqual(records.slice(0, 2), earlier.slice(0, 2));
+  assert.deepEqual(records.map(record => [record.completed, record.skipped]), [[3, 1], [3, 1], [2, 2], [1, 1], [1, 1]]);
+  assert.deepEqual(records[2].outcomes, ['done', 'skipped', 'done', 'skipped', 'not-planned', 'not-planned']);
+  assert.deepEqual(records[2].workout[0].sets, [load]);
+  assert.deepEqual(records[3].outcomes, ['done', 'skipped', ...Array(4).fill('not-planned')]);
+  assert.deepEqual(records[3].setCounts, [2, 0, 0, 0, 0, 0]);
+  assert.deepEqual(records[4].outcomes, ['done', 'not-planned', 'skipped', ...Array(3).fill('not-planned')]);
+  // Saving the converted log again, as a next-morning response does, must not change it.
+  const saved = JSON.parse(JSON.stringify({ ...store, records: records.map(record => storedSessionRecord(record, opts)) }));
+  assert.deepEqual(validateProgressStore(saved, name, count).records, records);
+  // Other totals and other programs are still rejected.
+  for (const [completed, skipped] of [[0, 0], [3, 0], [4, 1], [6, 1]]) {
+    assert.equal(validateProgressStore({ ...store, records: [{ ...validRecord, completed, skipped }] }, name, count), null);
+  }
+  assert.equal(validateProgressStore(makeStore([{ ...validRecord, completed: 3, skipped: 1 }]), slug, exerciseCount), null);
+});

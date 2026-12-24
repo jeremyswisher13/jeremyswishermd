@@ -194,6 +194,20 @@ test('exercise guides expose the section menu on small phones and keep its links
   await expect(navigation).toBeHidden();
 });
 
+test('exercise guides keep the same space above the questions as above the other sections', async ({ page }) => {
+  for (const slug of ['knee-osteoarthritis-exercises', 'insertional-achilles-tendinopathy-exercises']) {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`/${slug}/`);
+      await waitForEnhancement(page);
+      const space = await page.evaluate(() => ['[aria-labelledby="faq-title"]', '#sources']
+        .map(selector => parseFloat(getComputedStyle(document.querySelector(selector)).paddingTop)));
+      expect(space[0], `${slug} at ${width}px`).toBeGreaterThanOrEqual(32);
+      expect(space[0], `${slug} at ${width}px`).toBe(space[1]);
+    }
+  }
+});
+
 test('the exercise guide section menu works without JavaScript or a video companion', async ({ browser, baseURL }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
