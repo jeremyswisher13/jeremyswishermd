@@ -28,7 +28,9 @@
    select still handles touch, mouse, keyboard and assistive technology. */
 .clinic-picker { display: grid; grid-template-columns: minmax(0, 1fr); }
 .clinic-picker > * { grid-area: 1 / 1; min-height: 50px; padding: 12px 10px; }
-.clinic-controls select { height: 100%; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+/* WebKit can include the unwrapped native option in the page's scroll width.
+   Contain that text only. The adjacent title wraps and remains fully visible. */
+.clinic-controls select { height: 100%; cursor: pointer; overflow: clip; contain: paint; text-overflow: ellipsis; }
 .clinic-picker .clinic-selected-title { position: relative; padding-right: 34px; font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; pointer-events: none; }
 .clinic-selected-title::after { content: ""; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-75%) rotate(45deg); }
 .clinic-help { color: var(--color-text-light); font-size: .78rem; line-height: 1.6; }
@@ -61,6 +63,7 @@
 @media (max-width: 760px) {
     .clinic-workspace { grid-template-columns: minmax(0, 1fr); }
     .clinic-controls { padding-right: 0; }
+    .clinic-controls textarea, .clinic-controls select { font-size: max(1rem, 16px); }
     .clinic-preview { margin-top: 34px; padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
     .clinic-intro { padding-top: 22px; }
 }

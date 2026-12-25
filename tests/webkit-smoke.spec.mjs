@@ -168,7 +168,17 @@ test('mobile sharing renders the canonical QR link and supports clipboard denial
   await expect(link).toBeFocused();
   expect(await link.evaluate(element => element.value.slice(element.selectionStart, element.selectionEnd))).toBe(canonical);
   await expect(page.locator('[data-clinic-status]')).toContainText('The program link is selected');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const layout = await page.evaluate(() => ({
+    viewport: innerWidth,
+    width: document.documentElement.scrollWidth,
+    overflow: Array.from(document.querySelectorAll('body *'))
+      .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+      .map(el => el.id || el.className || el.tagName).slice(0, 12),
+  }));
+  expect(layout.width, JSON.stringify(layout)).toBeLessThanOrEqual(layout.viewport);
+  await expect(page.locator('[data-clinic-selection]')).toBeVisible();
+  expect(await page.locator('[data-clinic-selection]').boundingBox())
+    .toEqual(await page.locator('#clinic-program').boundingBox());
 });
 
 test('the phone call bar appears mid-page and leaves the footer clear', async ({ page }) => {
