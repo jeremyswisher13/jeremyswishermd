@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { createProgramSearchEntry, getProgramSearchTokens, programSearchEntryMatches } from './program-search-validation.mjs';
+import { createProgramSearchCard, getProgramSearchTokens, programSearchEntryMatches } from './program-search-validation.mjs';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDirectory, '..');
@@ -19,8 +19,8 @@ const ignoredHtmlDirectories = new Set([
 ]);
 const analyticsEventCounts = new Map();
 const expectedAssetCacheKey = '20261225-home1';
-const expectedLandingStyleCacheKey = '20261225-library1';
-const sharedScriptCacheKey = '20261225-navigation1';
+const expectedLandingStyleCacheKey = '20261225-library2';
+const sharedScriptCacheKey = '20261225-hero1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',
     'Appointments &amp; Insurance',
@@ -221,6 +221,20 @@ for (const file of htmlFiles) {
     }
     if (/fonts\.(?:googleapis|gstatic)\.com/i.test(html)) {
         errors.push(displayFile + ': contains a remote Google Fonts dependency');
+    }
+    // A minimal, non-indexed handoff needs no site navigation or font downloads.
+    if (displayFile === 'hero-download.html') {
+        const store = 'https://apps.apple.com/us/app/hero-recovery-performance/id6826496101';
+        if (!html.includes('<meta name="robots" content="noindex, nofollow">')
+            || !html.includes('<meta name="referrer" content="no-referrer">')
+            || !html.includes('<noscript><meta http-equiv="refresh" content="0;url=' + store + '">')
+            || !html.includes('<a id="hero-store-redirect" href="' + store + '" rel="noreferrer">')
+            || !html.includes('<script defer src="script.js?v=' + sharedScriptCacheKey + '">')
+            || count(html, /<a\s/g) !== 1 || count(html, /<script\b/g) !== 2) {
+            errors.push('The HERO handoff needs the fixed Apple destination, privacy and redirect fallbacks');
+        }
+        checkLocalReference('script.js', file, 'script');
+        continue;
     }
     if (!/rel="preload" as="font"[^>]+inter-site\.woff2/.test(html)) {
         errors.push(displayFile + ': missing the local Inter preload');
@@ -566,7 +580,9 @@ const expectedActionAnalyticsEvents = [
     'official_profile_click',
     'exercise_program_print',
     'referral_instructions_click',
-    'exercise_video_load'
+    'exercise_video_load',
+    'hero_app_store_click',
+    'hero_qr_open'
 ];
 const automaticAnalyticsEvents = [
     'page_view',
@@ -835,6 +851,9 @@ if (!privacyPage.includes('a clinic directions link through UCLA Health or Googl
 if (!privacyPage.includes("Dr. Swisher's official UCLA Health profile")) {
     errors.push('Privacy page is missing the official-profile measurement disclosure');
 }
+if (!privacyPage.includes('clicks on HERO App Store links and opens of HERO QR links')) {
+    errors.push('Privacy page must describe HERO clicks and QR opens');
+}
 if (!privacyPage.includes(expectedActionDisclosure)) {
     errors.push('Privacy page must accurately disclose the intentional action count');
 }
@@ -906,7 +925,9 @@ const exerciseHubSearchCards = [...exerciseHubPage.matchAll(/<a class="program-c
         const title = /<h3>([^<]+)<\/h3>/.exec(match[2])?.[1] || '';
         const aliases = /\bdata-program-search="([^"]+)"/.exec(attributes)?.[1] || '';
         const href = /\bhref="([^"]+)"/.exec(attributes)?.[1] || '';
-        return { href, searchEntry: createProgramSearchEntry(title + ' ' + aliases) };
+        const label = /class="program-card-label">([^<]+)</.exec(match[2])?.[1] || '';
+        const audience = /\bdata-program-audience="([^"]+)"/.exec(attributes)?.[1] || '';
+        return { href, searchEntry: createProgramSearchCard(title, label, aliases, audience).words };
     });
 const exerciseHubFilters = [...exerciseHubPage.matchAll(/name="program-region"\s+value="([^"]+)"/g)]
     .map((match) => match[1]);

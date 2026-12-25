@@ -913,6 +913,9 @@ const programFilterStatus = programFilter?.querySelector('[data-program-filter-s
 const programSearchInput = programFilter?.querySelector('[data-program-search]');
 const programSearchInputWrap = programSearchInput?.closest('.hep-search-input-wrap');
 const programSearchClear = programFilter?.querySelector('[data-program-search-clear]');
+const programSearchHint = programFilter?.querySelector('[data-program-search-hint]');
+const programSearchBrowse = programFilter?.querySelector('[data-program-search-browse]');
+const programSearchSpelling = programFilter?.querySelector('[data-program-search-spelling]');
 const programResultsJump = programFilter?.querySelector('[data-program-results-jump]');
 const programAudienceFilter = programFilter?.querySelector('[data-program-audience-filter]');
 const programResetButton = document.querySelector('[data-program-reset]');
@@ -920,6 +923,7 @@ const programEmptyState = document.querySelector('[data-program-empty]');
 const programFilterInputs = programFilter
     ? Array.from(programFilter.querySelectorAll('input[name="program-region"]'))
     : [];
+const programGrid = document.getElementById('program-grid');
 const allProgramCards = Array.from(document.querySelectorAll('#program-grid .program-card'));
 const programCards = Array.from(document.querySelectorAll('#program-grid .program-card[data-program-region]'));
 const athleteProgramCount = programCards.filter(card => (
@@ -960,9 +964,21 @@ const programSearchAlternatives = new Map([
     ['strains', ['strain']],
     ['torn', ['tear']],
     ['tears', ['tear']],
+    ['steps', ['step']],
+    ['strengthening', ['strength']],
+    ['tendinitis', ['tendonitis']],
     ['tendinosis', ['tendinopathy', 'tendonitis']],
     ['quervains', ['quervain']],
+    ['quervan', ['quervain']],
+    ['achiles', ['achilles']],
+    ['achillies', ['achilles']],
+    ['meniscous', ['meniscus']],
+    ['miniscus', ['meniscus']],
+    ['patellafemoral', ['patellofemoral']],
     ['planter', ['plantar']],
+    ['fascitis', ['fasciitis']],
+    ['faciitis', ['fasciitis']],
+    ['fasciatis', ['fasciitis']],
     ['rotater', ['rotator']]
 ]);
 const normalizeProgramSearch = value => String(value || '')
@@ -972,8 +988,14 @@ const normalizeProgramSearch = value => String(value || '')
     .toLowerCase()
     .replace(/\b(?:o\.\s*a|i\.\s*t)\b/g, abbreviation => abbreviation.replace(/[.\s]/g, ''))
     .replace(/[^a-z0-9]+/g, ' ')
-    // Singularize audience labels without changing the diagnosis "runner’s knee".
-    .replace(/\bfor (athlete|runner)s\b/g, 'for $1')
+    .replace(/\b(athlete|sport)s\b/g, '$1')
+    .replace(/\bfor runners\b/g, 'for runner')
+    .replace(/\bknee cap\b/g, 'kneecap')
+    .replace(/\bmid portion\b/g, 'midportion')
+    .replace(/\bham string\b/g, 'hamstring')
+    .replace(/\brotator cup\b/g, 'rotator cuff')
+    // Keep this published phrase together so "back pain" cannot match a heel guide.
+    .replace(/\bback of (?:the |my )?heel\b/g, 'posteriorheel')
     .replace(/\bnon (operative|specific)\b/g, 'non$1')
     .replace(/\bpost ?op(?:erative)?\b/g, 'postoperative')
     .trim();
@@ -986,18 +1008,36 @@ const programSearchEntryMatches = (words, searchTokens) => searchTokens.every(to
     (token.length <= 2 ? words.includes(token) : words.some(word => word.startsWith(token)))
     || programSearchAlternatives.get(token)?.some(alternative => words.includes(alternative))
 ));
+const createProgramSearchCard = (title, label, aliases, audience) => ({
+    title: getProgramSearchTokens(title).join(' '),
+    label: getProgramSearchTokens(label).join(' '),
+    words: createProgramSearchEntry([title, label, aliases, audience].join(' '))
+});
+const programSearchRank = (entry, tokens) => {
+    if (!tokens.length) return 0;
+    const phrase = tokens.join(' ');
+    if (phrase === entry.title) return 3;
+    if (phrase === entry.label) return 2;
+    // Page headings can reorder the title, e.g. "Return to sport after an ankle sprain".
+    // Only rank cards that have already passed every query and filter constraint.
+    const titleWords = entry.title.split(' ');
+    return tokens.length > 1 && tokens.every(token => token === 'after' || titleWords.includes(token)) ? 1 : 0;
+};
 // End exercise-search helpers.
 
-const programSearchIndex = new Map(programCards.map(card => {
-    const programTitle = card.querySelector('h3')?.textContent || '';
-    return [card, createProgramSearchEntry(`${programTitle} ${card.dataset.programSearch || ''}`)];
-}));
+const programSearchIndex = new Map(programCards.map(card => [card, createProgramSearchCard(
+    card.querySelector('h3')?.textContent,
+    card.querySelector('.program-card-label')?.textContent,
+    card.dataset.programSearch,
+    card.dataset.programAudience
+)]));
 const hasCompleteProgramDiscovery = (
     programFilter instanceof HTMLFieldSetElement
     && programFilterStatus instanceof HTMLElement
     && programSearchInput instanceof HTMLInputElement
     && programSearchInputWrap instanceof HTMLElement
     && programSearchClear instanceof HTMLButtonElement
+    && programGrid instanceof HTMLElement
     && programAudienceFilter instanceof HTMLInputElement
     && programAudienceFilter.type === 'checkbox'
     && programResetButton instanceof HTMLButtonElement
@@ -1018,16 +1058,26 @@ if (hasCompleteProgramDiscovery) {
         const searchTokens = getProgramSearchTokens(programSearchInput.value);
         const searchIsActive = searchTokens.length > 0;
         const athleteOnly = programAudienceFilter.checked;
-        let visibleCount = 0;
+        const ranks = new Map();
 
         programCards.forEach(card => {
+            const entry = programSearchIndex.get(card);
             const matchesRegion = selectedRegion === 'all' || card.dataset.programRegion === selectedRegion;
             const matchesAudience = !athleteOnly
                 || (card.dataset.programAudience || '').split(/\s+/).includes('athlete');
-            const matchesSearch = programSearchEntryMatches(programSearchIndex.get(card), searchTokens);
+            const matchesSearch = programSearchEntryMatches(entry.words, searchTokens);
             const isVisible = matchesRegion && matchesAudience && matchesSearch;
             card.hidden = !isVisible;
-            if (isVisible) visibleCount += 1;
+            if (isVisible) ranks.set(card, programSearchRank(entry, searchTokens));
+        });
+        const visibleCount = ranks.size;
+
+        // Use the same order for display, tab navigation and the jump shortcut.
+        // Start from source order every time, including when clearing the search.
+        const ordered = [...programCards].sort((a, b) => (ranks.get(b) || 0) - (ranks.get(a) || 0));
+        ordered.forEach((card, index) => {
+            const current = programGrid.children[index];
+            if (current !== card) programGrid.insertBefore(card, current);
         });
 
         if (!athleteOnly && selectedRegion === 'all' && !searchIsActive) {
@@ -1052,6 +1102,16 @@ if (hasCompleteProgramDiscovery) {
         programSearchInputWrap.classList.toggle('has-search-value', programSearchInput.value.length > 0);
         programResetButton.hidden = !athleteOnly && selectedRegion === 'all' && !searchIsActive;
         programEmptyState.hidden = visibleCount !== 0;
+        if (programSearchHint) programSearchHint.hidden = visibleCount !== 0;
+        // Offer an explicit area choice only for these unqualified phrases.
+        // Never drop extra words from an unmatched injury or patient description.
+        const phrase = normalizeProgramSearch(programSearchInput.value);
+        if (programSearchBrowse) {
+            programSearchBrowse.hidden = visibleCount !== 0 || !/^(?:my knee hurts|sore knee|aching knee)$/.test(phrase);
+        }
+        if (programSearchSpelling) {
+            programSearchSpelling.hidden = visibleCount === 0 || !/^plantar (?:fascitis|faciitis|fasciatis)$/.test(phrase);
+        }
         if (programResultsJump) {
             programResultsJump.parentElement.hidden = !searchIsActive || visibleCount === 0;
             programResultsJump.textContent = `View ${visibleCount} matching program${visibleCount === 1 ? '' : 's'}`;
@@ -1059,13 +1119,24 @@ if (hasCompleteProgramDiscovery) {
     };
 
     const focusFirstProgramResult = () => {
-        const firstResult = programCards.find(card => !card.hidden);
+        const firstResult = programGrid.querySelector('.program-card:not([hidden])');
         if (!firstResult) return;
         firstResult.focus({ preventScroll: true });
         firstResult.scrollIntoView({ block: 'center' });
     };
 
     programResultsJump?.addEventListener('click', focusFirstProgramResult);
+    programSearchBrowse?.addEventListener('click', () => {
+        programFilterInputs.find(input => input.value === 'knee-thigh').checked = true;
+        programSearchInput.value = '';
+        updateProgramFilter();
+        focusFirstProgramResult();
+    });
+    programSearchSpelling?.addEventListener('click', () => {
+        programSearchInput.value = 'plantar fasciitis';
+        updateProgramFilter();
+        programSearchInput.focus();
+    });
     programFilterInputs.forEach(input => {
         input.addEventListener('change', updateProgramFilter);
         input.addEventListener('focus', () => {
@@ -1090,6 +1161,11 @@ if (hasCompleteProgramDiscovery) {
     programSearchInput.addEventListener('input', updateProgramFilter);
     programSearchInput.addEventListener('search', updateProgramFilter);
     programSearchInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.isComposing && programSearchHint && !programSearchHint.hidden) {
+            event.preventDefault();
+            programSearchHint.focus();
+            return;
+        }
         if (event.key === 'Enter' && !event.isComposing && programResultsJump && !programResultsJump.parentElement.hidden) {
             event.preventDefault();
             focusFirstProgramResult();
@@ -1183,7 +1259,8 @@ if (callBarOpening && callBarClosing && 'IntersectionObserver' in window) {
 // This site records one minimal path-only page-load event plus selected actions:
 // choosing a phone link, UCLA Health appointment request, clinic location,
 // directions, official profile, exercise-program print, referral instructions,
-// or optional exercise video. Events never include a phone number, destination
+// optional exercise video, HERO store link or HERO QR link.
+// Events never include a phone number, destination
 // URL, link text, query string, referrer, video ID, or page contents.
 const ANALYTICS_PRODUCTION_HOSTS = new Set([
     'jeremyswishermd.com',
@@ -1256,6 +1333,20 @@ function analyticsLocationForElement(element) {
     return 'content';
 }
 
+const HERO_APP_STORE = 'https://apps.apple.com/us/app/hero-recovery-performance/id6826496101';
+const HERO_QR_PAGES = new Map([
+    ['#home', '/'],
+    ['#research', '/research/'],
+    ['#travel', '/athlete-travel/']
+]);
+const HERO_LINK_PAGES = new Set([...HERO_QR_PAGES.values(), '/basketball-medicine/', '/pickleball-medicine/']);
+
+function heroSourcePath() {
+    const path = analyticsPagePath().replace(/\/index\.html$/, '/');
+    const canonical = path.endsWith('/') ? path : path + '/';
+    return HERO_LINK_PAGES.has(canonical) ? canonical : null;
+}
+
 function siteActionEventName(element) {
     const explicitEvent = element.dataset.analyticsEvent;
     if (ANALYTICS_EXPLICIT_EVENTS.has(explicitEvent)) return explicitEvent;
@@ -1268,6 +1359,7 @@ function siteActionEventName(element) {
 
     try {
         const destination = new URL(rawHref, window.location.href);
+        if (destination.href === HERO_APP_STORE && heroSourcePath()) return 'hero_app_store_click';
         const isUclaAppointmentRequest = destination.hostname === 'cloud.h.uclahealth.org'
             && destination.pathname === '/appointment-request';
         if (isUclaAppointmentRequest) return 'appointment_request_click';
@@ -1346,7 +1438,10 @@ function measureSiteAction(event) {
     const eventName = siteActionEventName(actionElement);
     if (!eventName || typeof window.sa_event !== 'function') return;
 
-    const metadata = {
+    const metadata = eventName === 'hero_app_store_click' ? {
+        page: heroSourcePath(),
+        cta_location: actionElement.classList.contains('hero-store') ? 'badge' : 'inline'
+    } : {
         page: analyticsPagePath(),
         cta_location: analyticsLocationForElement(actionElement)
     };
@@ -1368,7 +1463,10 @@ function measureSiteAction(event) {
             const continueNavigation = () => {
                 if (navigationStarted) return;
                 navigationStarted = true;
-                window.location.href = actionElement.href;
+                // Respect the store link's noreferrer policy. A detached copy
+                // avoids firing the document-level measurement handler twice.
+                if (eventName === 'hero_app_store_click') actionElement.cloneNode(false).click();
+                else window.location.href = actionElement.href;
             };
             // Arm navigation before measurement can throw or fail to call back.
             window.setTimeout(continueNavigation, 350);
@@ -1383,7 +1481,27 @@ function measureSiteAction(event) {
     }
 }
 
-if (loadSiteAnalytics()) {
+// The QR source is a short, fixed identifier. Never send a fragment, a
+// destination supplied by the visitor, or a second page-view event.
+function openHeroQr() {
+    if (!ANALYTICS_PRODUCTION_HOSTS.has(window.location.hostname)) return;
+    const page = HERO_QR_PAGES.get(window.location.hash);
+    const forward = window.forwardHeroToStore;
+    if (!page || hasAnalyticsPrivacySignal()) return forward();
+    try {
+        // Remove the entire query and fragment before loading the provider.
+        window.history.replaceState(null, '', '/hero-download.html');
+        if (!loadSiteAnalytics()) return forward();
+        window.setTimeout(forward, 600);
+        window.sa_event('hero_qr_open', { page, cta_location: 'qr' }, forward);
+    } catch {
+        forward();
+    }
+}
+
+if (document.getElementById('hero-store-redirect') && window.location.pathname === '/hero-download.html') {
+    openHeroQr();
+} else if (loadSiteAnalytics()) {
     measurePageView();
     document.addEventListener('click', measureSiteAction, { capture: true });
     document.addEventListener('auxclick', measureSiteAction, { capture: true });

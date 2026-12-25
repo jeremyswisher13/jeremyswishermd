@@ -309,17 +309,19 @@ test('mobile exercise library links to programs and safety without JavaScript', 
   await context.close();
 });
 
-test('exercise search finds every program by its full heading, clinic title and library card', async ({ page }) => {
+test('exercise search ranks every published title and library label first', async ({ page }) => {
   await blockThirdPartyRequests(page);
   await page.goto('/home-exercise-programs/');
   const search = page.getByRole('searchbox');
+  const first = page.locator('#program-grid .program-card:visible').first();
   for (const program of exercisePrograms) {
     const card = page.locator(`#program-grid .program-card[href="../${program.slug}/"]`);
     const cardTitle = await card.locator('h3').textContent();
-    for (const query of [program.h1, program.title, cardTitle]) {
+    const label = await card.locator('.program-card-label').textContent();
+    for (const query of [program.h1, program.title, program.shortTitle, program.seoTitle, cardTitle, label]) {
       await search.fill(query);
       await expect(search).toHaveValue(query);
-      await expect(card, query).toBeVisible();
+      await expect(first, query).toHaveAttribute('href', `../${program.slug}/`);
     }
   }
 });

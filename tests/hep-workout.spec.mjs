@@ -360,6 +360,7 @@ test('weight, band, and notes never enter production analytics, links, or networ
   await logDetails.locator('summary').click();
   await focusView(page).getByLabel('Notes (optional)', { exact: true }).fill(privateValues[1]);
   await focusView(page).locator('[data-hep-finish]').click();
+  await focusView(page).locator('[data-hep-confirm-discard]').click();
   expect(await page.evaluate(key => localStorage.getItem(key), storageKey(knee.slug))).toBeNull();
   await start(page);
   await recordLoads(page);

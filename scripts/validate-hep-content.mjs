@@ -4,7 +4,7 @@ import { validateWorkoutOptions } from '../hep-workout.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createProgramSearchEntry, getProgramSearchTokens, programSearchEntryMatches } from './program-search-validation.mjs';
+import { createProgramSearchCard, getProgramSearchTokens, programSearchEntryMatches } from './program-search-validation.mjs';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDirectory, '..');
@@ -279,7 +279,7 @@ for (const program of programs) {
             }
         }
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
-        assert(page.includes('src="../hep-session.js?v=20261225-pause1"'), `${slug}: guided-session module is missing`);
+        assert(page.includes('src="../hep-session.js?v=20261225-progress2"'), `${slug}: guided-session module is missing`);
         assert(page.includes('href="../hep-session.css?v=20261223-stages"'), `${slug}: guided-session stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
@@ -434,11 +434,14 @@ const programCardRecords = [...hub.matchAll(/<a class="program-card"([^>]*)>([\s
             .split(/\s+/)
             .filter(Boolean);
         const title = body.match(/<h3>([\s\S]*?)<\/h3>/)?.[1] || '';
+        const label = body.match(/class="program-card-label">([^<]+)</)?.[1] || '';
         return {
+            title,
+            label,
             aliases,
             audiences,
             body,
-            searchEntry: createProgramSearchEntry(`${title} ${aliases}`),
+            searchEntry: createProgramSearchCard(title, label, aliases, audiences.join(' ')).words,
             slug
         };
     });
@@ -485,7 +488,8 @@ for (const program of programs) {
         `${program.slug}: library audience metadata does not match hep-programs.json`
     );
 
-    for (const title of [program.shortTitle, program.title, program.h1]) {
+    assert(card.label, `${program.slug}: missing visible card label`);
+    for (const title of [card.title, card.label, program.shortTitle, program.title, program.h1, program.seoTitle]) {
         assert(programSearchEntryMatches(card.searchEntry, getProgramSearchTokens(title)),
             `${program.slug}: the published title "${title}" does not return the program`);
     }

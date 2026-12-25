@@ -156,6 +156,62 @@ for (const media of ['screen', 'print']) {
   });
 }
 
+test('plantar heel plan combines daily stretches with alternate-day strength before optional daily arch sets', async ({ page }) => {
+  await page.goto('/plantar-fasciitis-exercises/');
+  const start = 'Start with daily stretches and one strength exercise every other day.';
+  const arch = 'Seated short-foot or arch set';
+  const later = 'Daily arch sets are optional later if first-step pain stays the same or improves.';
+  await expect(page.locator('.landing-proof')).toContainText('plus one strength exercise every other day to start');
+  await expect(page.locator('#video')).toContainText(start);
+  await expect(page.locator('#program .program-summary')).toContainText(start);
+  const card = page.locator('#program .exercise-item').filter({ hasText: arch });
+  await expect(card.locator('.exercise-frequency')).toHaveText('Start every other day. ' + later);
+  await page.locator('[data-hep-start]').click();
+  const choice = page.getByRole('checkbox', { name: arch });
+  await expect(choice).toHaveAccessibleDescription('Start with one strength option every other day. ' + later);
+  await choice.check();
+  await page.locator('[data-hep-begin]').click();
+  await expect(page.locator('[data-hep-exercise] dl')).toContainText('Start every other day. ' + later);
+});
+
+test('Achilles court guidance includes the runner option and separates starting from game-week loads', async ({ page }) => {
+  await page.goto('/achilles-tendinopathy-return-to-sport-exercises/');
+  const firstStage = /Runners can skip court drills and follow the calf work and running intervals.*For basketball.*15 to 25 minutes, once or twice a week/;
+  const gameWeek = /at least 3 days a week.*Stage 5.*2 to 3 days a week between games/i;
+  await expect(page.locator('#program .program-summary')).toContainText(gameWeek);
+  const heavy = page.locator('#program .exercise-item').filter({ has: page.getByRole('heading', { name: /^Heavy / }) });
+  await expect(heavy.locator('.exercise-frequency')).toHaveText([gameWeek, gameWeek]);
+  await expect(page.locator('#progress .care-step').first()).toContainText(firstStage);
+  await expect(page.locator('#progress .care-step').last()).toContainText('Heavy raises 2 to 3 days a week, between games.');
+  await page.locator('[data-hep-start]').click();
+  const cue = page.getByRole('dialog').locator('.hep-first-stage');
+  await expect(cue).toBeVisible();
+  await expect(cue).toContainText(firstStage);
+  await expect(page.getByRole('checkbox', { name: 'Basketball return-to-court exposure' })).toHaveAccessibleDescription('Runners can skip court drills');
+});
+
+test('advanced meniscus running distinguishes weekly frequency from minimum recovery time', async ({ page }) => {
+  await page.goto('/advanced-meniscus-rehabilitation-exercises/');
+  const run = 'Straight-line run progression';
+  const frequency = 'Run 2 to 3 days a week, usually 2 at first. Leave at least 48 hours between runs.';
+  await expect(page.locator('#program .program-summary')).toContainText('Running or impact work usually starts at 2 days a week, at least 48 hours apart.');
+  const card = page.locator('#program .exercise-item').filter({ hasText: run });
+  await expect(card.locator('.exercise-frequency')).toHaveText(frequency);
+  await page.locator('[data-hep-start]').click();
+  await page.getByRole('checkbox', { name: run }).check();
+  await page.locator('[data-hep-begin]').click();
+  await expect(page.locator('[data-hep-exercise] dl')).toContainText(frequency);
+});
+
+test('library videos include general sport education and retain the meniscus clearance warning', async ({ page }) => {
+  await page.goto('/home-exercise-programs/');
+  const videos = page.locator('.note-panel').filter({ hasText: 'The videos are optional' });
+  await expect(videos).toContainText('return to sport after different injuries');
+  await expect(videos).toContainText("Follow the dose, symptom rules, and progression in Dr. Swisher's written plan.");
+  await page.goto('/advanced-meniscus-rehabilitation-exercises/');
+  await expect(page.locator('#video')).toContainText('This is a general late-stage framework, not meniscus-specific clearance.');
+});
+
 test('patellar video guidance matches the stage-dependent starting prescription', async ({ page }) => {
   await page.goto('/patellar-tendinopathy-exercises/');
   const program = page.locator('#program');

@@ -189,7 +189,7 @@ export function createSessionRecord(value, exerciseCount) {
         notes: value.notes,
         goal: value.goal
     };
-    for (const field of ['createdAt', 'updatedAt']) {
+    for (const field of ['createdAt', 'updatedAt', 'entryUpdatedAt', 'responseUpdatedAt']) {
         if (value[field] !== undefined) {
             if (!Number.isSafeInteger(value[field]) || value[field] < 0) return null;
             record[field] = value[field];
@@ -276,18 +276,42 @@ export function validateProgressStore(value, slug, exerciseCount) {
     return store;
 }
 
-// Record IDs identify additions; edit stamps prevent a stale tab from replacing
-// a newer next-morning response. Order and tie-breaking are deterministic so
-// simultaneous storage events converge without adding duplicate records.
-export function mergeProgressRecords(localRecords, storedRecords, changedIds = new Set()) {
+// The finish screen edits the entry. The log edits only the next-morning
+// response. Track both independently, including while device saving is off.
+// Older v1 records have only the overall updatedAt stamp, or no stamp at all.
+function editStamps(record, field) {
+    const previous = record.updatedAt ?? 0;
+    const updatedAt = Math.max(Date.now(), Math.min(previous + 1, Number.MAX_SAFE_INTEGER));
+    return {
+        updatedAt,
+        entryUpdatedAt: field === 'entry' ? updatedAt : record.entryUpdatedAt ?? previous,
+        responseUpdatedAt: field === 'response' ? updatedAt : record.responseUpdatedAt ?? previous
+    };
+}
+
+function mergeEntry(local, stored, pendingResponse) {
+    const localResponse = local.responseUpdatedAt ?? local.updatedAt ?? 0;
+    const storedResponse = stored.responseUpdatedAt ?? stored.updatedAt ?? 0;
+    const response = pendingResponse || localResponse > storedResponse
+        || (localResponse === storedResponse && local.response > stored.response) ? local : stored;
+    // An older response-only edit has no independent stamp for its entry.
+    // Its updatedAt cannot establish that the note or exercises changed.
+    const localEntry = local.entryUpdatedAt ?? (pendingResponse ? 0 : local.updatedAt ?? 0);
+    const storedEntry = stored.entryUpdatedAt ?? stored.updatedAt ?? 0;
+    const entry = localEntry > storedEntry ? local : localEntry < storedEntry || pendingResponse ? stored : response;
+    if (!pendingResponse && entry === response) return { ...entry };
+    const entryUpdatedAt = Math.max(localEntry, storedEntry);
+    const responseUpdatedAt = pendingResponse
+        ? Math.max(localResponse, Math.min((stored.updatedAt ?? 0) + 1, Number.MAX_SAFE_INTEGER))
+        : Math.max(localResponse, storedResponse);
+    return { ...entry, response: response.response, updatedAt: Math.max(entryUpdatedAt, responseUpdatedAt), entryUpdatedAt, responseUpdatedAt };
+}
+
+export function mergeProgressRecords(localRecords, storedRecords, pendingResponses = new Set()) {
     const merged = new Map(storedRecords.map(record => [record.id, { ...record }]));
     localRecords.forEach(record => {
         const stored = merged.get(record.id);
-        if (!stored) merged.set(record.id, { ...record });
-        else if (changedIds.has(record.id)) {
-            merged.set(record.id, { ...record, updatedAt: Math.max(record.updatedAt || 0, (stored.updatedAt || 0) + 1) });
-        } else if ((record.updatedAt || 0) > (stored.updatedAt || 0)) merged.set(record.id, { ...record });
-        else if ((record.updatedAt || 0) === (stored.updatedAt || 0) && record.response > stored.response) merged.set(record.id, { ...record });
+        merged.set(record.id, stored ? mergeEntry(record, stored, pendingResponses.has(record.id)) : { ...record });
     });
     return [...merged.values()].sort((a, b) => {
         const timeDifference = (b.createdAt || 0) - (a.createdAt || 0);
@@ -321,10 +345,11 @@ function initializeGuidedSession(root, program) {
     const state = {
         records: [], goal: '', draftGoal: null, keep: false, storageAvailable: true, hasStoredData: false,
         generation: undefined, clearRevision: undefined,
-        changedIds: new Set(), goalChanged: false, historyNeedsRefresh: false,
+        pendingResponses: new Set(), goalChanged: false, historyNeedsRefresh: false,
         steps: perExercise(null), setCounts: perExercise(0), loads: perExercise(''), shown: perExercise(''), variants: perExercise('starting'),
         order: [], index: 0, started: false, recordLoad: false, settingsOpen: false, savedId: null, exerciseTimer: null,
-        date: localDateString(), notes: '', response: 'not-checked', view: 'welcome', resumeView: 'exercise', afterClose: '',
+        date: '', initialDate: '', notes: '', response: 'not-checked', requireExplicitSave: false,
+        view: 'welcome', resumeView: 'exercise', afterClose: '',
         printout: null, printTimer: null, printing: false
     };
 
@@ -534,10 +559,15 @@ function initializeGuidedSession(root, program) {
         announce(message);
     }
     function clearProgressInMemory(revision, hasStoredData = false, moveFocus = false) {
+        // A later opt-in covers new sessions. The retained draft, even when
+        // paused or back on an exercise, needs its own explicit Save session.
+        state.requireExplicitSave = state.started;
+        const hadEntry = Boolean(state.savedId);
+        state.savedId = null;
         state.records = [];
         state.goal = '';
         state.draftGoal = null;
-        state.changedIds.clear();
+        state.pendingResponses.clear();
         state.goalChanged = false;
         state.historyNeedsRefresh = false;
         state.keep = false;
@@ -552,11 +582,7 @@ function initializeGuidedSession(root, program) {
         root.querySelector('[data-hep-previous-sets]')?.remove();
         const activeGoal = root.querySelector('#hep-session-goal');
         if (activeGoal) activeGoal.value = '';
-        if (state.savedId) {
-            // The entry saved from this session was part of the cleared log.
-            state.savedId = null;
-            if (state.view === 'finish') renderFinish(false);
-        }
+        if (hadEntry && state.view === 'finish') renderFinish(true);
         if (state.view === 'history') renderHistory(moveFocus || panel.contains(document.activeElement));
     }
     function observeProgressClear(revision) {
@@ -593,7 +619,7 @@ function initializeGuidedSession(root, program) {
                 state.goal = stored.goal;
                 if (newEntry) newEntry.goal = stored.goal;
             }
-            state.records = mergeProgressRecords(state.records, stored?.records || [], state.changedIds);
+            state.records = mergeProgressRecords(state.records, stored?.records || [], state.pendingResponses);
             const nextStore = {
                 version: SESSION_STORAGE_VERSION,
                 slug: program.slug,
@@ -613,7 +639,7 @@ function initializeGuidedSession(root, program) {
                 }
             }
             state.hasStoredData = true;
-            state.changedIds.clear();
+            state.pendingResponses.clear();
             state.goalChanged = false;
             updateClearButton();
             return true;
@@ -716,7 +742,7 @@ function initializeGuidedSession(root, program) {
             turnSavingOff(`Device saving changed in another tab. Saving is now off here. ${UNSAVED_ENTRIES_HELP}`, true);
             return;
         }
-        const merged = mergeProgressRecords(state.records, stored.records, state.changedIds);
+        const merged = mergeProgressRecords(state.records, stored.records, state.pendingResponses);
         state.records = merged;
         if (!state.goalChanged) state.goal = stored.goal;
         if (!state.savedId && state.draftGoal === null) {
@@ -852,8 +878,10 @@ function initializeGuidedSession(root, program) {
         state.index = order[0];
         state.started = true;
         state.savedId = null;
+        state.requireExplicitSave = false;
         state.settingsOpen = false;
         state.date = localDateString();
+        state.initialDate = state.date;
         state.draftGoal = null;
         state.notes = '';
         state.response = 'not-checked';
@@ -1285,11 +1313,10 @@ function initializeGuidedSession(root, program) {
         const index = state.records.findIndex(record => record.id === state.savedId);
         if (index < 0) return;
         const updated = createSessionRecord({
-            ...state.records[index], ...exerciseResults(), updatedAt: Date.now()
+            ...state.records[index], ...exerciseResults(), ...editStamps(state.records[index], 'entry')
         }, exerciseCount);
         if (!updated) return;
         state.records[index] = updated;
-        state.changedIds.add(updated.id);
         persistProgress();
     }
     function entryFields(open) {
@@ -1302,7 +1329,7 @@ function initializeGuidedSession(root, program) {
         dateField.input.max = '9999-12-31';
         const savedGoal = () => state.records.find(record => record.id === state.savedId)?.goal;
         const goalField = textField('Activity goal (optional)', 'hep-session-goal', 'text', state.draftGoal ?? savedGoal() ?? state.goal, 140, value => {
-            state.draftGoal = value === savedGoal() ? null : value;
+            state.draftGoal = value === (savedGoal() ?? state.goal) ? null : value;
         });
         goalField.input.placeholder = 'For example: walk to the park comfortably';
         const notesField = textField('Notes (optional)', 'hep-session-notes', 'textarea', state.notes, 200, value => { state.notes = value; });
@@ -1335,7 +1362,6 @@ function initializeGuidedSession(root, program) {
             storageCheckbox.checked = true;
         }
         state.records = [record, ...state.records].slice(0, MAX_RECORDS);
-        state.changedIds.add(record.id);
         commitDraftGoal();
         state.savedId = record.id;
         const saved = persistProgress({ explicitOptIn: optIn, newEntry: record });
@@ -1351,8 +1377,11 @@ function initializeGuidedSession(root, program) {
         return true;
     }
     function hasPendingEntryEdits() {
+        if (!state.started) return false;
         const current = state.records.find(record => record.id === state.savedId);
-        return Boolean(current && (state.date !== current.date || state.notes !== current.notes || state.draftGoal !== null));
+        if (current) return state.date !== current.date || state.notes !== current.notes || state.draftGoal !== null;
+        return state.date !== state.initialDate || Boolean(state.notes) || state.draftGoal !== null
+            || (state.recordLoad && state.loads.some(load => load.trim()));
     }
     function warnBeforeLeaving(event) {
         event.preventDefault();
@@ -1369,7 +1398,9 @@ function initializeGuidedSession(root, program) {
     function updateSavedEntry(dateInput) {
         const current = state.records.find(record => record.id === state.savedId);
         if (!current) return false;
-        const updated = createSessionRecord({ ...current, date: state.date, notes: state.notes, goal: state.draftGoal ?? current.goal, updatedAt: Date.now() }, exerciseCount);
+        const updated = createSessionRecord({
+            ...current, date: state.date, notes: state.notes, goal: state.draftGoal ?? current.goal, ...editStamps(current, 'entry')
+        }, exerciseCount);
         if (!updated) {
             announce('Check the session date and field lengths before updating this entry.');
             dateInput.closest('details').open = true;
@@ -1378,7 +1409,6 @@ function initializeGuidedSession(root, program) {
             return false;
         }
         Object.assign(current, updated);
-        state.changedIds.add(current.id);
         commitDraftGoal();
         const saved = persistProgress();
         refreshEntryStatus();
@@ -1421,18 +1451,21 @@ function initializeGuidedSession(root, program) {
             paragraph(section, `This browser is blocking storage, so this session can’t be saved here. ${UNSAVED_ENTRIES_HELP}`);
             return section;
         }
-        const heading = element('h4', '', state.keep ? 'Check your entry before saving' : 'Save this session on this device?');
+        const heading = element('h4', '', 'Save this session on this device?');
         heading.id = 'hep-save-heading';
-        const help = element('p', '', state.keep ? 'Choose a valid session date to save this entry.' : SAVE_PROMPT_HELP);
+        const help = element('p', '', state.keep
+            ? 'Choose Save session to add this entry to your log. Later sessions will save automatically.'
+            : SAVE_PROMPT_HELP);
         const form = element('form', 'hep-session-form');
         form.setAttribute('data-hep-review', '');
         form.setAttribute('aria-labelledby', heading.id);
-        const fields = entryFields(Boolean(state.notes) || state.date !== localDateString());
+        const fields = entryFields(Boolean(state.notes) || state.draftGoal !== null || state.date !== state.initialDate);
+        fields.details.addEventListener('input', refreshEntryStatus);
         const actions = element('div', 'hep-session-actions');
         const save = element('button', 'hep-session-button', 'Save session');
         save.type = 'submit';
         save.setAttribute('data-hep-save', '');
-        actions.append(save, button('Not now', () => endSession(false), 'data-hep-finish', true));
+        actions.append(save);
         form.append(fields.details, actions);
         form.addEventListener('invalid', () => { fields.details.open = true; }, true);
         form.addEventListener('submit', event => {
@@ -1477,7 +1510,8 @@ function initializeGuidedSession(root, program) {
             return;
         }
         // Once saving is on, later sessions are added without asking again.
-        if (state.keep && state.storageAvailable && !state.savedId && saveSession(false, null, moveFocus ? 'heading' : 'none')) return;
+        if (state.keep && state.storageAvailable && !state.savedId && !state.requireExplicitSave
+            && saveSession(false, null, moveFocus ? 'heading' : 'none')) return;
         const checkIn = element('section', 'hep-session-check-in');
         checkIn.append(element('h4', '', 'Check in tomorrow morning'), element('p', '', program.responseIntro));
         const rules = element('div', 'hep-session-rules');
@@ -1488,14 +1522,35 @@ function initializeGuidedSession(root, program) {
         });
         checkIn.append(rules);
         focusBody.append(saveSection(), checkIn);
-        focusFoot.append(previous, button('Done', () => endSession(false), 'data-hep-finish-done'));
+        focusFoot.append(previous, state.savedId
+            ? button('Done', () => endSession(false), 'data-hep-finish-done')
+            : button('Finish without saving', () => endSession(false), 'data-hep-finish', true));
+        refreshEntryStatus();
         if (moveFocus) focusHeading(heading);
     }
-    function endSession(showLog) {
-        if (hasPendingEntryEdits() && !updateSavedEntry(focusBody.querySelector('#hep-session-date'))) return;
+    function showDiscardConfirmation() {
+        const heading = focusHeadingElement('Discard this session?');
+        const actions = element('div', 'hep-session-actions');
+        actions.append(button('Keep editing', () => renderFinish(true), 'data-hep-cancel-discard'),
+            button('Discard session', () => endSession(false, true), 'data-hep-confirm-discard', true));
+        focusBody.replaceChildren(heading);
+        paragraph(focusBody, 'You will lose the details you entered. Nothing will be added to your progress log.');
+        focusBody.append(actions);
+        focusFoot.replaceChildren();
+        focusHeading(heading);
+    }
+    function endSession(showLog, discard = false) {
+        if (!discard && hasPendingEntryEdits()) {
+            if (!state.savedId) return showDiscardConfirmation();
+            if (!updateSavedEntry(focusBody.querySelector('#hep-session-date'))) return;
+        }
         const saved = Boolean(state.savedId);
         state.started = false;
         state.savedId = null;
+        state.notes = '';
+        state.draftGoal = null;
+        state.loads = perExercise('');
+        refreshEntryStatus();
         state.view = showLog ? 'history' : 'welcome';
         hideFocus();
         clearFocus();
@@ -1581,8 +1636,8 @@ function initializeGuidedSession(root, program) {
                     const current = state.records.find(item => item.id === record.id);
                     if (!current) return;
                     current.response = response.select.value;
-                    current.updatedAt = Date.now();
-                    state.changedIds.add(current.id);
+                    Object.assign(current, editStamps(current, 'response'));
+                    state.pendingResponses.add(current.id);
                     if (persistProgress()) announce(state.keep ? 'Next-morning response updated and saved in this browser.' : `Next-morning response updated. Device saving is off. ${UNSAVED_ENTRIES_HELP}`);
                 });
                 entry.append(response.wrapper);

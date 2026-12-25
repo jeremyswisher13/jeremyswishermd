@@ -140,6 +140,7 @@ test('discarding a finish-screen goal keeps it out of device storage and the nex
   await player.locator('.hep-session-log-details summary').click();
   await player.locator('#hep-session-goal').fill('Discarded draft');
   await player.locator('[data-hep-finish]').click();
+  await player.locator('[data-hep-confirm-discard]').click();
   await panel(page).locator('[data-hep-log]').click();
   await page.locator('[data-hep-storage]').check();
   expect((await store(page)).goal).toBe('');

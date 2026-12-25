@@ -42,9 +42,10 @@ test('optional logging metadata does not modify or extend the maintained clinica
     }
   }
   // Changing the logging UI must not silently rewrite an existing dose, cue, or progression.
+  // The Dec 25 editorial update clarified four frequency fields in the heel, Achilles and meniscus guides.
   const prescriptions = JSON.stringify(programs.map(program => ({ slug: program.slug, exercises: program.exercises })));
   assert.equal(createHash('sha256').update(prescriptions).digest('hex'),
-    '089cb37076a2c63b258ad57cd4357a4d9fea75b16a5051d046d97077a15f26fb');
+    'e63a0a58eb614289ff1490da3a841ea127dbfdd1978ef6d8e3ed72e77d6b9878');
 });
 
 test('logging option validation enforces coverage, literal units, exact fields, and bounded labels', () => {

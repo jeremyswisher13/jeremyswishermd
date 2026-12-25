@@ -27,6 +27,79 @@ async function edit(page) {
   await page.locator('#hep-session-goal').fill('Walk to the park');
 }
 
+test('first finish keeps a draft private until it is explicitly saved or discarded', async ({ page }) => {
+  const warnsBeforeLeaving = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
+  const view = player(page);
+  await finish(page);
+  await edit(page);
+  expect(await warnsBeforeLeaving()).toBe(true);
+  await view.getByRole('button', { name: 'Finish without saving' }).click();
+  await expect(view.getByRole('heading', { name: 'Discard this session?' })).toBeFocused();
+  expect(await read(page)).toBeNull();
+  await view.getByRole('button', { name: 'Keep editing' }).click();
+  await expect(view.locator('#hep-session-notes')).toHaveValue('Evening walk');
+  await expect(view.locator('#hep-session-date')).toHaveValue('2026-10-03');
+  await expect(view.locator('#hep-session-goal')).toHaveValue('Walk to the park');
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toContainText('unsaved changes');
+  await panel(page).locator('[data-hep-resume]').click();
+  expect(await read(page)).toBeNull();
+  await view.getByRole('button', { name: 'Save session' }).click();
+  expect((await read(page)).records).toEqual([expect.objectContaining({
+    notes: 'Evening walk', date: '2026-10-03', goal: 'Walk to the park',
+  })]);
+  expect(await warnsBeforeLeaving()).toBe(false);
+  await view.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(view).toBeHidden();
+});
+
+for (const clearInPeer of [false, true]) {
+  test(`clearing in ${clearInPeer ? 'another' : 'this'} tab keeps the paused session out of a re-enabled log`, async ({ page, context }) => {
+    const view = player(page);
+    await panel(page).locator('[data-hep-start]').click();
+    await view.locator('[data-hep-begin]').click();
+    await view.locator('[data-hep-settings]').click();
+    await view.locator('[data-hep-record-load]').check();
+    await view.locator('[data-hep-set-count="2"]').click();
+    await view.locator('[data-hep-load]').fill('5 lb');
+    for (let n = 0; n < 5; n++) await view.locator('[data-hep-done]').click();
+    await edit(page);
+    await view.locator('[data-hep-save]').click();
+    const [original] = (await read(page)).records;
+    await view.locator('[data-hep-close]').click();
+    await panel(page).locator('[data-hep-log]').click();
+    const clearing = clearInPeer ? await context.newPage() : page;
+    if (clearInPeer) {
+      await clearing.goto('/' + slug + '/');
+      await panel(clearing).locator('[data-hep-log]').click();
+    }
+    await clearing.locator('[data-hep-clear]').click();
+    await clearing.locator('[data-hep-confirm-clear]').click();
+    await expect(page.locator('[data-hep-entry]')).toHaveCount(0);
+    await page.locator('[data-hep-storage]').check();
+    await panel(page).locator('[data-hep-resume]').click();
+    await expect(view.locator('[data-hep-save]')).toBeVisible();
+    await expect(view.locator('#hep-session-goal')).toHaveValue('');
+    await expect(view.locator('#hep-session-notes')).toHaveValue('Evening walk');
+    await view.locator('[data-hep-back]').click();
+    await view.locator('[data-hep-skip]').click();
+    await expect(view.locator('[data-hep-save]')).toBeVisible();
+    expect(await read(page)).toMatchObject({ goal: '', records: [] });
+    await view.locator('[data-hep-save]').click();
+    const restored = await read(page);
+    expect(restored.records).toHaveLength(1);
+    expect(restored.records[0].id).not.toBe(original.id);
+    expect(restored.records[0]).toMatchObject({
+      notes: 'Evening walk', completed: 4, skipped: 1, goal: '', setCounts: original.setCounts,
+    });
+    expect(restored.records[0].workout[0].sets[0].resistance).toBe('5 lb');
+    await view.locator('[data-hep-finish-done]').click();
+    await finish(page);
+    await expect(view.locator('[data-hep-saved]')).toBeVisible();
+    expect((await read(page)).records).toHaveLength(2);
+  });
+}
+
 for (const { auto, exit } of [
   { auto: false, exit: 'finish-done' },
   { auto: true, exit: 'log' },
@@ -180,6 +253,37 @@ test('turning off saving in another tab keeps edits in the visit only', async ({
   await expect(page.locator('[data-hep-storage]')).not.toBeChecked();
   expect(await read(page)).toBeNull();
 });
+
+for (const responseFirst of [false, true]) {
+  test(`re-enabling the ${responseFirst ? 'response' : 'note'} tab first preserves both offline edits`, async ({ page, context }) => {
+    await finish(page);
+    await player(page).locator('[data-hep-save]').click();
+    const [original] = (await read(page)).records;
+    const peer = await context.newPage();
+    await peer.goto('/' + slug + '/');
+    await panel(peer).locator('[data-hep-log]').click();
+    await peer.locator('[data-hep-storage]').uncheck();
+    await expect(player(page).locator('[data-hep-saved]')).toContainText('for this visit');
+    await peer.locator('[data-hep-next-response]').selectOption('baseline');
+    await edit(page);
+    await player(page).locator('[data-hep-update-entry]').click();
+    await player(page).locator('[data-hep-close]').click();
+    await panel(page).locator('[data-hep-log]').click();
+    expect(await read(page)).toBeNull();
+    const [first, second] = responseFirst ? [peer, page] : [page, peer];
+    await first.locator('[data-hep-storage]').check();
+    await second.locator('[data-hep-storage]').check();
+    const saved = await read(page);
+    expect(saved.goal).toBe('Walk to the park');
+    expect(saved.records).toEqual([expect.objectContaining({
+      id: original.id, response: 'baseline', date: '2026-10-03', notes: 'Evening walk', goal: 'Walk to the park',
+    })]);
+    for (const tab of [page, peer]) {
+      await expect(panel(tab).locator('[data-hep-entry]')).toContainText('Evening walk');
+      await expect(panel(tab).locator('[data-hep-next-response]')).toHaveValue('baseline');
+    }
+  });
+}
 
 test('a failed update warns before leaving and keeps the edited entry in memory', async ({ page }) => {
   await finish(page);

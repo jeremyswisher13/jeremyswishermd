@@ -9,8 +9,10 @@ if (start < 0 || end <= start) {
     throw new Error('Could not locate the exercise-search helpers in script.js');
 }
 
-export const { createProgramSearchEntry, getProgramSearchTokens, programSearchEntryMatches } = runInNewContext(
-    source.slice(start, end) + '\n({ createProgramSearchEntry, getProgramSearchTokens, programSearchEntryMatches })',
+export const {
+    createProgramSearchEntry, createProgramSearchCard, getProgramSearchTokens, programSearchEntryMatches, programSearchRank
+} = runInNewContext(
+    source.slice(start, end) + '\n({ createProgramSearchEntry, createProgramSearchCard, getProgramSearchTokens, programSearchEntryMatches, programSearchRank })',
     {},
     { filename: 'script.js', lineOffset: source.slice(0, start).split('\n').length - 1 }
 );
