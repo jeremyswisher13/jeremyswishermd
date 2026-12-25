@@ -5,7 +5,9 @@ const programs = JSON.parse(readFileSync(new URL('../scripts/hep-programs.json',
 
 // Readers who enlarge text on a phone must still see every column and line.
 const sections = {
-  '/': ['.hero-proof'],
+  '/': ['.hero-proof', '.patient-shortcuts', '.travel-feature'],
+  '/research/': ['.research-lead', '.research-reading'],
+  '/athlete-travel/': ['.research-lead', '.trip-schedule', '.travel-copy'],
   '/locations/': ['.landing-authority'],
   '/prp-knee-osteoarthritis/': ['.landing-authority'],
   '/basketball-medicine/': ['.court-contents', '#return-to-play', '#achilles-pain', '#ankle-sprains', '#young-players', '.court-limits'],

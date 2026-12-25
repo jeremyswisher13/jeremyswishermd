@@ -1,0 +1,79 @@
+/* The reading pages share the main navigation, type and landing-page gutters. */
+.research-page main > .landing-shell {
+    max-width: 1240px;
+    padding: 0 var(--landing-gutter) clamp(48px, 7vw, 100px);
+}
+.research-page .breadcrumb { padding-inline: 0; }
+.research-page h1, .research-page h2, .research-page h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: 1.08;
+}
+.research-page h1 { font-size: clamp(2.52rem, 5.6vw, 5.7rem); line-height: 1; }
+.research-page h2 { font-size: clamp(2.05rem, 3.6vw, 3.5rem); }
+.research-page h3 { font-size: clamp(1.72rem, 2.6vw, 2.55rem); }
+.research-page main :where(p, dd, li) { line-height: 1.65; }
+.research-page main .page-update { margin-top: 24px; color: var(--color-text-light); font-size: .85rem; }
+.research-page :is(.research-reading, .research-tool, .travel-copy) a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .23em;
+}
+.research-page :is(.research-reading, .research-tool, .travel-copy) a:hover { text-decoration-thickness: 2px; }
+.research-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 6vw, 96px);
+    padding: clamp(32px, 4vw, 56px) 0 clamp(44px, 6vw, 84px);
+    border-bottom: 1px solid var(--color-border);
+}
+.research-lead img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: cover; object-position: center 48%; }
+.research-lead h1 + p { margin: 22px 0 14px; font-size: clamp(1.05rem, 1.35vw, 1.22rem); max-width: 49ch; }
+.research-lead .text-link { min-height: 44px; }
+.research-reading { padding-top: clamp(42px, 5vw, 80px); }
+.research-reading > h2 { margin-bottom: 30px; }
+.research-reading article {
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    gap: 32px;
+    padding: clamp(32px, 4vw, 54px) 0;
+}
+.research-reading .section-label { display: block; line-height: 1.9; letter-spacing: .1em; margin: 0; }
+.research-reading article div > p, .research-tool h2 + p, .travel-copy h2 + p,
+.research-tool p + p, .travel-copy p + p { margin-top: 16px; }
+.research-tool { background: #e7ecec; padding: clamp(22px, 4vw, 56px); }
+.research-tool p { max-width: 67ch; }
+.tool-credit { font-size: .86rem; color: #455768; }
+.travel-copy { margin: 0 auto; max-width: 710px; font-size: 1.07rem; }
+.travel-copy > h2, .travel-copy .research-tool { margin-top: clamp(42px, 5vw, 64px); }
+.trip-schedule { margin: 30px 0; background: var(--color-dark); color: white; padding: clamp(20px, 4vw, 44px); }
+.trip-schedule figcaption { margin-bottom: 14px; font-weight: 600; color: #b9def6; }
+.trip-schedule dl > div { display: grid; grid-template-columns: 8em 1fr; gap: 12px; border-top: 1px solid #465668; padding: 12px 0; }
+.trip-schedule dt { font-weight: 600; font-variant-numeric: tabular-nums; }
+.trip-schedule dd { margin: 0; }
+.travel-checklist { margin-top: 22px; list-style: none; padding: 0; }
+.travel-checklist li { padding: 14px 0 14px 34px; position: relative; border-top: 1px solid var(--color-border); }
+.travel-checklist li::before { content: ''; position: absolute; top: 1.15em; left: 0; width: 16px; height: 16px; border: 1.5px solid var(--color-primary-dark); }
+@media (max-width: 760px) {
+    .research-lead, .research-reading article { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .research-lead img { max-height: 350px; object-position: center 40%; }
+}
+@media (max-width: 520px) {
+    .trip-schedule dl > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+}
+@media print {
+    .research-page .navbar, .research-page .breadcrumb, .research-page .footer,
+    .research-lead img, .research-page .research-tool, .research-page .mobile-call-bar { display: none; }
+    .research-page main, .research-page main > .landing-shell, .research-lead { padding: 0; }
+    .research-page .research-lead { display: block; }
+    .research-page .travel-copy { max-width: none; font-size: 10pt; }
+    .research-page .travel-copy > h2 { margin-top: 16pt; font-size: 17pt; break-after: avoid; }
+    .research-page h1 { font-size: 24pt; }
+    .research-page .trip-schedule, .research-page .trip-schedule figcaption { background: white; color: black; padding: 0; margin: 10pt 0; }
+    .research-page .trip-schedule dl > div { padding-block: 4pt; }
+    .trip-schedule, .travel-checklist, .research-reading article { break-inside: avoid; }
+}

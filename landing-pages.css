@@ -2903,7 +2903,7 @@
 .hep-hub-page .hep-library-actions {
     display: flex;
     flex-wrap: wrap;
-    margin-top: 18px;
+    margin-top: 8px;
 }
 
 .hep-hub-page .hep-library-actions .text-link {
@@ -3112,7 +3112,7 @@
 .hep-hub-page .hep-filter-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
+    gap: 8px;
 }
 
 .hep-hub-page .hep-filter-list input {
@@ -3134,14 +3134,15 @@
     align-items: center;
     justify-content: space-between;
     min-height: 44px;
-    padding: 10px 14px;
+    padding: 9px 13px;
     border: 1px solid var(--color-border);
-    border-radius: 3px;
+    border-radius: 999px;
     background: rgba(255, 255, 255, 0.2);
     color: var(--color-primary-dark);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
     line-height: 1.2;
+    overflow-wrap: anywhere;
     cursor: pointer;
     transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
@@ -3177,9 +3178,30 @@
     outline-offset: 3px;
 }
 
+.hep-hub-page .hep-filter-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    margin-top: 12px;
+}
+
+.hep-hub-page .hep-filter-summary button {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary-dark);
+    font: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
 .hep-hub-page .hep-filter-status {
     min-height: 1.3em;
-    margin: 12px 0 0;
+    margin: 0;
     color: var(--color-text-light);
     font-size: 0.76rem;
     line-height: 1.5;
@@ -3208,12 +3230,8 @@
 
 .hep-hub-page .hep-empty-state p {
     max-width: 650px;
-    margin: 0 auto 20px;
+    margin: 0 auto;
     color: var(--color-text-light);
-}
-
-.hep-hub-page .hep-empty-state .btn {
-    min-width: 172px;
 }
 
 .hep-hub-page #programs > .note-panel {
@@ -3687,16 +3705,11 @@
         font-size: clamp(2.35rem, 11.5vw, 2.85rem);
     }
 
-    .hep-hub-page .hep-filter-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
-
     .hep-hub-page .hep-filter-list label {
-        width: 100%;
-        padding: 10px 12px;
-        font-size: 0.75rem;
+        /* Two columns with the 8px gap, or one when text is enlarged. */
+        flex: 1 1 max(6rem, 50% - 4px);
+        gap: 4px;
+        padding-inline: 10px;
     }
 
     .hep-hub-page .program-card-grid {
@@ -4293,8 +4306,8 @@
     .hep-page .print-progress-tracker {
         break-inside: avoid;
         page-break-inside: avoid;
-        margin-top: 5mm;
-        padding-top: 4mm;
+        margin-top: 2.5mm;
+        padding-top: 2.5mm;
         border-top: 2px solid #0f1923;
     }
 
@@ -4318,25 +4331,13 @@
 
     .hep-page .print-progress-tracker th,
     .hep-page .print-progress-tracker td {
-        height: 6.25mm;
-        padding: 1mm 2mm;
+        padding: 0.5mm 2mm;
         border: 1px solid #888888;
         text-align: center;
     }
 
-    .hep-program-gluteal-tendinopathy-exercises .print-progress-tracker {
-        margin-top: 2.5mm;
-        padding-top: 1.5mm;
-    }
-
-    .hep-program-gluteal-tendinopathy-exercises .print-progress-tracker > p {
-        margin-bottom: 1.5mm;
-    }
-
-    .hep-program-gluteal-tendinopathy-exercises .print-progress-tracker th,
-    .hep-program-gluteal-tendinopathy-exercises .print-progress-tracker td {
-        height: 5mm;
-        padding: 0.5mm 2mm;
+    .hep-page .print-progress-tracker td {
+        height: 7mm;
     }
 
     .hep-page .print-progress-tracker col.tracker-week {
@@ -4364,11 +4365,12 @@
         height: 4mm;
         margin: 0 0.2mm;
         border: 1px solid #888888;
-        font-size: 5.5pt;
+        font-size: 7pt;
         line-height: 1;
+        vertical-align: middle;
     }
 
-    .hep-page .print-progress-tracker th:last-child,
+    .hep-page .print-progress-tracker thead tr:first-child th:last-child,
     .hep-page .print-progress-tracker td:last-child {
         text-align: left;
     }
@@ -4377,6 +4379,7 @@
         width: 3.5mm;
         height: 3.5mm;
         margin: 0;
+        vertical-align: middle;
     }
 
     .hep-page .print-program-footer {
@@ -4390,15 +4393,6 @@
     .hep-page .print-program-footer p {
         margin: 0 0 0.55mm;
         overflow-wrap: anywhere;
-    }
-
-    .hep-program-gluteal-tendinopathy-exercises .print-program-footer {
-        font-size: 6.9pt;
-        line-height: 1.16;
-    }
-
-    .hep-program-gluteal-tendinopathy-exercises .print-program-footer p {
-        margin-bottom: 0.2mm;
     }
 
     .hep-program-tibialis-posterior-tendinopathy-exercises #progress {
@@ -4892,9 +4886,7 @@
     }
 }
 
-/* Exercise library: a compact, scannable list on screen. Each program is one
-   row (stage label, name, one-line purpose) instead of a tall card, and the
-   body-area filters sit in a single scrolling row. Print keeps the directory. */
+/* Exercise library: a compact list on screen. Print keeps the directory. */
 @media screen {
     .hep-hub-page .hep-filter-controls {
         margin-top: 22px;
@@ -4902,22 +4894,6 @@
 
     .hep-hub-page .hep-filter-label {
         margin: 20px 0 8px;
-    }
-
-    .hep-hub-page .hep-filter-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .hep-hub-page .hep-filter-list label {
-        flex: none;
-        width: auto;
-        min-height: 44px;
-        padding: 9px 13px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-        white-space: nowrap;
     }
 
     .hep-hub-page .hep-athlete-toggle {
@@ -4999,31 +4975,6 @@
     .hep-hub-page .program-card-arrow {
         grid-area: arrow;
         position: static;
-    }
-
-    .hep-hub-page .hep-library-actions {
-        margin-top: 22px;
-    }
-}
-
-/* On phones the body-area filters scroll sideways in one row. */
-@media screen and (max-width: 759px) {
-    .hep-hub-page .hep-filter-list {
-        position: relative;
-        flex-wrap: nowrap;
-        margin: 0 calc(-1 * var(--landing-gutter, 22px)) 0 -6px;
-        padding: 6px var(--landing-gutter, 22px) 6px 6px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .hep-hub-page .hep-filter-list::-webkit-scrollbar {
-        display: none;
-    }
-
-    .hep-hub-page .hep-filter-list label {
-        scroll-margin-inline: 6px;
     }
 }
 

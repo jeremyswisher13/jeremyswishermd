@@ -20,6 +20,8 @@ if (!Array.isArray(programs) || programs.length !== 28
 const thresholds = { performance: 0.8, accessibility: 0.95, 'best-practices': 0.9, seo: 0.9 };
 const routes = [
   { name: 'homepage', path: '/', thresholds },
+  { name: 'research', path: '/research/', thresholds },
+  { name: 'athlete-travel', path: '/athlete-travel/', thresholds },
   { name: 'prp-guide', path: '/prp-knee-osteoarthritis/', thresholds },
   { name: 'a2m-guide', path: '/a2m-knee-osteoarthritis/', thresholds },
   { name: 'exercise-library', path: '/home-exercise-programs/', thresholds },

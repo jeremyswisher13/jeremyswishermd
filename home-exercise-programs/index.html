@@ -32,9 +32,9 @@
     <meta name="twitter:image" content="https://jeremyswishermd.com/images/jeremy-swisher-social-preview-v2.jpg">
     <meta name="twitter:image:alt" content="Jeremy Swisher, MD, courtside while providing sports medicine coverage">
 
-    <link rel="stylesheet" href="../styles.css?v=20261222-zoom1">
+    <link rel="stylesheet" href="../styles.css?v=20261225-home1">
     <noscript><link rel="stylesheet" href="../navigation-nojs.css?v=20261007-audit1"></noscript>
-    <link rel="stylesheet" href="../landing-pages.css?v=20261222-small1">
+    <link rel="stylesheet" href="../landing-pages.css?v=20261225-library1">
 
     <script type="application/ld+json">
     {
@@ -48,7 +48,7 @@
           "description": "Printable, evidence-informed home exercise programs for common sports medicine conditions.",
           "inLanguage": "en-US",
           "datePublished": "2026-07-17",
-          "dateModified": "2026-12-23",
+          "dateModified": "2026-12-25",
           "lastReviewed": "2026-08-28",
           "author": { "@id": "https://jeremyswishermd.com/#jeremy-swisher" },
           "mainEntity": { "@id": "https://jeremyswishermd.com/home-exercise-programs/#programs" },
@@ -147,7 +147,7 @@
                             <a href="#programs" class="btn btn-primary">Find a program</a>
                             <a href="../locations/#scheduling" class="btn btn-outline">Request an evaluation</a>
                         </div>
-                        <p class="page-update">Library updated December 23, 2026</p>
+                        <p class="page-update">Last clinical review August 28, 2026. Library updated December 25, 2026.</p>
                     </div>
                     <aside class="landing-authority" aria-label="What every program includes">
                         <h2 class="authority-title">What’s in each plan</h2>
@@ -185,12 +185,15 @@
                     <section class="content-section" id="programs">
                         <h2>Choose by diagnosis</h2>
                         <p>Look for the condition your clinician identified. If you’re unsure which plan fits, <a href="../locations/#scheduling">ask for an evaluation</a>.</p>
+                        <div class="hep-library-actions no-print">
+                            <a href="../share-program/" class="text-link">Share a program by link or QR code <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+                        </div>
                         <fieldset class="hep-filter-controls" data-program-filter hidden>
                             <legend class="sr-only">Find a program</legend>
                             <div class="hep-search-field" role="search">
                                 <label for="hep-program-search">Search by condition, symptom, or common name</label>
                                 <div class="hep-search-input-wrap">
-                                    <input type="search" id="hep-program-search" data-program-search autocapitalize="none" spellcheck="false" maxlength="80" enterkeyhint="search" placeholder="Try frozen shoulder or tennis elbow" aria-describedby="hep-search-help" aria-controls="program-grid">
+                                    <input type="search" id="hep-program-search" data-program-search autocapitalize="none" spellcheck="false" maxlength="80" enterkeyhint="search" placeholder="Try knee pain or tennis elbow" aria-describedby="hep-search-help" aria-controls="program-grid">
                                     <button type="button" class="hep-search-clear" data-program-search-clear aria-label="Clear exercise program search" hidden>Clear</button>
                                 </div>
                                 <p id="hep-search-help" class="hep-search-help">Your search stays on this page. Search terms are never recorded.</p>
@@ -224,7 +227,10 @@
                                     <span><strong>Only athlete and return-to-sport programs (8)</strong><small>Some plans start with early rehab. Others build on a foundation program. Check the starting criteria with your clinician.</small></span>
                                 </label>
                             </div>
-                            <p class="hep-filter-status" data-program-filter-status role="status" aria-live="polite" aria-atomic="true">Showing all 28 programs.</p>
+                            <div class="hep-filter-summary">
+                                <p class="hep-filter-status" data-program-filter-status role="status" aria-live="polite" aria-atomic="true">Showing all 28 programs.</p>
+                                <button type="button" data-program-reset aria-controls="program-grid" hidden>Show all 28 programs</button>
+                            </div>
                         </fieldset>
                         <div class="note-panel no-print" id="athlete-programs" data-athlete-fallback>
                             <h3>Athlete and return-to-sport programs</h3>
@@ -473,10 +479,6 @@
                         <div class="hep-empty-state no-print" data-program-empty hidden>
                             <h3>No matching program</h3>
                             <p>Try the diagnosis your clinician gave you, or clear the filters to browse all plans. If you’re unsure what’s causing the pain, <a href="../locations/#scheduling">request an evaluation</a>.</p>
-                            <button type="button" class="btn btn-outline" data-program-reset>Show all programs</button>
-                        </div>
-                        <div class="hep-library-actions">
-                            <a href="../share-program/" class="text-link" title="Copy a program link or print a QR card">Share a program <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
                         </div>
                         <div class="note-panel"><span class="material-symbols-outlined" aria-hidden="true" data-icon="info"></span><div><h3>The videos are optional and diagnosis-specific</h3><p>When a matching E3 Rehab companion is available, use it for education and visual technique, not as a second program. The written exercise dose, symptom rules, and progression on Dr. Swisher's page remain the plan. A generic video is not substituted when no close match exists.</p></div></div>
                     </section>
@@ -536,7 +538,7 @@
                             <div class="topic-card"><h3>Practical starting point</h3><p>The exact movement, sets, repetitions, hold time, and first progression used on these pages.</p></div>
                             <div class="topic-card"><h3>Requires individual care</h3><p>Diagnostic uncertainty, major trauma, postoperative status, medical complexity, or failure to improve.</p></div>
                         </div>
-                        <p>Every condition page links directly to relevant guidelines, systematic reviews, and clinical trials.</p>
+                        <p>Each plan links to the evidence behind it. Sources vary by condition and may include guidelines, systematic reviews, and clinical trials.</p>
                     </section>
 
                     <section class="content-section" aria-labelledby="hub-faq-title">
@@ -577,7 +579,8 @@
         </section>
     </main>
 
-    <footer class="footer"><div class="landing-shell"><div class="footer-content"><div class="footer-brand"><span class="footer-name">Jeremy Swisher, MD</span><span class="footer-title">UCLA Sports Medicine</span></div><nav class="landing-footer-nav" aria-label="Care pages"><a href="../">Home</a><a href="../tendon-pain/">Tendon Pain</a><a href="../knee-hip-shoulder-pain/">Joint Pain</a><a href="../sports-injuries/">Sports Injuries</a><a href="../osteoarthritis-care/">Osteoarthritis</a><a href="../home-exercise-programs/" aria-current="page">Exercise Programs</a><a href="../orthobiologics/">PRP &amp; Orthobiologics</a><a href="../prp-knee-osteoarthritis/">PRP for Knee OA</a><a href="../hyaluronic-acid-knee-osteoarthritis/">Hyaluronic Acid</a><a href="../msk-ultrasound-guided-procedures/">MSK Ultrasound</a><a href="../locations/">Locations</a></nav><p class="footer-copy">&copy; 2026 Jeremy Swisher, MD.</p></div><p class="footer-professional-disclosure"><strong>This is the independent professional website of Jeremy Swisher, MD.</strong> References to UCLA Health describe his current employment and clinical practice. This is not an official UCLA Health website. The views and educational content are his own and do not necessarily represent UCLA Health or the University of California. UCLA Health manages appointments, medical records, billing, and clinical communication.</p><p class="footer-privacy-link"><a href="../privacy/">Privacy and analytics</a></p><p class="footer-disclaimer">For general educational information only; not individualized medical advice. If you have a medical emergency, call 911.</p></div></footer>
-    <script src="../script.js?v=20261222-callbar1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
+    <footer class="footer"><div class="landing-shell"><div class="footer-content"><div class="footer-brand"><span class="footer-name">Jeremy Swisher, MD</span><span class="footer-title">UCLA Sports Medicine</span></div><nav class="landing-footer-nav" aria-label="Care pages"><a href="../">Home</a><a href="../tendon-pain/">Tendon Pain</a><a href="../knee-hip-shoulder-pain/">Joint Pain</a><a href="../sports-injuries/">Sports Injuries</a><a href="../osteoarthritis-care/">Osteoarthritis</a><a href="../home-exercise-programs/" aria-current="page">Exercise Programs</a><a href="../orthobiologics/">PRP &amp; Orthobiologics</a><a href="../prp-knee-osteoarthritis/">PRP for Knee OA</a><a href="../hyaluronic-acid-knee-osteoarthritis/">Hyaluronic Acid</a><a href="../msk-ultrasound-guided-procedures/">MSK Ultrasound</a><a href="../locations/">Locations</a></nav><p class="footer-copy">&copy; 2026 Jeremy Swisher, MD.</p></div><nav class="footer-projects" aria-label="Research and independent projects"><a href="../research/">Research &amp; innovation</a><a href="https://herolabsportsmedicine.com/" rel="noreferrer">HERO Lab</a><a href="https://herolabsportsmedicine.com/app/" rel="noreferrer">HERO app</a></nav>
+            <p class="footer-professional-disclosure"><strong>This is the independent professional website of Jeremy Swisher, MD.</strong> References to UCLA Health describe his current employment and clinical practice. This is not an official UCLA Health website. The views and educational content are his own and do not necessarily represent UCLA Health or the University of California. UCLA Health manages appointments, medical records, billing, and clinical communication.</p><p class="footer-privacy-link"><a href="../privacy/">Privacy and analytics</a></p><p class="footer-disclaimer">For general educational information only; not individualized medical advice. If you have a medical emergency, call 911.</p></div></footer>
+    <script src="../script.js?v=20261225-navigation1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
 </body>
 </html>
