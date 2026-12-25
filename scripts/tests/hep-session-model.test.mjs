@@ -43,6 +43,36 @@ test('simultaneous response edits converge and merged history retains only the n
   assert.ok(!merged.some(record => record.id === 'old-0'));
 });
 
+test('a pending response never copies the older note or exercise decisions over the saved entry', () => {
+  const stored = { ...validRecord, notes: 'Evening walk', goal: 'Walk to the park', completed: 5, skipped: 0, updatedAt: 20 };
+  for (const updatedAt of [10, 30]) {
+    const response = { ...validRecord, response: 'baseline', updatedAt };
+    const [merged] = mergeProgressRecords([response], [stored], new Set([response.id]));
+    assert.equal(merged.notes, stored.notes);
+    assert.equal(merged.goal, stored.goal);
+    assert.equal(merged.completed, 5);
+    assert.equal(merged.response, 'baseline');
+    assert.equal(merged.entryUpdatedAt, 20);
+    assert.equal(merged.responseUpdatedAt, Math.max(updatedAt, 21));
+  }
+});
+
+test('overlapping response and entry writes converge after storage events in either direction', () => {
+  const entry = { ...validRecord, notes: 'Revised note', updatedAt: 20, entryUpdatedAt: 20, responseUpdatedAt: 1 };
+  for (const updatedAt of [10, 20, 30]) {
+    const response = { ...validRecord, response: 'baseline', updatedAt, entryUpdatedAt: 1, responseUpdatedAt: updatedAt };
+    const [merged] = mergeProgressRecords([response], [entry]);
+    assert.deepEqual(merged, {
+      ...entry, response: 'baseline', updatedAt: Math.max(20, updatedAt), responseUpdatedAt: updatedAt,
+    });
+    assert.deepEqual(mergeProgressRecords([entry], [response]), [merged]);
+    const roundTrip = validateProgressStore(makeStore([merged]), slug, exerciseCount);
+    assert.deepEqual(roundTrip.records, [merged]);
+    assert.deepEqual(mergeProgressRecords([entry], roundTrip.records), [merged]);
+    assert.deepEqual(mergeProgressRecords([response], roundTrip.records), [merged]);
+  }
+});
+
 test('program validation preserves the published clinical prescription and rejects incomplete or unsupported programs', () => {
   const validated = validateProgramData(validProgram);
   assert.deepEqual(validated.exercises, program.exercises);

@@ -1987,7 +1987,7 @@
       "id": "5D86b45yJzU",
       "title": "Plantar Fasciitis (Education | Myths | Stretching & Strengthening Exercises)",
       "description": "The embedded chapter reviews activity modification, symptom monitoring, footwear, plantar-fascia stretching, and progressive strength options.",
-      "caution": "Use a manageable stretch-led or strength-led plan rather than assuming every exercise is required. The video says you get to decide what tolerable pain means during exercise. On this page, about 0 to 3 out of 10 is the target, and 4 to 5 means reduce the dose. Heavy heel raises are not uniquely proven to be superior. Remove the rolled towel, reduce range, or use seated or bilateral loading if the toe position aggravates the fascia, great toe, or Achilles tendon.",
+      "caution": "Start with daily stretches and one strength exercise every other day. You don't need to do every exercise in the video. The video says you get to decide what tolerable pain means during exercise. On this page, about 0 to 3 out of 10 is the target, and 4 to 5 means reduce the dose. Heavy heel raises are not uniquely proven to be superior. Remove the rolled towel, reduce range, or use seated or bilateral loading if the toe position aggravates the fascia, great toe, or Achilles tendon.",
       "startSeconds": 203,
       "endSeconds": 669
     },
@@ -1997,15 +1997,15 @@
     "h1": "Plantar Fasciitis and Plantar Heel Pain Exercises",
     "summary": "Daily stretching and progressive foot-and-ankle strengthening are reasonable parts of care for plantar fasciopathy, a common cause of plantar heel pain. This plan emphasizes a manageable sustained trial, gradual loading, and first-step pain the next morning rather than one supposedly perfect exercise.",
     "programLevel": "Starter program",
-    "authorityTitle": "Stretch or strengthen. Stay consistent.",
+    "authorityTitle": "Stretch and strengthen. Stay consistent.",
     "authorityItems": [
       { "icon": "wb_sunny", "text": "First-step pain helps monitor the previous day's load" },
-      { "icon": "fitness_center", "text": "Progressive foot and calf loading every other day" },
+      { "icon": "fitness_center", "text": "Start with one strength exercise every other day" },
       { "icon": "schedule", "text": "Expect gradual improvement over weeks to months" }
     ],
     "proof": [
       { "strong": "5 movements", "span": "plantar fascia, calf, and foot capacity" },
-      { "strong": "Daily stretch", "span": "or strength every other day" },
+      { "strong": "Daily stretches", "span": "plus one strength exercise every other day to start" },
       { "strong": "8 to 12 weeks", "span": "to judge an adherent exercise trial" }
     ],
     "fitIntro": "This program is intended for adults who have already been evaluated and told plantar fasciopathy, commonly called plantar fasciitis, is the likely cause of their plantar heel pain. It is not a self-diagnosis tool and does not cover a suspected rupture, fracture, nerve disorder, infection, inflammatory condition, or postoperative recovery.",
@@ -2014,7 +2014,7 @@
     "redFlags": "Call 911 for chest pain, trouble breathing, coughing blood, or fainting. Seek emergency care now for a cold, pale, blue, or newly numb foot. Seek same-day urgent assessment for a new hot, red, or markedly swollen foot, with or without fever or systemic illness; an open wound or suspected infection, especially with diabetes; a sudden tearing sensation or pop with bruising, weakness, or a change in arch shape; inability to bear weight after trauma; rapidly worsening neurologic symptoms; or new one-sided calf swelling.",
     "programHeading": "Use a simple stretch and strength plan you can sustain.",
     "programIntro": "Begin with the plantar-fascia stretch and one calf-stretch angle daily plus one strength exercise every other day. Add another movement only when adherence and the next-morning response remain stable. More exercises are not necessarily better.",
-    "frequency": "Stretch daily; strength every other day; continue for at least 12 weeks",
+    "frequency": "Start with daily stretches and one strength exercise every other day. Continue for at least 12 weeks.",
     "equipment": "Stable chair or counter, wall, optional rolled towel and backpack",
     "checkpoint": "Review the trend at 4 to 6 weeks and the full trial at 8 to 12 weeks",
     "goal": "Less first-step pain and greater tolerance for standing, walking, running, and sport",
@@ -2023,7 +2023,7 @@
       "Straight-knee calf stretch": "Choose one calf angle",
       "Bent-knee calf stretch": "Choose one calf angle",
       "Slow supported heel raise": "Start with one strength option every other day",
-      "Seated short-foot or arch set": "Start with one strength option every other day"
+      "Seated short-foot or arch set": "Start with one strength option every other day. Daily arch sets are optional later if first-step pain stays the same or improves."
     },
     "exercises": [
       {
@@ -2061,7 +2061,7 @@
       {
         "name": "Seated short-foot or arch set",
         "dose": "2 sets of 8 repetitions with a 5-second hold",
-        "frequency": "Daily or every other day",
+        "frequency": "Start every other day. Daily arch sets are optional later if first-step pain stays the same or improves.",
         "how": "Sit with the foot flat and keep the heel and the bases of the big and little toes on the floor. Gently draw the forefoot toward the heel to shorten the foot and lift the arch slightly. Keep the toes relaxed rather than curling or gripping the floor.",
         "easier": "Use 1 set of 8 while seated with light effort.",
         "harder": "Progress to 2 sets of 10 while standing, then to controlled single-leg work. Keep the toes relaxed and choose a level that does not worsen first-step pain the next morning."
@@ -2291,7 +2291,7 @@
         "span": "strength, running, impact, and cutting"
       },
       {
-        "strong": "48 hours",
+        "strong": "At least 48 hours",
         "span": "between early impact or running sessions"
       },
       {
@@ -2305,7 +2305,7 @@
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for a newly locked knee, inability to bear weight after trauma, a new or rapidly worsening hot, red, or markedly swollen joint with or without fever, or new unexplained one-sided calf swelling.",
     "programHeading": "Earn each layer of speed.",
     "programIntro": "Strength work comes before unrestricted sport, and low-volume landing work comes before cutting. Finish each strength set while you could still do two to four more controlled repetitions. Rest about 90 seconds to three minutes between demanding strength sets and change only one variable at a time. Perform impact work before heavy strength when both occur in one session. Later running, jumping, and cutting exposures are staged or consolidated, not automatically added together. As sport demand rises, later drills replace part of the earlier drill volume. The exact doses and late-stage sequence are a conservative clinician-guided framework extrapolated from meniscus consensus and general lower-extremity return-to-sport principles. They are not a validated nonoperative meniscus protocol or proof that a particular tear is safe for impact.",
-    "frequency": "Strength 2 to 3 nonconsecutive days per week; staged running or impact usually 2 days per week with at least 48 hours between early sessions",
+    "frequency": "Strength on 2 to 3 nonconsecutive days a week. Running or impact work usually starts at 2 days a week, at least 48 hours apart.",
     "equipment": "Gym access is helpful; leg-extension resistance, dumbbells, slider or hamstring-curl machine, cones, and a safe running area",
     "checkpoint": "Review symptoms and objective strength, hop, and sport-specific function every 2 to 4 weeks",
     "goal": "Progress from foundational strength to full-speed, sport-specific training without reactive swelling or loss of motion",
@@ -2342,7 +2342,7 @@
       {
         "name": "Straight-line run progression",
         "dose": "Begin with 6 rounds of 1 minute easy running and 2 minutes walking",
-        "frequency": "Every other day, usually 2 to 3 days per week",
+        "frequency": "Run 2 to 3 days a week, usually 2 at first. Leave at least 48 hours between runs.",
         "how": "Begin only with full extension, no more than trace swelling, a normal gait, 30 minutes of brisk walking and controlled single-leg step-downs without a next-day flare, and clinician-assessed strength adequate for running. An acute tear needs explicit confirmation that impact is appropriate. Use a level, predictable surface and an easy conversational pace. Repeat a level until the knee is unchanged later that day and the following morning. Progress to 6 rounds of 2 minutes running and 1 minute walking, then 5 rounds of 4 minutes running and 1 minute walking.",
         "easier": "Use brisk walking, cycling, or shorter run intervals until 30 minutes of brisk walking is well tolerated.",
         "harder": "Build to 20 to 30 minutes of continuous easy running before adding hills or speed. Increase duration, speed, or terrain, but only one at a time."
@@ -3421,20 +3421,20 @@
     "redFlags": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Seek same-day urgent assessment for new one-sided calf warmth or swelling, a sudden pop, new bruising, a palpable gap, substantial acute swelling, or inability to push off or perform a heel raise.",
     "programHeading": "Separate strength, spring, running, and court load.",
     "programIntro": "Begin only while walking pain is minimal, morning symptoms are stable from week to week, repeated straight-knee and bent-knee single-leg heel raises are controlled, and basic two-leg pogo work is tolerated without a next-morning flare. Maintain heavy straight-knee and bent-knee loading while faster work is added. Classify sport sessions as light, medium, or high tendon load and allow more recovery after the harder sessions. These are exercise categories, not separate sessions to stack. Combine or substitute fast calf work, plyometrics, running, and court work within a planned week, and count running, court work, and jumping as tendon-loading sessions. Do not increase external load, running, jump contacts, and court minutes in the same step.",
-    "frequency": "Heavy loading at least 3 days weekly; plyometrics and high-load sport 1 to 2 days weekly initially",
+    "frequency": "Start with heavy raises at least 3 days a week. In Stage 5, do them 2 to 3 days a week between games. Start plyometrics and high-load sport at 1 to 2 days a week.",
     "equipment": "External weight, stable step or calf machine, floor markers, and court or running space",
     "checkpoint": "Review weekly morning symptoms, heel-raise quality, and sport exposure",
     "goal": "Restore running speed, braking, repeated jumping, and full basketball practice",
     "sessionHints": {
       "Plyometric ladder": "Impact progression",
       "Return-to-running intervals": "Graded running",
-      "Basketball return-to-court exposure": "Return to court"
+      "Basketball return-to-court exposure": "Runners can skip court drills"
     },
     "exercises": [
       {
         "name": "Heavy straight-knee calf raise",
         "dose": "3 to 4 sets of 6 to 10 repetitions",
-        "frequency": "At least 3 days per week",
+        "frequency": "At least 3 days a week to start. In Stage 5, 2 to 3 days a week between games.",
         "how": "Use a stable surface with support within reach, and use one leg and secure external load when controlled. Keep the knee straight, rise through a consistent height, pause briefly, and lower over two to three seconds. Choose a load that makes the final two repetitions challenging while heel height and control remain consistent, usually with about one to three repetitions still possible.",
         "easier": "Use both legs, more hand support, or less external load.",
         "harder": "Add load while preserving heel height and control across the final repetitions. Do not increase the next exposure if morning symptoms or the delayed 24- to 72-hour response worsen."
@@ -3442,7 +3442,7 @@
       {
         "name": "Heavy bent-knee or seated soleus raise",
         "dose": "3 to 4 sets of 6 to 10 repetitions",
-        "frequency": "At least 3 days per week",
+        "frequency": "At least 3 days a week to start. In Stage 5, 2 to 3 days a week between games.",
         "how": "Use a seated machine, securely weighted knee, or supported bent-knee standing variation. Keep the knee bent and lift the heel through the largest controlled range, then lower with control. Choose a load that makes the final two repetitions challenging while heel height and control remain consistent, usually with about one to three repetitions still possible.",
         "easier": "Use both legs or reduce the external load.",
         "harder": "Progress load independently from the straight-knee raise while maintaining heel height. Do not increase the next exposure if morning symptoms or the delayed 24- to 72-hour response worsen."
@@ -3484,9 +3484,9 @@
     "green": "Activity pain remains tolerable, heel height and mechanics stay controlled, and next-morning pain, stiffness, and function remain at the usual baseline. After a demanding session, also check the delayed 24- to 72-hour response. Increase the next exposure only when symptoms and function are at the usual baseline and are not worsening from week to week.",
     "yellow": "Morning pain or stiffness increases, the delayed 24- to 72-hour response worsens, heel-rise height or rebound quality falls, or running plus strength creates a cumulative flare. Do not increase the next exposure. Allow recovery and repeat or reduce the previous dose; reduce total contacts, external load, running, or court exposure rather than changing everything at once. Progress only once symptoms and function have returned to the usual baseline.",
     "red": "Call 911 for chest pain, trouble breathing, fainting, or another medical emergency. Stop and seek same-day urgent assessment for a sudden pop or the feeling of being kicked at the back of the ankle, new bruising, a gap in the tendon, loss of push-off, a new inability to do a single-leg heel raise on the painful side, substantial acute swelling, or new one-sided calf warmth or swelling. Being able to walk or point your foot does not rule out a rupture.",
-    "progressIntro": "Move up when your Achilles feels usual the next morning and for the next two to three days. If it doesn't, repeat the stage or drop back one. Stages can overlap, and finishing them does not clear you to play. Runners can follow the calf work and running intervals and skip the court drills.",
+    "progressIntro": "Move up when your Achilles feels usual the next morning and for the next two to three days. If it doesn't, repeat the stage or drop back one. Stages can overlap, and finishing them does not clear you to play.",
     "progression": [
-      { "title": "Stage 1: shooting and ball handling", "text": "Shoot, handle the ball, and do easy footwork for 15 to 25 minutes, once or twice a week. Skip full-speed moves and repeated jumps.", "calfWork": "Slow, heavy raises at least 3 days a week." },
+      { "title": "Stage 1: shooting and ball handling", "text": "Runners can skip court drills and follow the calf work and running intervals. For basketball, shoot, handle the ball, and do easy footwork for 15 to 25 minutes, once or twice a week. Skip full-speed moves and repeated jumps.", "calfWork": "Slow, heavy raises at least 3 days a week." },
       { "title": "Stage 2: running, starting, and stopping", "text": "Add easy jogging, half-speed defensive slides, planned speed-ups and slow-downs, and easy layups.", "calfWork": "Add weight to the slow raises. Start fast calf raises twice a week. Do run-walk intervals on a separate day from court work." },
       { "title": "Stage 3: jumping and planned cuts", "text": "Add planned cuts, closeouts, repeated jumps, and short sprints. Then try noncontact drills and a short, limited scrimmage.", "calfWork": "Keep the heavy raises. Add the plyometric ladder once or twice a week." },
       { "title": "Stage 4: practice with defenders", "text": "React to a defender, then add contact. Go from part of practice to all of it.", "calfWork": "Keep the heavy raises. Do fewer hops as practice brings more jumping." },

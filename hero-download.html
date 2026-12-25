@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Open HERO on the App Store</title>
+    <noscript><meta http-equiv="refresh" content="0;url=https://apps.apple.com/us/app/hero-recovery-performance/id6826496101"></noscript>
+    <style>
+        body { margin: 0; background: #f5f1e9; color: #172537; font: 1rem/1.6 system-ui, sans-serif; }
+        main { max-width: 28rem; margin: 14vh auto; padding: 1.5rem; text-align: center; }
+        h1 { font: 500 2rem/1.15 Georgia, serif; text-wrap: balance; }
+        a { display: inline-block; padding: .8rem 1.2rem; background: #315d88; color: white; border-radius: .2rem; }
+    </style>
+    <script defer src="script.js?v=20261225-hero1"></script>
+</head>
+<body>
+    <main>
+        <h1>HERO Recovery &amp; Performance</h1>
+        <p>If the App Store does not open automatically, use the link below.</p>
+        <a id="hero-store-redirect" href="https://apps.apple.com/us/app/hero-recovery-performance/id6826496101" rel="noreferrer">Open HERO on the App Store</a>
+    </main>
+    <script>
+        // This works even if the shared script or the analytics service fails.
+        (() => {
+            const destination = document.getElementById('hero-store-redirect').href;
+            let started = false;
+            window.forwardHeroToStore = () => {
+                if (started) return;
+                started = true;
+                window.location.replace(destination);
+            };
+            if (['jeremyswishermd.com', 'www.jeremyswishermd.com'].includes(window.location.hostname)) {
+                window.setTimeout(window.forwardHeroToStore, 1400);
+            }
+        })();
+    </script>
+</body>
+</html>

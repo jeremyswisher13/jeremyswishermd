@@ -323,7 +323,11 @@ for (const route of routes) {
       const response = await page.goto(route.path, { waitUntil: 'load' });
       expect(response?.status()).toBe(route.status);
       await expect(page.locator('main')).toBeVisible();
-      await expect(page.locator('html')).toHaveClass(/\bnav-ready\b/);
+      if (route.path === '/hero-download.html') {
+        await expect(page.locator('#hero-store-redirect')).toBeVisible();
+      } else {
+        await expect(page.locator('html')).toHaveClass(/\bnav-ready\b/);
+      }
       await settle(page);
       const reports = [];
       const capture = async (state, { scopeSelector = 'body', fullPage = true, sectionSelector, guidedExercise } = {}) => {

@@ -8,7 +8,7 @@ const repositoryRoot = resolve(dirname(scriptPath), '..');
 // Everything outside this public allowlist stays out of GitHub Pages, including
 // tests, authoring scripts, dependencies, reports, and repository metadata.
 const fixedPublicFiles = [
-  'index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml',
+  'index.html', '404.html', 'hero-download.html', 'CNAME', 'robots.txt', 'sitemap.xml',
   'styles.css', 'landing-pages.css', 'navigation-nojs.css', 'script.js',
   'research.css', 'court-medicine-home.css', 'court-medicine.css', 'patellar-guide.css', 'joint-navigation.css',
   'hep-session.css', 'hep-session.js', 'hep-workout.js',

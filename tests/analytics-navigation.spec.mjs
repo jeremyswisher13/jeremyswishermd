@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://jeremyswishermd.com';
+const heroStore = 'https://apps.apple.com/us/app/hero-recovery-performance/id6826496101';
 test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
 const contentTypes = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript',
@@ -20,6 +21,9 @@ async function useOfflineProduction(context, { mode = 'no-callback', privacy = n
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     requests.push(url.href);
+    if (url.href === heroStore) {
+      return route.fulfill({ contentType: 'text/html', body: '<title>Offline store</title>' });
+    }
     if (url.origin !== origin) return route.abort();
     const pathname = decodeURIComponent(url.pathname);
     const file = resolve(root, '.' + pathname, ...(pathname.endsWith('/') ? ['index.html'] : []));
@@ -126,3 +130,54 @@ test('measurement leaves phone, new-tab, and modified clicks to the browser', as
   await expect.poll(() => events.filter(event => event.name !== 'page_view').length).toBe(5);
   expect(events.filter(event => event.name !== 'page_view').every(event => !event.hasCallback)).toBe(true);
 });
+
+test('HERO links measure the five public placements once without capturing URL details', async ({ context, page }) => {
+  const { events, requests } = await useOfflineProduction(context, { mode: 'callback' });
+  for (const path of ['/', '/research/', '/athlete-travel/', '/basketball-medicine/', '/pickleball-medicine/']) {
+    events.length = 0;
+    requests.length = 0;
+    await page.goto(origin + path + '?q=PRIVATE_SENTINEL#PRIVATE_SENTINEL');
+    const appleRequest = page.waitForRequest(heroStore);
+    await page.locator('a[href="' + heroStore + '"]').click();
+    expect((await appleRequest).headers().referer).toBeUndefined();
+    await expect(page).toHaveURL(heroStore);
+    expect(requests.filter(url => url === heroStore)).toHaveLength(1);
+    expect(events.map(event => event.name)).toEqual(['page_view', 'hero_app_store_click']);
+    expect(events[1].metadata).toEqual({ page: path, cta_location: path.endsWith('-medicine/') ? 'inline' : 'badge' });
+    expect(JSON.stringify(events)).not.toContain('PRIVATE_SENTINEL');
+  }
+});
+
+test('HERO QR handoff sends only the original public page and placement', async ({ context, page }) => {
+  const { events, requests } = await useOfflineProduction(context, { mode: 'callback' });
+  for (const [code, path] of [['home', '/'], ['research', '/research/'], ['travel', '/athlete-travel/']]) {
+    events.length = 0;
+    requests.length = 0;
+    await page.goto(origin + '/hero-download.html?q=PRIVATE_SENTINEL#' + code, { waitUntil: 'commit' });
+    await expect(page).toHaveURL(heroStore);
+    expect(requests.filter(url => url === heroStore)).toHaveLength(1);
+    expect(events.map(event => event.name)).toEqual(['hero_qr_open']);
+    expect(events[0].metadata).toEqual({ page: path, cta_location: 'qr' });
+  }
+});
+
+for (const [scenario, options] of [
+  ['Do Not Track', { privacy: 'dnt' }], ['Global Privacy Control', { privacy: 'gpc' }],
+  ['blocked measurement', { mode: 'blocked' }], ['missing callback', { mode: 'no-callback' }],
+  ['measurement error', { mode: 'throw' }], ['unrecognized source', {}],
+  ['missing shared script', {}],
+]) {
+  test('HERO QR still opens the fixed Apple listing with ' + scenario, async ({ context, page }) => {
+    const { events, requests } = await useOfflineProduction(context, options);
+    if (scenario === 'missing shared script') await page.route('**/script.js*', route => route.abort());
+    const fragment = scenario === 'unrecognized source' ? 'https://example.com/PRIVATE_SENTINEL' : 'home';
+    await page.goto(origin + '/hero-download.html#' + fragment, { waitUntil: 'commit' });
+    await expect(page).toHaveURL(heroStore);
+    expect(requests.filter(url => url === heroStore)).toHaveLength(1);
+    expect(requests.some(url => url.startsWith('https://example.com'))).toBe(false);
+    if (!options.mode) {
+      expect(events).toEqual([]);
+      expect(requests.some(url => url.includes('simpleanalytics'))).toBe(false);
+    }
+  });
+}

@@ -246,7 +246,8 @@ test('HERO download badges and sports links go directly to the app without enter
     const badge = link.locator('img');
     const qr = page.locator('.hero-download .hero-scan img');
     await expect(badge).toHaveAttribute('src', /images\/hero-app-store-badge\.svg$/);
-    await expect(qr).toHaveAttribute('src', /images\/hero-app-store-qr\.png$/);
+    const source = { '/': 'home', '/research/': 'research', '/athlete-travel/': 'travel' }[path];
+    await expect(qr).toHaveAttribute('src', (path === '/' ? '' : '../') + 'images/hero-app-store-qr-' + source + '.png');
     for (const width of [390, 1024]) {
       await page.setViewportSize({ width, height: 844 });
       await link.scrollIntoViewIfNeeded();

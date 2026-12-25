@@ -163,9 +163,10 @@ test('a phone user can follow a whole session with Done always on screen and fin
   await expect(view.getByRole('heading', { name: 'Session complete', exact: true })).toBeFocused();
   await expect(view.locator('.hep-session-log-details')).toHaveJSProperty('open', false);
   await expect(view.locator('[data-hep-save-panel]')).toContainText('Anyone using this browser can see saved entries.');
-  const notNow = view.locator('[data-hep-finish]');
-  await expect(notNow).toBeInViewport({ ratio: 1 });
-  await notNow.click();
+  const finishWithoutSaving = view.getByRole('button', { name: 'Finish without saving' });
+  await expect(finishWithoutSaving).toBeInViewport({ ratio: 1 });
+  await expect(view.getByRole('button', { name: /^(Done|Not now)$/ })).toHaveCount(0);
+  await finishWithoutSaving.click();
   await expect(view).toBeHidden();
   await expect(session(page).getByRole('heading', { name: 'Your next session', exact: true })).toBeFocused();
   await expect(session(page).locator('[data-hep-status]')).toHaveText('Session finished without a log entry.');
@@ -483,6 +484,7 @@ test('saving is off by default and private session details never enter requests,
   await finish(page);
   await fillEntry(page, { notes: 'UNSAVED_PRIVATE_NOTE', goal: 'UNSAVED_PRIVATE_GOAL' });
   await focusView(page).locator('[data-hep-finish]').click();
+  await focusView(page).locator('[data-hep-confirm-discard]').click();
   expect(await page.evaluate(key => localStorage.getItem(key), storageKey(knee.slug))).toBeNull();
   const unsavedStorage = await page.evaluate(() => ({ local: Object.entries(localStorage), session: Object.entries(sessionStorage) }));
   expect(JSON.stringify(unsavedStorage)).not.toContain('UNSAVED_PRIVATE');
@@ -584,7 +586,9 @@ test('exercise privacy explains opt-in saving and the loss of unfinished session
   await page.goto('/privacy/#exercise-progress');
   const privacy = page.locator('#exercise-progress');
   await expect(privacy).toContainText('Saving is off by default.');
-  await expect(privacy).toContainText('At the end of a session, the program asks whether to save it on this device. Choosing Save session turns saving on for that program, and later sessions save automatically.');
+  await expect(privacy).toContainText('At the end of a session, the program asks whether to save it on this device. Choosing Save session turns saving on for that program. Later sessions save automatically.');
+  await expect(privacy).toContainText('Choosing Finish without saving leaves the session out of your log.');
+  await expect(privacy).toContainText('Turning saving back on and returning to that session will not restore its cleared entry. You must choose Save session to add it again.');
   await expect(privacy).toContainText('You can turn saving off from the program’s progress log with Keep my progress on this device.');
   await expect(privacy).toContainText('An unfinished session, including tapped sets and timers, is not saved. Refreshing, leaving the program page, or closing the tab can erase it, even when saving is on.');
 });
@@ -661,7 +665,7 @@ test('blocked reads and quota failures keep the session usable and say why it ca
       if (failure === 'read-blocked') {
         await expect(view.locator('[data-hep-save-panel]')).toContainText('This browser is blocking storage, so this session can’t be saved here.');
         await expect(view.locator('[data-hep-save]')).toHaveCount(0);
-        await view.locator('[data-hep-finish-done]').click();
+        await view.getByRole('button', { name: 'Finish without saving' }).click();
       } else {
         await fillEntry(page, { notes: 'STORAGE_FAILURE_write-blocked' });
         await view.locator('[data-hep-save]').click();

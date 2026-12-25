@@ -34,7 +34,7 @@
 
     <link rel="stylesheet" href="../styles.css?v=20261225-home1">
     <noscript><link rel="stylesheet" href="../navigation-nojs.css?v=20261007-audit1"></noscript>
-    <link rel="stylesheet" href="../landing-pages.css?v=20261225-library1">
+    <link rel="stylesheet" href="../landing-pages.css?v=20261225-library2">
 
     <script type="application/ld+json">
     {
@@ -44,7 +44,7 @@
       "url": "https://jeremyswishermd.com/privacy/",
       "name": "Privacy and Analytics | Jeremy Swisher, MD",
       "description": "A plain-language explanation of the limited, cookie-free page-load and action measurement used on Jeremy Swisher, MD's independent professional website.",
-      "dateModified": "2026-12-25T12:49:00-08:00",
+      "dateModified": "2026-12-25T15:31:00-08:00",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://jeremyswishermd.com/#website",
@@ -96,7 +96,7 @@
                         <ul class="authority-list">
                             <li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span>Site analytics uses no cookies or persistent visitor identifiers</span></li>
                             <li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span>No names, symptoms, contact details, or form contents</span></li>
-                            <li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span>Only eight intentional action types are measured</span></li>
+                            <li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span>Only ten intentional action types are measured</span></li>
                         </ul>
                     </aside>
                 </div>
@@ -115,8 +115,9 @@
                     <section class="content-section" id="measured">
                         <p class="section-label">What is measured</p>
                         <h2>Aggregate page loads and actions selected by visitors.</h2>
-                        <p>The site records one minimal <code>page_view</code> event when a public page loads. It contains only the normalized public page path and a fixed page placement. It counts page loads, including internal navigation, and is not a session or unique-visitor measure. The site also records an event when a visitor selects a phone link, the UCLA Health online appointment-request link, a link to the clinic-locations page, a clinic directions link through UCLA Health or Google Maps, Dr. Swisher's official UCLA Health profile, an exercise-program print button, referral instructions, or the button that loads an optional exercise video.</p>
-                        <p>Action events contain only the action type, public page path, a broad placement such as navigation, hero, sidebar, content, contact, referral, or final call to action, and a timestamp used for aggregate reporting. The error page does not load analytics, so an unknown requested address is not sent to the analytics provider.</p>
+                        <p>The site records one minimal <code>page_view</code> event when a public content page loads. It contains only the normalized public page path and a fixed page placement. It counts page loads, including internal navigation, and is not a session or unique-visitor measure. The site also records an event when a visitor selects a phone link, the UCLA Health online appointment-request link, a link to the clinic-locations page, a clinic directions link through UCLA Health or Google Maps, Dr. Swisher's official UCLA Health profile, an exercise-program print button, referral instructions, or the button that loads an optional exercise video.</p>
+                        <p>We also count clicks on HERO App Store links and opens of HERO QR links by the public page where the link or code appears. A QR link opens a short page on this site that sends you to the App Store even if measurement is off. This page skips the usual page-load event. These counts cannot tell us who clicked, how many people pointed a camera at a code, or who installed the app. Opening a shared QR link counts for the page that originally displayed the code.</p>
+                        <p>Action events contain only the action type, public page path, a broad placement such as navigation, hero, sidebar, content, contact, referral, App Store badge, inline link, QR code, or final call to action, and a timestamp used for aggregate reporting. The error page does not load analytics, so an unknown requested address is not sent to the analytics provider.</p>
                         <p>Automatic provider pageview collection is disabled; <code>page_view</code> is a custom path-only event. The analytics configuration also omits referrers, campaign parameters, country or time-zone estimates, session IDs, time on page, scroll depth, the conventional user-agent string, operating-system details, screen size, viewport size, and browser language. On supported browsers, the provider script may receive a coarse browser-brand list and whether the device is classified as mobile.</p>
                     </section>
 
@@ -137,9 +138,9 @@
                         <p class="section-label">Optional exercise progress</p>
                         <h2>Your log stays in your browser.</h2>
                         <p>All 28 home exercise programs include guided sessions and an optional progress log. Session dates, the exercises you mark done or skipped, the sets you tap off, next-morning responses, activity goals, and notes stay in your browser. If you turn on weight or band recording, those entries are kept too. Entries saved before November 27, 2026 may also include reps or timed activity, hold durations, resistance, and side or variation notes. This information is not sent to this website, its analytics provider, or UCLA Health, and is not included in page addresses.</p>
-                        <p><strong>Saving is off by default.</strong> At the end of a session, the program asks whether to save it on this device. Choosing <strong>Save session</strong> turns saving on for that program, and later sessions save automatically. This stores up to 30 completed log entries and your activity goal for that program in this browser. You can turn saving off from the program’s progress log with <strong>Keep my progress on this device</strong>. Other people using the same browser may see them. Saved progress does not sync between devices, and clearing browser data may erase it.</p>
+                        <p><strong>Saving is off by default.</strong> At the end of a session, the program asks whether to save it on this device. Choosing <strong>Save session</strong> turns saving on for that program. Later sessions save automatically. Choosing <strong>Finish without saving</strong> leaves the session out of your log. When saving is on, this browser stores up to 30 completed log entries and your activity goal for that program. You can turn saving off from the program’s progress log with <strong>Keep my progress on this device</strong>. Other people using the same browser may see them. Saved progress does not sync between devices, and clearing browser data may erase it.</p>
                         <p>An unfinished session, including tapped sets and timers, is not saved. Refreshing, leaving the program page, or closing the tab can erase it, even when saving is on.</p>
-                        <p>Unchecking the saving option removes that program's saved copy. Your current entries become unsaved and can be lost if you refresh, leave the program page, or close the tab. <strong>Clear progress</strong> removes completed entries and the activity goal from this browser and open tabs for that program. Active exercise steps, sets, and notes stay in memory. A browser-only marker prevents cleared entries from returning. If browser storage is unavailable, the log explains the limitation.</p>
+                        <p>Unchecking the saving option removes that program's saved copy. Your current entries become unsaved and can be lost if you refresh, leave the program page, or close the tab. <strong>Clear progress</strong> removes completed entries and the activity goal from this browser and open tabs for that program. The current session can still hold exercise steps, sets, and notes in memory. Turning saving back on and returning to that session will not restore its cleared entry. You must choose <strong>Save session</strong> to add it again. If browser storage is unavailable, the log explains the limitation.</p>
                         <p>The follow-up summary includes the latest six entries with any sets you tapped off and, when available, details from the most recent session with recorded weight, band, or set details. Set counts and workout details include exercise names. You can also add a list of completed and skipped exercises to each entry when available. Printing or saving it as a PDF does not send it to your doctor or add it to your medical record. Bring it to follow-up if helpful.</p>
                     </section>
 
@@ -197,6 +198,6 @@
         </div>
     </footer>
 
-    <script src="../script.js?v=20261225-navigation1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
+    <script src="../script.js?v=20261225-hero1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
 </body>
 </html>
