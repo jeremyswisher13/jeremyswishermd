@@ -347,6 +347,42 @@ if (landingSidebars.length) {
     }
 }
 
+// On direct visits, late layout changes can move a heading behind the fixed
+// header. Leave history restoration and any deliberate user movement alone.
+function settleLocationSection() {
+    if (!location.hash || !document.body.classList.contains('locations-page')
+        || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+    const target = document.getElementById(fragmentIdFromHash(location.hash));
+    if (!target?.matches('.content-section')) return;
+    const label = target.querySelector('.section-label, h2');
+    const header = document.getElementById('navbar');
+    if (!label || !header) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const stop = () => controller.abort();
+    for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'hashchange', 'pagehide']) {
+        window.addEventListener(event, stop, { signal, passive: true, capture: true });
+    }
+    const align = () => {
+        if (signal.aborted) return;
+        const top = label.getBoundingClientRect().top;
+        if (top < header.getBoundingClientRect().bottom || top > window.innerHeight / 2) {
+            target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+    };
+    window.addEventListener('pageshow', () => {
+        window.requestAnimationFrame(align);
+        document.fonts.ready.then(() => window.requestAnimationFrame(align));
+        window.addEventListener('scrollend', align, { signal });
+        const observer = new ResizeObserver(align);
+        observer.observe(document.body);
+        signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+        window.setTimeout(stop, 1200);
+    }, { signal, once: true });
+}
+settleLocationSection();
+
 // Enable animation only after the initial fragment has landed. Arriving from
 // another page should open directly at the requested section.
 function enableSmoothInPageScrolling() {
@@ -1014,6 +1050,7 @@ if (hasCompleteProgramDiscovery) {
 
         programSearchClear.hidden = programSearchInput.value.length === 0;
         programSearchInputWrap.classList.toggle('has-search-value', programSearchInput.value.length > 0);
+        programResetButton.hidden = !athleteOnly && selectedRegion === 'all' && !searchIsActive;
         programEmptyState.hidden = visibleCount !== 0;
         if (programResultsJump) {
             programResultsJump.parentElement.hidden = !searchIsActive || visibleCount === 0;
@@ -1032,17 +1069,24 @@ if (hasCompleteProgramDiscovery) {
     programFilterInputs.forEach(input => {
         input.addEventListener('change', updateProgramFilter);
         input.addEventListener('focus', () => {
-            const row = input.parentElement;
-            if (row.scrollWidth <= row.clientWidth) return;
-            // The browser scrolls to the clipped radio first. Reveal its visible label afterward.
-            requestAnimationFrame(() => {
-                if (document.activeElement === input) {
-                    input.labels[0]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
-                }
-            });
+            // Keyboard focus lands on a visually hidden radio. Keep its label in view.
+            if (input.matches(':focus-visible')) {
+                input.labels[0]?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+            }
         });
     });
-    programAudienceFilter.addEventListener('change', updateProgramFilter);
+    const updateProgramAudience = () => {
+        // Drop the incoming preset on opt-out so a reload won't reapply it.
+        if (!programAudienceFilter.checked && location.hash === '#athlete-programs') {
+            try {
+                history.replaceState(history.state, '', location.pathname + location.search);
+            } catch {
+                // Keep filtering even when the browser prevents address changes.
+            }
+        }
+        updateProgramFilter();
+    };
+    programAudienceFilter.addEventListener('change', updateProgramAudience);
     programSearchInput.addEventListener('input', updateProgramFilter);
     programSearchInput.addEventListener('search', updateProgramFilter);
     programSearchInput.addEventListener('keydown', event => {
@@ -1062,15 +1106,27 @@ if (hasCompleteProgramDiscovery) {
         programSearchInput.focus();
     });
     programResetButton.addEventListener('click', () => {
+        const hadMatches = programEmptyState.hidden;
         const allProgramsInput = programFilterInputs.find(input => input.value === 'all');
         if (allProgramsInput) allProgramsInput.checked = true;
         programAudienceFilter.checked = false;
         programSearchInput.value = '';
-        updateProgramFilter();
-        programSearchInput.focus();
+        updateProgramAudience();
+        if (hadMatches) focusFirstProgramResult();
+        else programSearchInput.focus();
     });
 
-    // History navigation can restore native input values after the script has run.
+    // Apply a sports guide's preset on arrival. On Back/Forward the browser
+    // restores the visitor's own choices, sometimes after this script runs.
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (location.hash === '#athlete-programs' && navigation?.type !== 'back_forward') {
+        programAudienceFilter.checked = true;
+    }
+    window.addEventListener('hashchange', () => {
+        if (location.hash !== '#athlete-programs') return;
+        programAudienceFilter.checked = true;
+        updateProgramFilter();
+    });
     window.addEventListener('pageshow', () => window.setTimeout(updateProgramFilter, 0));
     updateProgramFilter();
     programFilter.hidden = false;

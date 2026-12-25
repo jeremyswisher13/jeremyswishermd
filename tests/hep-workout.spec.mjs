@@ -511,7 +511,61 @@ test('returning from a hidden page uses the wall-clock deadline instead of losin
   await expect(focusView(page).getByRole('progressbar')).toHaveJSProperty('value', 0);
 });
 
-test('changing exercise, closing the session, and cached-page navigation cancel a running timer', async ({ context, page, baseURL }) => {
+test('closing a paused ankle timer preserves the countdown until Resume', async ({ context, page, baseURL }) => {
+  const ankle = programFor('lateral-ankle-sprain-exercises');
+  await localOnly(context, baseURL);
+  await page.clock.install({ time: new Date('2026-10-08T12:00:00Z') });
+  await visit(page, ankle);
+  await page.clock.pauseAt(new Date('2026-10-08T12:01:00Z'));
+  const view = focusView(page);
+  await session(page).locator('[data-hep-start]').click();
+  await view.getByRole('checkbox', { name: 'Ankle pumps or alphabet' }).check();
+  await view.getByRole('button', { name: 'Begin 1 exercise' }).click();
+  const clock = timer(page).getByRole('timer');
+  const preset = timer(page).getByRole('button', { name: 'Movement 1 min' });
+  await preset.click();
+  await page.clock.runFor(5250);
+  await timer(page).getByRole('button', { name: 'Pause' }).click();
+  await expect(clock).toHaveText('00:55');
+  await page.clock.fastForward(60000);
+  await view.locator('[data-hep-close]').click();
+  await expect(session(page).locator('[data-hep-resume]')).toBeVisible();
+  await page.clock.fastForward(60000);
+  await session(page).locator('[data-hep-resume]').click();
+  await expect(view.locator('[data-hep-exercise-title]')).toBeFocused();
+  await expect(clock).toHaveText('00:55');
+  await expect(preset).toBeDisabled();
+  await timer(page).getByRole('button', { name: 'Resume' }).click();
+  await page.clock.runFor(54749);
+  await expect(clock).toHaveText('00:01');
+  await page.clock.runFor(1);
+  await expect(clock).toBeHidden();
+  await expect(timer(page).getByRole('status')).toHaveText('Movement 1 min timer finished.');
+  await expect(view.getByRole('progressbar')).toHaveJSProperty('value', 0);
+  expect(await readStore(page, ankle)).toBeNull();
+});
+
+test('Escape pauses a running timer and starting over releases it', async ({ context, page, baseURL }) => {
+  await clockVisit(context, page, baseURL, patellar);
+  const view = focusView(page);
+  const preset = timer(page).getByRole('button', { name: 'Hold 30 sec' });
+  await preset.click();
+  await page.clock.runFor(3000);
+  await page.keyboard.press('Escape');
+  await expect(session(page).locator('[data-hep-resume]')).toBeVisible();
+  await page.clock.fastForward(60000);
+  await session(page).locator('[data-hep-resume]').click();
+  await expect(timer(page).getByRole('timer')).toHaveText('00:27');
+  await expect(timer(page).getByRole('button', { name: 'Resume' })).toBeEnabled();
+  await expect(timer(page).getByRole('status')).toHaveText('Timer paused.');
+  await view.locator('[data-hep-close]').click();
+  await session(page).locator('[data-hep-restart]').click();
+  await view.locator('[data-hep-begin]').click();
+  await expect(preset).toBeEnabled();
+  await expect(timer(page).getByRole('timer')).toBeHidden();
+});
+
+test('changing exercise and cached-page navigation cancel a running timer', async ({ context, page, baseURL }) => {
   await clockVisit(context, page, baseURL, patellar);
   const startTimer = async () => {
     await timer(page).getByRole('button', { name: 'Hold 30 sec', exact: true }).click();
@@ -528,13 +582,6 @@ test('changing exercise, closing the session, and cached-page navigation cancel 
   await focusView(page).locator('[data-hep-done]').click();
   await expectCancelled();
   await focusView(page).locator('[data-hep-back]').click();
-  await startTimer();
-  await page.keyboard.press('Escape');
-  await expect(focusView(page)).toBeHidden();
-  await page.clock.fastForward(60000);
-  await session(page).locator('[data-hep-resume]').click();
-  await expect(timer(page).locator('[data-hep-timer-clock]')).toBeHidden();
-  await expect(timer(page).getByRole('status')).toHaveText('');
   await startTimer();
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
   await page.clock.fastForward(60000);

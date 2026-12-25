@@ -1,6 +1,6 @@
 // Optional patient session tools. Clinical instructions come from the page's
 // generated program data; personal entries stay in memory or opted-in storage.
-import { MAX_PROGRESS_BYTES, MAX_SETS, appendWorkoutDetails, describeSet, hasRecordedSetDetails, mountExerciseTimer, stopActiveTimer, validateWorkoutEntries, validateWorkoutOptions } from './hep-workout.js?v=20261212-session';
+import { MAX_PROGRESS_BYTES, MAX_SETS, appendWorkoutDetails, describeSet, hasRecordedSetDetails, mountExerciseTimer, stopActiveTimer, validateWorkoutEntries, validateWorkoutOptions } from './hep-workout.js?v=20261225-pause1';
 export const SESSION_STORAGE_VERSION = 1;
 export const MAX_RECORDS = 30;
 export const NEXT_MORNING_RESPONSES = Object.freeze([
@@ -779,7 +779,9 @@ function initializeGuidedSession(root, program) {
         document.documentElement.classList.remove('hep-focus-open');
         if (!['intro', 'exercise', 'finish'].includes(state.view)) return;
         const pausedView = state.view;
-        clearFocus();
+        // Keep the exercise and its exact remaining time together in the closed dialog.
+        state.exerciseTimer?.pause();
+        if (!state.exerciseTimer?.active) clearFocus();
         if (state.started && pausedView !== 'intro') state.resumeView = pausedView;
         const targetId = state.afterClose;
         const target = historyTarget || (targetId ? document.getElementById(targetId) : null);
@@ -1506,7 +1508,11 @@ function initializeGuidedSession(root, program) {
     function returnToSession() {
         if (!state.started) { renderIntro(); return; }
         if (state.resumeView === 'finish') renderFinish(true);
-        else renderExercise(true);
+        else if (state.exerciseTimer?.active) {
+            state.view = 'exercise';
+            openFocus();
+            focusHeading(focusBody.querySelector('[data-hep-exercise-title]'));
+        } else renderExercise(true);
     }
     function describeSetCounts(record) {
         if (!record.setCounts) return '';

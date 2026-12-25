@@ -282,3 +282,6 @@ ul.court-warning { list-style: none; }
     .court-limits td { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
     .court-limits [data-label]::before { content: attr(data-label) " "; }
 }
+
+.court-guides-list .court-travel { margin-top: 20px; max-width: 60ch; font-size: .96rem; }
+.court-travel a { color: var(--court-link); text-decoration: underline; text-underline-offset: .2em; }

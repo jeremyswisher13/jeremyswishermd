@@ -18,9 +18,9 @@ const ignoredHtmlDirectories = new Set([
     'test-results'
 ]);
 const analyticsEventCounts = new Map();
-const expectedAssetCacheKey = '20261222-zoom1';
-const expectedLandingStyleCacheKey = '20261222-small1';
-const sharedScriptCacheKey = '20261222-callbar1';
+const expectedAssetCacheKey = '20261225-home1';
+const expectedLandingStyleCacheKey = '20261225-library1';
+const sharedScriptCacheKey = '20261225-navigation1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',
     'Appointments &amp; Insurance',
@@ -41,6 +41,8 @@ const expectedPrimaryNavigationTargets = [
 ];
 const hepProgramFiles = new Set(hepPrograms.map((program) => program.slug + '/index.html'));
 const expectedPrimaryNavigationCurrent = new Map([
+    ['research/index.html', { index: 5, value: 'location' }],
+    ['athlete-travel/index.html', { index: 5, value: 'location' }],
     ['sports-injuries/index.html', { index: 0, value: 'location' }],
     ['basketball-medicine/index.html', { index: 0, value: 'location' }],
     ['pickleball-medicine/index.html', { index: 0, value: 'location' }],
@@ -593,7 +595,7 @@ if (homeHeroTitleText !== 'Nonsurgical sports injury care in West Hills and West
 }
 
 // Keep the approved patient and referring-office pathways intact.
-const hero = /<div class="hero-text">([\s\S]*?)<\/div>\s*<figure/i.exec(homePage)?.[1] || '';
+const hero = /<div class="hero-text">([\s\S]*?)<\/div>\s*<nav class="patient-shortcuts"/i.exec(homePage)?.[1] || '';
 for (const required of ['West Hills and Westwood', 'Jeremy Swisher, MD', 'locations/#insurance', 'locations/#referrals']) {
     if (!hero.includes(required)) errors.push('Homepage hero is missing patient-pathway detail: ' + required);
 }

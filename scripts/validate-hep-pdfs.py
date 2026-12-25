@@ -142,7 +142,16 @@ def validate_pdf(path, program, fields):
     same_page("program heading and introduction", [program["programHeading"], program["programIntro"]])
     same_page("progression heading and first stage", [PROGRESSION_HEADING, program["progression"][0]["title"]])
     same_page("readiness heading and first item", [READINESS_HEADING, program["readyItems"][0]])
-    same_page("tracker and footer", [TRACKER_HEADING, CONTACT_FOOTER, fields["canonical guide URL"], EMERGENCY_DISCLOSURE])
+    # Chromium exports each numbered week followed by seven day initials.
+    # Check the actual rows, since a truncated table can still have both headings.
+    expected_weeks = [str(week) for week in range(1, program.get("trackerWeeks", 6) + 1)]
+    actual_weeks = re.findall(r"(\d)MTWTFSS", full_text)
+    if actual_weeks != expected_weeks:
+        issues.append(f"tracker: expected weeks {expected_weeks}, found {actual_weeks}")
+    same_page("tracker and footer", [
+        TRACKER_HEADING, *(f"{week}MTWTFSS" for week in expected_weeks),
+        CONTACT_FOOTER, fields["canonical guide URL"], EMERGENCY_DISCLOSURE,
+    ])
     return issues, len(pages)
 
 
@@ -254,7 +263,7 @@ def validate_summary_pdf(path, paper, summary, program):
     forbidden = {
         "exercise running footer": MARGIN_FOOTER,
         "original print header": "Evidence-informed home exercise program",
-        "six-week tracker": TRACKER_HEADING, "tracker columns": "Key sessions",
+        "progress tracker": TRACKER_HEADING, "tracker columns": "Key sessions",
         "daily tracker column": "Daily or most-day work",
         "full guide footer": "Full guide and references:",
         "clinical review footer": "Clinical review:",

@@ -97,7 +97,7 @@
             cardLink.removeAttribute('href');
             openLink.setAttribute('href', '../home-exercise-programs/');
             qrContainer.replaceChildren();
-            status.textContent = 'Choose a program to create its card.';
+            status.textContent = '';
             return;
         }
         cardTitle.textContent = program.title;
@@ -105,7 +105,7 @@
         cardLink.href = selectedLink;
         openLink.href = selectedLink;
         const qrReady = renderQr(selectedLink, program.title);
-        status.textContent = `${program.title} is ready to share.${qrReady ? '' : ' QR code unavailable; the program link and printable card still work.'}`;
+        status.textContent = qrReady ? 'Card ready to share.' : 'QR code unavailable. The link and printable card still work.';
     }
 
     select.addEventListener('change', () => {

@@ -172,6 +172,19 @@ function renderNextSteps(next) {
     ].join('\n');
 }
 
+function renderTrackerRows({ slug, trackerWeeks = 6 }) {
+    if (![6, 8].includes(trackerWeeks)) throw new Error('Invalid trackerWeeks for ' + slug);
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+        .map(day => `<span title="${day}">${day[0]}</span>`).join('');
+    return Array.from({ length: trackerWeeks }, (_, index) => {
+        const week = index + 1;
+        const sessions = [1, 2, 3].map(session =>
+            `<td><input type="checkbox" aria-label="Week ${week} session ${session}"></td>`
+        ).join('');
+        return `                                <tr><th scope="row">${week}</th>${sessions}<td class="daily-checks">${days}</td><td></td></tr>`;
+    }).join('\n');
+}
+
 function renderFaqs(items) {
     return items.map((item) =>
         '                        <details class="faq-item"><summary>' + escapeHtml(item.q) + '</summary><p>' + escapeHtml(item.a) + '</p></details>'
@@ -392,6 +405,9 @@ for (const program of programs) {
     const updatedAfterReview = Boolean(reviewedDate) && modifiedDate !== program.reviewedDate;
     formatDate(program.publishedDate || '2026-07-17', program.slug, 'publishedDate');
     validateVideo(program.video, program.slug);
+    const afterReviewNote = reviewedDate && program.reviewedDate < '2026-09-08'
+        && program.sources.some(source => source.href?.includes('oa-guideline-summary-2026.pdf'))
+        ? ' The 2026 American College of Rheumatology summary was added after that review.' : '';
     const replacements = {
         PAGE_CLASS: 'hep-program-' + program.slug,
         PRINT_BUTTON_CLASS: guidedSession ? 'btn-outline' : 'btn-primary',
@@ -399,7 +415,7 @@ for (const program of programs) {
         SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261223-stages">' : '',
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261223-stages"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261225-pause1"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,
@@ -407,8 +423,8 @@ for (const program of programs) {
         META_DESCRIPTION: program.metaDescription,
         CANONICAL: canonical,
         DATE_LINE: reviewedDate
-            ? 'Clinically reviewed ' + displayDate + (updatedAfterReview ? '. Page updated ' + formattedModifiedDate + '.' : '')
-            : 'Published ' + displayDate,
+            ? 'Clinically reviewed ' + displayDate + (updatedAfterReview ? '. Page updated ' + formattedModifiedDate + '.' : '') + afterReviewNote
+            : 'Published ' + displayDate + (modifiedDate !== program.publishedDate ? '. Page updated ' + formattedModifiedDate + '.' : ''),
         DATE_LABEL: reviewedDate ? 'Clinical review' : 'Published',
         DISPLAY_DATE: displayDate,
         SOURCE_DATE_LINE: reviewedDate ? 'Last clinical review: ' + displayDate : 'Published ' + displayDate,
@@ -449,6 +465,7 @@ for (const program of programs) {
         PROGRESSION: renderProgression(program.progression),
         READY_ITEMS: renderReadyItems(program.readyItems),
         EVALUATION: program.evaluation,
+        TRACKER_ROWS: renderTrackerRows(program),
         FAQS: renderFaqs(program.faqs),
         SOURCES: renderSources(program.sources),
         SOURCE_COUNT: String(program.sources.length),
@@ -484,6 +501,7 @@ for (const program of programs) {
         'VIDEO_PRINT_NOTE',
         'PROGRESSION',
         'READY_ITEMS',
+        'TRACKER_ROWS',
         'FAQS',
         'SOURCES',
         'RELATED'

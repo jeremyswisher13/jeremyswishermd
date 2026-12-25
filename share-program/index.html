@@ -30,13 +30,13 @@
     <meta name="twitter:description" content="A simple link and printable QR card for a clinician-selected home exercise program.">
     <meta name="twitter:image" content="https://jeremyswishermd.com/images/jeremy-swisher-social-preview-v2.jpg">
     <meta name="twitter:image:alt" content="Jeremy Swisher, MD, courtside while providing sports medicine coverage">
-    <link rel="stylesheet" href="../styles.css?v=20261222-zoom1">
+    <link rel="stylesheet" href="../styles.css?v=20261225-home1">
     <noscript><link rel="stylesheet" href="../navigation-nojs.css?v=20261007-audit1"></noscript>
-    <link rel="stylesheet" href="../landing-pages.css?v=20261222-small1">
-    <link rel="stylesheet" href="share-program.css?v=20261009-text1">
+    <link rel="stylesheet" href="../landing-pages.css?v=20261225-library1">
+    <link rel="stylesheet" href="share-program.css?v=20261225-clinic2">
     <noscript><style>.clinic-share-page .clinic-workspace { display: none !important; }</style></noscript>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","@id":"https://jeremyswishermd.com/share-program/#webpage","url":"https://jeremyswishermd.com/share-program/","name":"Share a Home Exercise Program | Jeremy Swisher, MD","description":"Share a clinician-selected home exercise program with a link and locally generated QR card.","inLanguage":"en-US","dateModified":"2026-12-12","author":{"@id":"https://jeremyswishermd.com/#jeremy-swisher"}}
+    {"@context":"https://schema.org","@type":"WebPage","@id":"https://jeremyswishermd.com/share-program/#webpage","url":"https://jeremyswishermd.com/share-program/","name":"Share a Home Exercise Program | Jeremy Swisher, MD","description":"Share a clinician-selected home exercise program with a link and locally generated QR card.","inLanguage":"en-US","dateModified":"2026-12-25","author":{"@id":"https://jeremyswishermd.com/#jeremy-swisher"}}
     </script>
 </head>
 <body class="landing-page clinic-share-page">
@@ -62,17 +62,18 @@
             <header class="clinic-intro">
                 <p class="landing-kicker">For the clinic visit</p>
                 <h1>Send the plan home.</h1>
-                <p>Choose the program discussed during the visit. Share its link, let a patient scan the code, or print a card to take home.</p>
+                <p>Choose the program discussed during the visit to copy its link, show a QR code, or print a take-home card.</p>
             </header>
-            <p class="clinic-fallback" data-clinic-fallback>You can also use the <a href="../home-exercise-programs/">exercise library</a> to open and print any program, including when sharing controls are unavailable.</p>
+            <p class="clinic-fallback" data-clinic-fallback><a class="clinic-library-link" href="../home-exercise-programs/">Browse the full exercise library <span aria-hidden="true">→</span></a></p>
             <div class="clinic-workspace" data-clinic-workspace>
                 <section class="clinic-controls" aria-labelledby="clinic-choose-title">
                     <p class="clinic-step">01 / Choose</p>
                     <h2 id="clinic-choose-title">The program from your visit.</h2>
                     <label for="clinic-program">Home exercise program</label>
-                    <select id="clinic-program" aria-describedby="clinic-selected-title clinic-choice-help" disabled>
-                        <option value="">Choose a program</option>
-                        <!-- CLINIC_PROGRAM_OPTIONS_START -->
+                    <div class="clinic-picker">
+                        <select id="clinic-program" aria-describedby="clinic-choice-help" disabled>
+                            <option value="">Choose a program</option>
+                            <!-- CLINIC_PROGRAM_OPTIONS_START -->
                             <option value="knee-osteoarthritis-exercises" id="program=knee-osteoarthritis-exercises">Beginner Knee Osteoarthritis Home Exercise Program</option>
                             <option value="knee-osteoarthritis-advanced-exercises" id="program=knee-osteoarthritis-advanced-exercises">Advanced Knee Osteoarthritis Home Exercise Program</option>
                             <option value="patellofemoral-pain-exercises" id="program=patellofemoral-pain-exercises">Patellofemoral Pain Home Exercise Program</option>
@@ -102,8 +103,9 @@
                             <option value="proximal-hamstring-tendinopathy-exercises" id="program=proximal-hamstring-tendinopathy-exercises">Proximal Hamstring Tendinopathy Home Exercise Program</option>
                             <option value="rotator-cuff-return-to-throwing-exercises" id="program=rotator-cuff-return-to-throwing-exercises">Return to Throwing After Rotator Cuff-Related Shoulder Pain</option>
                             <!-- CLINIC_PROGRAM_OPTIONS_END -->
-                    </select>
-                    <p id="clinic-selected-title" class="clinic-selected-title" data-clinic-selection hidden></p>
+                        </select>
+                        <span id="clinic-selected-title" class="clinic-selected-title" data-clinic-selection aria-hidden="true" hidden></span>
+                    </div>
                     <p id="clinic-choice-help" class="clinic-help">Confirm the diagnosis and starting criteria with the clinician. The patellar tendon, hamstring strain, and IT band plans include early rehab. Other athlete programs build on foundation rehab.</p>
                     <div class="clinic-actions" data-clinic-actions hidden>
                         <a class="btn btn-primary" data-clinic-open href="../home-exercise-programs/" target="_blank" rel="noopener noreferrer">Open program<span class="sr-only"> (opens in a new tab)</span></a>
@@ -113,13 +115,12 @@
                         <textarea id="clinic-program-url" rows="3" readonly spellcheck="false" aria-describedby="clinic-copy-help"></textarea>
                         <p id="clinic-copy-help" class="clinic-help">You can also select and copy the link above.</p>
                     </div>
-                    <p class="clinic-status" role="status" aria-live="polite" aria-atomic="true" data-clinic-status>Choose a program to create its card.</p>
+                    <p class="clinic-status" role="status" aria-live="polite" aria-atomic="true" data-clinic-status></p>
                     <p class="clinic-privacy">The selected program appears in the address bar. This device creates the QR code. No patient information is needed.</p>
-                    <a class="clinic-library-link" href="../home-exercise-programs/">Browse the full exercise library <span aria-hidden="true">→</span></a>
                 </section>
                 <section class="clinic-preview" aria-labelledby="clinic-preview-title">
                     <div class="clinic-preview-heading"><p class="clinic-step">02 / Share</p><h2 id="clinic-preview-title">Your take-home card.</h2></div>
-                    <div class="clinic-empty" data-clinic-empty><span class="clinic-empty-mark" aria-hidden="true">↗</span><p>Your program card will appear here.</p><p class="clinic-help">A QR code and direct link keep the full plan close at hand.</p></div>
+                    <div class="clinic-empty" data-clinic-empty><span class="clinic-empty-mark" aria-hidden="true">↗</span><p>Your program card will appear here.</p></div>
                     <article class="clinic-card" data-clinic-card hidden aria-labelledby="clinic-card-title">
                         <div class="clinic-card-brand"><strong>Jeremy Swisher, MD</strong><span>Sports Medicine</span></div>
                         <p class="clinic-card-eyebrow">Your home exercise program</p>
@@ -135,12 +136,13 @@
             </div>
         </div>
     </main>
-    <footer class="footer"><div class="landing-shell"><div class="footer-content"><div class="footer-brand"><span class="footer-name">Jeremy Swisher, MD</span><span class="footer-title">UCLA Sports Medicine</span></div><nav class="landing-footer-nav" aria-label="Care pages"><a href="../">Home</a><a href="../tendon-pain/">Tendon Pain</a><a href="../knee-hip-shoulder-pain/">Joint Pain</a><a href="../sports-injuries/">Sports Injuries</a><a href="../osteoarthritis-care/">Osteoarthritis</a><a href="../home-exercise-programs/">Exercise Programs</a><a href="../orthobiologics/">PRP &amp; Orthobiologics</a><a href="../prp-knee-osteoarthritis/">PRP for Knee OA</a><a href="../hyaluronic-acid-knee-osteoarthritis/">Hyaluronic Acid</a><a href="../msk-ultrasound-guided-procedures/">MSK Ultrasound</a><a href="../locations/">Locations</a></nav><p class="footer-copy">&copy; 2026 Jeremy Swisher, MD.</p></div><p class="footer-professional-disclosure"><strong>This is the independent professional website of Jeremy Swisher, MD.</strong> References to UCLA Health describe his current employment and clinical practice. This is not an official UCLA Health website. The views and educational content are his own and do not necessarily represent UCLA Health or the University of California. UCLA Health manages appointments, medical records, billing, and clinical communication.</p><p class="footer-privacy-link"><a href="../privacy/">Privacy and analytics</a></p><p class="footer-disclaimer">For general educational information only; not individualized medical advice. If you have a medical emergency, call 911.</p></div></footer>
+    <footer class="footer"><div class="landing-shell"><div class="footer-content"><div class="footer-brand"><span class="footer-name">Jeremy Swisher, MD</span><span class="footer-title">UCLA Sports Medicine</span></div><nav class="landing-footer-nav" aria-label="Care pages"><a href="../">Home</a><a href="../tendon-pain/">Tendon Pain</a><a href="../knee-hip-shoulder-pain/">Joint Pain</a><a href="../sports-injuries/">Sports Injuries</a><a href="../osteoarthritis-care/">Osteoarthritis</a><a href="../home-exercise-programs/">Exercise Programs</a><a href="../orthobiologics/">PRP &amp; Orthobiologics</a><a href="../prp-knee-osteoarthritis/">PRP for Knee OA</a><a href="../hyaluronic-acid-knee-osteoarthritis/">Hyaluronic Acid</a><a href="../msk-ultrasound-guided-procedures/">MSK Ultrasound</a><a href="../locations/">Locations</a></nav><p class="footer-copy">&copy; 2026 Jeremy Swisher, MD.</p></div><nav class="footer-projects" aria-label="Research and independent projects"><a href="../research/">Research &amp; innovation</a><a href="https://herolabsportsmedicine.com/" rel="noreferrer">HERO Lab</a><a href="https://herolabsportsmedicine.com/app/" rel="noreferrer">HERO app</a></nav>
+            <p class="footer-professional-disclosure"><strong>This is the independent professional website of Jeremy Swisher, MD.</strong> References to UCLA Health describe his current employment and clinical practice. This is not an official UCLA Health website. The views and educational content are his own and do not necessarily represent UCLA Health or the University of California. UCLA Health manages appointments, medical records, billing, and clinical communication.</p><p class="footer-privacy-link"><a href="../privacy/">Privacy and analytics</a></p><p class="footer-disclaimer">For general educational information only; not individualized medical advice. If you have a medical emergency, call 911.</p></div></footer>
     <!-- CLINIC_PROGRAM_DATA_START -->
     <script type="application/json" id="clinic-program-data">[{"slug":"knee-osteoarthritis-exercises","title":"Beginner Knee Osteoarthritis Home Exercise Program"},{"slug":"knee-osteoarthritis-advanced-exercises","title":"Advanced Knee Osteoarthritis Home Exercise Program"},{"slug":"patellofemoral-pain-exercises","title":"Patellofemoral Pain Home Exercise Program"},{"slug":"rotator-cuff-pain-exercises","title":"Rotator Cuff-Related Shoulder Pain Home Exercise Program"},{"slug":"achilles-tendinopathy-exercises","title":"Midportion Achilles Tendinopathy Home Exercise Program"},{"slug":"gluteal-tendinopathy-exercises","title":"Gluteal Tendinopathy Home Exercise Program"},{"slug":"lateral-ankle-sprain-exercises","title":"Lateral Ankle Sprain Home Exercise Program"},{"slug":"lateral-elbow-tendinopathy-exercises","title":"Common Extensor Tendinopathy Home Exercise Program"},{"slug":"medial-elbow-tendinopathy-exercises","title":"Common Flexor Tendinopathy Home Exercise Program"},{"slug":"adhesive-capsulitis-exercises","title":"Adhesive Capsulitis Home Exercise Program"},{"slug":"patellar-tendinopathy-exercises","title":"Patellar Tendinopathy Exercise Program for Athletes"},{"slug":"low-back-pain-exercises","title":"Persistent or Recurrent Low Back Pain Home Exercise Program"},{"slug":"hip-osteoarthritis-exercises","title":"Beginner Hip Osteoarthritis Home Exercise Program"},{"slug":"hamstring-strain-exercises","title":"Hamstring Strain Exercise Program for Athletes"},{"slug":"plantar-fasciitis-exercises","title":"Plantar Heel Pain Home Exercise Program"},{"slug":"meniscus-tear-rehabilitation-exercises","title":"Nonoperative Meniscus Tear Home Exercise Program"},{"slug":"advanced-meniscus-rehabilitation-exercises","title":"Advanced Nonoperative Meniscus Rehabilitation Program for Athletes"},{"slug":"iliotibial-band-syndrome-exercises","title":"Iliotibial Band Syndrome Home Exercise Program for Runners"},{"slug":"peroneal-tendinopathy-exercises","title":"Peroneal Tendinopathy Home Exercise Program"},{"slug":"tibialis-posterior-tendinopathy-exercises","title":"Tibialis Posterior Tendinopathy Home Exercise Program"},{"slug":"thumb-cmc-osteoarthritis-exercises","title":"Thumb CMC Osteoarthritis Home Exercise Program"},{"slug":"de-quervain-tenosynovitis-exercises","title":"De Quervain Tenosynovitis Starter Program"},{"slug":"ankle-sprain-return-to-sport-exercises","title":"Lateral Ankle Sprain Return-to-Sport Program"},{"slug":"patellofemoral-pain-return-to-running-exercises","title":"Patellofemoral Pain Return-to-Running and Jumping Program"},{"slug":"achilles-tendinopathy-return-to-sport-exercises","title":"Achilles Tendinopathy Return-to-Sport Program"},{"slug":"insertional-achilles-tendinopathy-exercises","title":"Insertional Achilles Tendinopathy Home Exercise Program"},{"slug":"proximal-hamstring-tendinopathy-exercises","title":"Proximal Hamstring Tendinopathy Home Exercise Program"},{"slug":"rotator-cuff-return-to-throwing-exercises","title":"Return to Throwing After Rotator Cuff-Related Shoulder Pain"}]</script>
     <!-- CLINIC_PROGRAM_DATA_END -->
-    <script src="../script.js?v=20261222-callbar1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
+    <script src="../script.js?v=20261225-navigation1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
     <script src="vendor/qrcodegen-v1.8.0.js?v=1.8.0" defer></script>
-    <script src="share-program.js?v=20261212-clinic" defer></script>
+    <script src="share-program.js?v=20261225-clinic" defer></script>
 </body>
 </html>

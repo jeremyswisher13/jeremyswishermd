@@ -7,7 +7,7 @@
     "shortTitle": "Beginner knee arthritis exercises",
     "conditionName": "Knee osteoarthritis",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "sLCahUJl8jk",
       "title": "Knee Osteoarthritis (OA) Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -133,7 +133,7 @@
     "shortTitle": "Advanced knee arthritis exercises",
     "conditionName": "Knee osteoarthritis",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "sLCahUJl8jk",
       "title": "Knee Osteoarthritis (OA) Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -172,6 +172,7 @@
     "frequency": "Strength 2 to 3 nonconsecutive days per week; aerobic activity 3 to 5 days per week",
     "equipment": "Stable chair, step, resistance band, and dumbbell or loaded backpack",
     "checkpoint": "Reassess strength and function after 6 to 8 weeks",
+    "trackerWeeks": 8,
     "goal": "Greater capacity for stairs, hills, carrying, hiking, and recreation",
     "exercises": [
       {
@@ -266,7 +267,7 @@
     "shortTitle": "Patellofemoral pain exercises",
     "conditionName": "Patellofemoral pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "K3HxB6rAeDo",
       "title": "Patellofemoral Pain | Chondromalacia Patellae | Runner’s Knee (Education | Myths | Exercises)",
@@ -298,6 +299,7 @@
     "frequency": "3 nonconsecutive strength days per week",
     "equipment": "Stable chair, low step, optional loop band",
     "checkpoint": "Look for improvement by 6 to 8 weeks",
+    "trackerWeeks": 8,
     "goal": "More comfortable squatting, stairs, running, and sitting",
     "exercises": [
       {
@@ -375,7 +377,7 @@
     "shortTitle": "Rotator cuff-related shoulder exercises",
     "conditionName": "Rotator cuff-related shoulder pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "1Wy8jh4QQH8",
       "title": "Rotator Cuff Tear Rehab & Exercises (Shoulder Pain, Tendinitis, Impingement)",
@@ -497,7 +499,7 @@
     "shortTitle": "Midportion Achilles exercises",
     "conditionName": "Midportion Achilles tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-23",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
@@ -653,7 +655,7 @@
     "shortTitle": "Gluteal tendinopathy exercises",
     "conditionName": "Gluteal tendinopathy and lateral hip pain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "e_Kk-XqPWZo",
       "title": "Gluteal Tendinopathy / Greater Trochanteric Hip Bursitis (Education | Myths | Exercises)",
@@ -685,6 +687,7 @@
     "frequency": "Isometric most days; strength 3 nonconsecutive days per week",
     "equipment": "Stable chair, wall, optional loop band or belt",
     "checkpoint": "Initial trial of 8 weeks",
+    "trackerWeeks": 8,
     "goal": "More comfortable sleep, walking, stairs, and single-leg tasks",
     "exercises": [
       {
@@ -769,7 +772,7 @@
     "shortTitle": "Lateral ankle sprain exercises",
     "conditionName": "Lateral ankle sprain",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "ga_OAPf6IOI",
       "title": "How to Rehab a Sprained Ankle (Start to Finish)",
@@ -884,7 +887,7 @@
     "shortTitle": "Tennis elbow and common extensor exercises",
     "conditionName": "Lateral elbow tendinopathy and common extensor tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "aOueY1l_X0U",
       "title": "Tennis Elbow Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -1092,7 +1095,7 @@
     "shortTitle": "Golfer's elbow and common flexor exercises",
     "conditionName": "Medial elbow tendinopathy and common flexor tendinopathy",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "3CJMz0HoGXk",
       "title": "Golfer’s Elbow Rehab (Education | Myths | Stretching & Strengthening Exercises)",
@@ -1291,7 +1294,7 @@
     "shortTitle": "Frozen shoulder and adhesive capsulitis exercises",
     "conditionName": "Adhesive capsulitis and frozen shoulder",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "SV7exHYLVHU",
       "title": "BEST Exercises for Frozen Shoulder | Adhesive Capsulitis (Mobility, Stretches, Strength)",
@@ -1419,7 +1422,7 @@
     "conditionName": "Patellar tendinopathy in athletes",
     "audiences": ["athlete"],
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "e7oGNVUQi2I",
       "title": "Patellar Tendinopathy / Tendinitis / Tendinosis | Jumper’s Knee Rehab (Education, Myths, Exercises)",
@@ -1566,7 +1569,7 @@
     "conditionName": "Persistent or recurrent nonspecific low back pain",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "x71Y5ijW4DU",
       "title": "Lower Back Pain Rehab (Exercises | Education | Myths | Prevention)",
@@ -1698,7 +1701,7 @@
     "conditionName": "Hip osteoarthritis",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "x-O-m_WCtWw",
       "title": "Doctor of Physical Therapy Answers Your 10 Most Common Questions About Hip Osteoarthritis",
@@ -1836,7 +1839,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "7D50I7sdlXg",
       "title": "Hamstring Strain Rehab & Exercises (Strength | Running | Return to Sport)",
@@ -1979,7 +1982,7 @@
     "conditionName": "Plantar fasciopathy, commonly called plantar fasciitis, a common cause of plantar heel pain",
     "publishedDate": "2026-07-29",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "5D86b45yJzU",
       "title": "Plantar Fasciitis (Education | Myths | Stretching & Strengthening Exercises)",
@@ -2115,7 +2118,7 @@
     "conditionName": "Meniscus tear",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "Rr0g_b8Neq4",
       "title": "Meniscus Tear Rehab & Exercises (Stretching | Strength | Plyometrics)",
@@ -2150,6 +2153,7 @@
     "frequency": "Strength 3 to 4 days per week; comfortable mobility daily; easy aerobic activity most days",
     "equipment": "Stable chair, low step, counter, towel roll, and optional ankle weight",
     "checkpoint": "Review motion, swelling, and function after 6 to 8 weeks",
+    "trackerWeeks": 8,
     "goal": "Comfortable walking, stairs, squatting, and return to meaningful activity",
     "exercises": [
       {
@@ -2251,7 +2255,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "sKZcTjlxk-Q",
       "title": "How To Return Back To Sport After An Injury (ACL, Meniscus, MCL, Ankle Sprain)",
@@ -2481,7 +2485,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "qJ1mrNXXjSo",
       "title": "IT Band Pain / Iliotibial Band Friction Syndrome (Myth Busting | Exercises | Rehab)",
@@ -2516,6 +2520,7 @@
     "frequency": "Strength 2 to 3 nonconsecutive days per week; run-walk every other day when ready",
     "equipment": "Stable chair or counter, low step, mat, and optional resistance band",
     "checkpoint": "Reassess running tolerance after 6 to 8 weeks",
+    "trackerWeeks": 8,
     "goal": "Return to continuous running without escalating lateral knee pain",
     "exercises": [
       {
@@ -2605,7 +2610,7 @@
     "conditionName": "Peroneal tendinopathy",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "0fsR5-oqcVU",
       "title": "Peroneal Tendinopathy / Tendinitis: Causes & Treatment (Education | Strengthening | Stretching)",
@@ -2730,7 +2735,7 @@
     "conditionName": "Tibialis posterior tendinopathy",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "NKeQHV85QLc",
       "title": "Tibialis Posterior Tendinopathy | Tendinitis | Dysfunction | Pain (Exercises, Rehab, Strengthening)",
@@ -2857,7 +2862,7 @@
     "conditionName": "Thumb carpometacarpal osteoarthritis",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": null,
     "metaDescription": "Printable thumb CMC osteoarthritis exercises and brace guidance, with joint protection, gentle strength, symptom rules, and clear progression.",
     "breadcrumb": "Thumb CMC osteoarthritis",
@@ -2885,6 +2890,7 @@
     "frequency": "Mobility most days; strengthening 2 to 3 days per week",
     "equipment": "Table, optional light elastic loop, soft sponge or putty, and a well-fitting thumb CMC orthosis if helpful",
     "checkpoint": "Review function and symptoms after 6 to 8 weeks",
+    "trackerWeeks": 8,
     "goal": "Easier gripping, pinching, writing, opening, carrying, and daily hand use",
     "exercises": [
       {
@@ -2979,7 +2985,7 @@
     "conditionName": "De Quervain tenosynovitis",
     "publishedDate": "2026-07-30",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": null,
     "metaDescription": "De Quervain exercises, thumb-spica brace guidance, activity changes, symptom rules, and evidence-informed options for thumb-side wrist pain.",
     "breadcrumb": "De Quervain tenosynovitis",
@@ -3101,7 +3107,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "ga_OAPf6IOI",
       "title": "How to Rehab a Sprained Ankle (Start to Finish)",
@@ -3245,7 +3251,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "K3HxB6rAeDo",
       "title": "Patellofemoral Pain | Chondromalacia Patellae | Runner’s Knee (Education | Myths | Exercises)",
@@ -3385,7 +3391,7 @@
     "audiences": ["athlete"],
     "publishedDate": "2026-08-28",
     "reviewedDate": "2026-08-28",
-    "modifiedDate": "2026-12-23",
+    "modifiedDate": "2026-12-25",
     "video": {
       "id": "DnxahqgsAEw",
       "title": "Achilles Tendinopathy / Tendinitis / Tendinosis | Heel Pain Rehab (Education, Myths, Exercises)",
@@ -3547,7 +3553,7 @@
     "shortTitle": "Insertional Achilles exercises",
     "conditionName": "Insertional Achilles tendinopathy",
     "publishedDate": "2026-11-17",
-    "modifiedDate": "2026-12-23",
+    "modifiedDate": "2026-12-25",
     "reviewStatus": "pending",
     "metaDescription": "Flat-floor calf exercises for diagnosed insertional Achilles pain, from first holds to weights, running, and sport. Use your mornings to guide each step.",
     "breadcrumb": "Insertional Achilles exercises",
@@ -3808,7 +3814,7 @@
     "shortTitle": "Proximal hamstring exercises",
     "conditionName": "Proximal hamstring tendinopathy",
     "publishedDate": "2026-11-17",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "reviewStatus": "pending",
     "metaDescription": "Exercises for diagnosed proximal hamstring tendinopathy. Adjust sitting pressure, build hamstring strength, and gradually return to bending and walking uphill.",
     "breadcrumb": "Proximal hamstring exercises",
@@ -3993,7 +3999,7 @@
       "athlete"
     ],
     "publishedDate": "2026-11-17",
-    "modifiedDate": "2026-12-12",
+    "modifiedDate": "2026-12-25",
     "metaDescription": "Plan a return to overhand throwing after rotator cuff pain. Set the throw count and distance with your clinician and know when soreness means you need a rest day.",
     "breadcrumb": "Return to throwing",
     "kicker": "Shoulder rehabilitation · Athlete progression",

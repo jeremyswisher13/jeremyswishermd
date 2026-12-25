@@ -149,13 +149,16 @@ export function mountExerciseTimer(parent, presets, announce) {
     let timeout = null, deadline = 0, pausedMs = 0, running = false, trigger = null, phase = '';
     const clear = () => { if (timeout !== null) window.clearTimeout(timeout); timeout = null; };
     const controls = node('div', 'hep-session-actions');
+    function pauseCountdown() {
+        if (!running) return;
+        pausedMs = Math.max(0, deadline - Date.now());
+        // A pause can arrive before a delayed update reconciles expiry.
+        if (pausedMs === 0) { tick(); return; }
+        running = false; pause.textContent = 'Resume'; tick(); report('Timer paused.');
+    }
     const pause = makeButton('Pause', () => {
-        if (running) {
-            pausedMs = Math.max(0, deadline - Date.now());
-            // A click can arrive before a delayed update reconciles expiry.
-            if (pausedMs === 0) { tick(); return; }
-            running = false; pause.textContent = 'Resume'; tick(); report('Timer paused.');
-        } else if (pausedMs > 0) {
+        if (running) pauseCountdown();
+        else if (pausedMs > 0) {
             deadline = Date.now() + pausedMs; running = true; pause.textContent = 'Pause';
             tick(); report('Timer resumed.');
         }
@@ -213,5 +216,5 @@ export function mountExerciseTimer(parent, presets, announce) {
     timer.append(output, controls);
     if (!announce) timer.append(status);
     parent.append(timer);
-    return { cleanup: stop, get active() { return running || pausedMs > 0; } };
+    return { pause: pauseCountdown, cleanup: stop, get active() { return running || pausedMs > 0; } };
 }

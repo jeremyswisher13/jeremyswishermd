@@ -30,12 +30,18 @@ for (const width of [320, 390, 820, 1280]) {
         await localOnly(context, baseURL);
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/home-exercise-programs/');
-        const share = page.getByRole('link', { name: 'Share a program', exact: true });
+        const share = page.getByRole('link', { name: 'Share a program by link or QR code', exact: true });
         await expect(share).toHaveCount(1);
-        await expect(page.locator('#programs').getByRole('link', { name: 'Share a program', exact: true })).toBeVisible();
-        await share.scrollIntoViewIfNeeded();
+        await expect(share).toHaveAttribute('href', '../share-program/');
+        await page.getByRole('link', { name: 'Find a program', exact: true }).click();
         await expect(share).toBeInViewport();
-        const bounds = await share.boundingBox();
+        // Compare both positions in the same frame, even during a smooth jump.
+        const bounds = await share.evaluate(link => {
+            const { width, height, bottom } = link.getBoundingClientRect();
+            const searchTop = document.getElementById('hep-program-search').getBoundingClientRect().top;
+            return { width, height, bottom, searchTop };
+        });
+        expect(bounds.bottom).toBeLessThanOrEqual(bounds.searchTop);
         expect(bounds.height).toBeGreaterThanOrEqual(44);
         expect(bounds.width).toBeGreaterThanOrEqual(44);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -52,7 +58,7 @@ test('mobile library sharing link works without JavaScript', async ({ browser, b
         await localOnly(context, baseURL);
         const page = await context.newPage();
         await page.goto(new URL('/home-exercise-programs/', baseURL).href);
-        await page.getByRole('link', { name: 'Share a program', exact: true }).click();
+        await page.getByRole('link', { name: 'Share a program by link or QR code', exact: true }).click();
         await expect(page).toHaveURL(/\/share-program\/$/);
         await expect(page.locator('[data-clinic-fallback]')).toBeVisible();
     } finally {
@@ -70,6 +76,7 @@ test('clinic tool starts with an explicit choice and shares every maintained can
     await page.goto('/share-program/');
     const select = page.getByLabel('Home exercise program', { exact: true });
     await expect(select).toHaveValue('');
+    await expect(page.getByRole('link', { name: 'Browse the full exercise library' })).toHaveCount(1);
     await expect(select.locator('option')).toHaveCount(programs.length + 1);
     await expect(page.locator('[data-clinic-card]')).toBeHidden();
     await expect(page.locator('[data-clinic-selection]')).toBeHidden();
@@ -79,6 +86,7 @@ test('clinic tool starts with an explicit choice and shares every maintained can
         await expect(page.locator('[data-clinic-title]')).toHaveText(program.title);
         await expect(page.locator('[data-clinic-selection]')).toBeVisible();
         await expect(page.locator('[data-clinic-selection]')).toHaveText(program.title);
+        await expect(page.locator('[data-clinic-status]')).toHaveText('Card ready to share.');
         await expect(page.getByLabel('Program link', { exact: true })).toHaveValue(canonical(program));
         await expect(page.locator('[data-clinic-open]')).toHaveAttribute('href', canonical(program));
         await expect(page.locator('[data-clinic-card-url]')).toHaveText(canonical(program));
@@ -106,7 +114,7 @@ test('clinic tool starts with an explicit choice and shares every maintained can
     await expect(page.locator('[data-clinic-card]')).toBeHidden();
     await expect(page.locator('[data-clinic-selection]')).toBeHidden();
     await expect(page.locator('[data-clinic-selection]')).toHaveText('');
-    await expect(page.locator('[data-clinic-status]')).toHaveText('Choose a program to create its card.');
+    await expect(page.locator('[data-clinic-status]')).toBeEmpty();
     expect(externalRequests).toEqual([]);
     expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
 });
@@ -333,6 +341,16 @@ test('keyboard controls, mobile layout, and accessibility remain usable for a lo
     await expect(select).toHaveValue(programs[0].slug);
     await expect(page.locator('[data-clinic-card]')).toBeVisible();
     await select.selectOption('advanced-meniscus-rehabilitation-exercises');
+    const title = page.locator('[data-clinic-selection]');
+    await expect(title).toHaveAttribute('aria-hidden', 'true');
+    await expect(select).toHaveAccessibleDescription(await page.locator('#clinic-choice-help').innerText());
+    await select.scrollIntoViewIfNeeded();
+    expect(await title.boundingBox()).toEqual(await select.boundingBox());
+    expect(await title.evaluate(element => {
+        const { left, top, width, height } = element.getBoundingClientRect();
+        return element.scrollWidth <= element.clientWidth && element.scrollHeight <= element.clientHeight
+            && document.elementFromPoint(left + width / 2, top + height / 2) === document.getElementById('clinic-program');
+    })).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.getByRole('button', { name: 'Copy program link', exact: true }).focus();
     await expect(page.getByRole('button', { name: 'Copy program link', exact: true })).toBeFocused();

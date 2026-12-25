@@ -10,6 +10,8 @@ const exerciseProgramsWithoutVideo = exercisePrograms.filter((program) => !progr
 
 const siteRoutes = [
   { name: 'homepage', path: '/', status: 200 },
+  { name: 'research and innovation', path: '/research/', status: 200 },
+  { name: 'athlete travel', path: '/athlete-travel/', status: 200 },
   { name: 'PRP guide', path: '/prp-knee-osteoarthritis/', status: 200 },
   { name: 'A2M evidence guide', path: '/a2m-knee-osteoarthritis/', status: 200 },
   { name: 'exercise library', path: '/home-exercise-programs/', status: 200 },
@@ -189,6 +191,32 @@ test('exercise library combines athlete, region, and search filters and resets c
   await expect(status).toHaveText('Showing all 28 programs.');
 });
 
+test('phone body-area filters show all eight choices without sideways scrolling', async ({ page }) => {
+  await blockThirdPartyRequests(page);
+  await page.goto('/home-exercise-programs/');
+  const group = page.getByRole('radiogroup');
+  await expect(group.locator('label')).toHaveCount(8);
+  for (const width of [320, 375, 430, 560, 640, 759]) {
+    await page.setViewportSize({ width, height: 740 });
+    await group.evaluate(element => element.scrollIntoView({ block: 'center' }));
+    await expect(group).toBeInViewport({ ratio: 1 });
+    expect(await group.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return element.scrollWidth <= element.clientWidth
+        && [...element.querySelectorAll('label')].every(label => {
+          const rect = label.getBoundingClientRect();
+          return rect.left >= bounds.left && rect.right <= bounds.right && rect.height >= 44
+            && label.scrollWidth <= label.clientWidth;
+        });
+    }), `body-area choices at ${width}px`).toBe(true);
+  }
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await expect.poll(() => group.evaluate(element => [...element.querySelectorAll('label')].every(label => (
+    label.offsetWidth === element.clientWidth && label.scrollWidth <= label.clientWidth
+  )))).toBe(true);
+});
+
 test('phone body-area filters keep the focused choice visible during keyboard navigation', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await blockThirdPartyRequests(page);
@@ -296,7 +324,7 @@ test('exercise search finds every program by its full heading, clinic title and 
   }
 });
 
-test('exercise library sports links reach the athlete toggle or the complete fallback list', async ({ browser }) => {
+test('exercise library sports links open eight athlete programs or the complete fallback list', async ({ browser }) => {
   const athletePaths = exercisePrograms.filter(program => program.audiences?.includes('athlete'))
     .map(program => `../${program.slug}/`).sort();
   for (const mode of ['disabled', 'blocked', 'enabled']) {
@@ -314,22 +342,73 @@ test('exercise library sports links reach the athlete toggle or the complete fal
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
         if (mode === 'enabled') {
           await expect(target.locator('label')).toBeInViewport();
-          await target.locator('label').click();
-          await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(8);
+          await expect(target.getByRole('checkbox')).toBeChecked();
+          const cards = page.locator('#program-grid .program-card:visible');
+          await expect(cards).toHaveCount(8);
+          expect(await cards.evaluateAll(links => links.map(link => link.getAttribute('href')).sort())).toEqual(athletePaths);
           await expect(page.locator('.program-card:visible .program-card-label').filter({ hasText: 'Includes early rehab' })).toHaveCount(3);
           await expect(page.locator('.program-card:visible .program-card-label').filter({ hasText: 'After foundation rehab' })).toHaveCount(5);
+          const reset = page.getByRole('button', { name: 'Show all 28 programs' });
+          await expect(reset).toBeInViewport();
+          await reset.click();
+          await expect(page).toHaveURL(/\/home-exercise-programs\/$/);
+          await expect(target.getByRole('checkbox')).not.toBeChecked();
+          await expect(cards).toHaveCount(28);
+          await expect(cards.first()).toBeFocused();
+          await expect(reset).toBeHidden();
         } else {
           await expect(target.locator('h3')).toBeInViewport();
           const paths = await target.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')).sort());
           expect(paths).toEqual(athletePaths);
           await expect(target.locator('ul').first().locator('a')).toHaveCount(3);
           await expect(target.locator('ul').last().locator('a')).toHaveCount(5);
+          await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(28);
         }
       }
     } finally {
       await context.close();
     }
   }
+});
+
+test('the athlete link works from within the library and resets cleanly on reload', async ({ page }) => {
+  await blockThirdPartyRequests(page);
+  await page.goto('/home-exercise-programs/');
+  const cards = page.locator('#program-grid .program-card:visible');
+  await expect(cards).toHaveCount(28);
+  await page.goto('/home-exercise-programs/#athlete-programs');
+  await expect(cards).toHaveCount(8);
+  await page.locator('[data-program-reset]').click();
+  await page.reload();
+  await expect(cards).toHaveCount(28);
+  await expect(page.locator('#hep-athlete-only')).not.toBeChecked();
+});
+
+test('returning through browser history respects changes made after following a sports link', async ({ page }) => {
+  await blockThirdPartyRequests(page);
+  await page.goto('/basketball-medicine/');
+  await page.locator('a[href="../home-exercise-programs/#athlete-programs"]').click();
+  const cards = page.locator('#program-grid .program-card:visible');
+  await expect(cards).toHaveCount(8);
+  await cards.first().click();
+  await expect(page).toHaveURL(/\/patellofemoral-pain-return-to-running-exercises\/$/);
+  await page.goBack();
+  await expect(cards).toHaveCount(8);
+  await page.locator('label[for="hep-athlete-only"]').click();
+  await page.locator('label[for="hep-filter-back"]').click();
+  await expect(cards).toHaveCount(1);
+  await cards.first().click();
+  await expect(page).toHaveURL(/\/low-back-pain-exercises\/$/);
+  await page.goBack();
+  await expect(page.locator('#hep-athlete-only')).not.toBeChecked();
+  await expect(page.locator('#hep-filter-back')).toBeChecked();
+  await expect(cards).toHaveCount(1);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/basketball-medicine\/$/);
+  await page.goForward();
+  await expect(page.locator('#hep-athlete-only')).not.toBeChecked();
+  await expect(page.locator('#hep-filter-back')).toBeChecked();
+  await expect(cards).toHaveCount(1);
 });
 
 test('exercise search finds maintained programs for common phrasing and word forms', async ({ page }) => {
@@ -729,6 +808,23 @@ for (const program of exercisePrograms) {
     await expect(page.locator('#response')).toBeVisible();
     await expect(page.locator('#progress')).toBeVisible();
     await expect(page.locator('.print-progress-tracker')).toBeVisible();
+    // Verify the checkpoint independently of the generator's trackerWeeks setting.
+    const weeks = /\b8 weeks\b/.test(program.checkpoint) ? 8 : 6;
+    const trackerRows = page.locator('.print-progress-tracker tbody tr');
+    await expect(trackerRows).toHaveCount(weeks);
+    const rows = await trackerRows.evaluateAll(items => items.map(row => ({
+      week: row.querySelector('th[scope="row"]').innerText,
+      sessions: Array.from(row.querySelectorAll('input[type="checkbox"]'), box =>
+        box.checkVisibility() && box.getAttribute('aria-label')),
+      days: row.querySelector('.daily-checks').textContent,
+      notes: row.cells[5].innerText,
+    })));
+    expect(rows).toEqual(Array.from({ length: weeks }, (_, index) => ({
+      week: String(index + 1),
+      sessions: [1, 2, 3].map(session => `Week ${index + 1} session ${session}`),
+      days: 'MTWTFSS',
+      notes: '',
+    })));
     await expect(page.locator('.print-program-footer')).toBeVisible();
     await expect(page.locator('.navbar')).toBeHidden();
     await expect(page.locator('[data-print-program]').first()).toBeHidden();

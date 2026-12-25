@@ -6,7 +6,7 @@
     padding: 0 var(--landing-gutter) 80px;
 }
 .clinic-share-page .breadcrumb { padding-inline: 0; }
-.clinic-intro { max-width: 760px; padding: 32px 0 40px; }
+.clinic-intro { max-width: 760px; padding: 32px 0 6px; }
 .clinic-intro .landing-kicker { margin-bottom: 20px; }
 .clinic-intro h1 {
     font-family: var(--font-display);
@@ -16,15 +16,23 @@
     line-height: 1;
 }
 .clinic-intro > p:last-child { margin-top: 22px; max-width: 650px; color: var(--color-text-light); }
-.clinic-fallback { padding: 24px; border: 1px solid var(--color-border); }
+.clinic-fallback { margin-bottom: 22px; }
+.clinic-library-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-primary-dark); font-size: .86rem; font-weight: 600; text-underline-offset: 4px; }
 .clinic-workspace { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border-top: 1px solid var(--color-border); }
 .clinic-controls { padding: 30px 40px 0 0; }
 .clinic-step { color: var(--color-accent-dark); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .clinic-controls h2, .clinic-preview-heading h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.9rem; line-height: 1.1; margin: 12px 0 24px; letter-spacing: -.025em; }
 .clinic-controls label { display: block; margin-bottom: 8px; color: var(--color-dark); font-size: .82rem; font-weight: 600; }
-.clinic-controls select, .clinic-controls textarea { display: block; width: 100%; min-width: 0; max-width: 100%; border: 1px solid #a69e91; border-radius: 4px; background: #fffdf9; font: inherit; color: var(--color-dark); }
-.clinic-controls select { min-height: 50px; padding: 12px 10px; font-size: .9rem; text-overflow: ellipsis; }
-.clinic-selected-title { margin-top: 12px; font-size: .9rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
+.clinic-controls select, .clinic-selected-title, .clinic-controls textarea { display: block; width: 100%; min-width: 0; max-width: 100%; border: 1px solid #a69e91; border-radius: 4px; background: #fffdf9; font: inherit; color: var(--color-dark); }
+/* Let the full title wrap over the select's single-line value. The native
+   select still handles touch, mouse, keyboard and assistive technology. */
+.clinic-picker { display: grid; grid-template-columns: minmax(0, 1fr); }
+.clinic-picker > * { grid-area: 1 / 1; min-height: 50px; padding: 12px 10px; }
+/* WebKit can include the unwrapped native option in the page's scroll width.
+   Contain that text only. The adjacent title wraps and remains fully visible. */
+.clinic-controls select { height: 100%; cursor: pointer; overflow: clip; contain: paint; text-overflow: ellipsis; }
+.clinic-picker .clinic-selected-title { position: relative; padding-right: 34px; font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; pointer-events: none; }
+.clinic-selected-title::after { content: ""; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-75%) rotate(45deg); }
 .clinic-help { color: var(--color-text-light); font-size: .78rem; line-height: 1.6; }
 .clinic-controls > .clinic-help { margin-top: 12px; }
 .clinic-actions { display: grid; gap: 10px; margin-top: 26px; }
@@ -32,9 +40,8 @@
 .clinic-actions label { margin: 14px 0 -2px; }
 .clinic-controls textarea { padding: 12px; resize: vertical; font-size: .8rem; line-height: 1.6; overflow-wrap: anywhere; word-break: break-all; }
 .clinic-controls :is(select, textarea, button, a):focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 4px; }
-.clinic-status { min-height: 3em; margin-top: 22px; font-size: .83rem; font-weight: 600; line-height: 1.55; }
+.clinic-status:not(:empty) { margin-top: 22px; font-size: .83rem; font-weight: 600; line-height: 1.55; }
 .clinic-privacy { padding-top: 20px; border-top: 1px solid var(--color-border); margin-top: 22px; font-size: .76rem; line-height: 1.65; color: var(--color-text-light); }
-.clinic-library-link { display: inline-block; margin-top: 16px; color: var(--color-primary-dark); font-size: .83rem; font-weight: 600; text-underline-offset: 4px; }
 .clinic-preview { padding: 30px 0 0 40px; border-left: 1px solid var(--color-border); }
 .clinic-empty { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 54px 24px; border: 1px dashed #b7afa1; min-height: 380px; align-content: center; }
 .clinic-empty-mark { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--color-border); border-radius: 50%; color: var(--color-primary-dark); font-size: 2rem; }
@@ -56,6 +63,7 @@
 @media (max-width: 760px) {
     .clinic-workspace { grid-template-columns: minmax(0, 1fr); }
     .clinic-controls { padding-right: 0; }
+    .clinic-controls textarea, .clinic-controls select { font-size: max(1rem, 16px); }
     .clinic-preview { margin-top: 34px; padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
     .clinic-intro { padding-top: 22px; }
 }

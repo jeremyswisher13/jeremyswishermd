@@ -100,7 +100,7 @@ for (const width of [320, 390]) {
 
 test('the mobile exercise library sharing entry reaches a usable chooser', async ({ page }) => {
   await page.goto('/home-exercise-programs/');
-  const share = page.getByRole('link', { name: 'Share a program', exact: true });
+  const share = page.getByRole('link', { name: 'Share a program by link or QR code', exact: true });
   await expect(share).toHaveCount(1);
   await expect(share).toBeVisible();
   const bounds = await share.boundingBox();
@@ -168,7 +168,17 @@ test('mobile sharing renders the canonical QR link and supports clipboard denial
   await expect(link).toBeFocused();
   expect(await link.evaluate(element => element.value.slice(element.selectionStart, element.selectionEnd))).toBe(canonical);
   await expect(page.locator('[data-clinic-status]')).toContainText('The program link is selected');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const layout = await page.evaluate(() => ({
+    viewport: innerWidth,
+    width: document.documentElement.scrollWidth,
+    overflow: Array.from(document.querySelectorAll('body *'))
+      .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+      .map(el => el.id || el.className || el.tagName).slice(0, 12),
+  }));
+  expect(layout.width, JSON.stringify(layout)).toBeLessThanOrEqual(layout.viewport);
+  await expect(page.locator('[data-clinic-selection]')).toBeVisible();
+  expect(await page.locator('[data-clinic-selection]').boundingBox())
+    .toEqual(await page.locator('#clinic-program').boundingBox());
 });
 
 test('the phone call bar appears mid-page and leaves the footer clear', async ({ page }) => {
@@ -187,4 +197,18 @@ test('the phone call bar appears mid-page and leaves the footer clear', async ({
   await page.evaluate(() => window.scrollTo(0, 3000));
   await expect(bar).toBeVisible();
   expect((await bar.boundingBox()).height).toBeLessThan(page.viewportSize().height * 0.2);
+});
+
+test('mobile appointment, referral and insurance links show the full heading after load', async ({ page }) => {
+  for (const id of ['insurance', 'scheduling', 'referrals']) {
+    await page.goto('/');
+    await page.locator('#home a[href="locations/#' + id + '"]').click();
+    await page.waitForURL('**/locations/#' + id);
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await expect.poll(() => page.locator('#' + id + ' h2').evaluate(heading => {
+      const rect = heading.getBoundingClientRect();
+      return rect.top >= document.querySelector('#navbar').getBoundingClientRect().bottom
+        && rect.bottom < innerHeight - 80;
+    })).toBe(true);
+  }
 });

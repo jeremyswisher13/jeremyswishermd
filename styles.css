@@ -3764,3 +3764,56 @@ html.mobile-nav-open body {
         font-size: min(0.875rem, 6.4vw);
     }
 }
+
+/* Home entry points follow the introductory text on narrow screens. */
+.patient-shortcuts {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--color-dark);
+}
+.patient-shortcuts a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 24px;
+    color: white;
+    font-size: .98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.patient-shortcuts a + a { border-left: 1px solid #465668; }
+.patient-shortcuts a:is(:hover, :focus-visible) { background: var(--color-primary-dark); }
+.patient-shortcuts a:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.patient-shortcuts .material-symbols-outlined { color: #a4d7f3; font-size: 1.25rem; }
+.hep-home-library-link, .footer-projects { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.footer-projects { margin-top: 22px; font-size: .84rem; }
+.footer-projects a { display: inline-flex; align-items: center; min-height: 36px; color: #e6edf4; text-underline-offset: 4px; }
+.footer-projects a:hover { color: white; text-decoration: underline; }
+.research-intro-link { min-height: 44px; margin-top: 12px; }
+.travel-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    align-items: center;
+    margin-top: clamp(44px, 6vw, 84px);
+    background: #f5f1e9;
+    scroll-margin-top: 22px;
+}
+.travel-feature img { width: 100%; height: auto; display: block; }
+.travel-feature > div { padding: clamp(28px, 4vw, 58px); }
+.travel-feature h3 { font: 500 clamp(2rem, 3.2vw, 3.4rem)/1.06 var(--font-display); letter-spacing: -.03em; color: var(--color-dark); }
+.travel-feature h3 + p { margin-block: 16px 24px; max-width: 50ch; }
+.travel-feature .btn, .travel-feature .text-link { display: flex; width: fit-content; white-space: normal; min-height: 44px; }
+.travel-feature .text-link { margin-block: 10px; }
+.travel-feature .tool-credit { font-size: .82rem; color: var(--color-text-light); }
+@media (max-width: 820px) {
+    .patient-shortcuts, .travel-feature { grid-template-columns: minmax(0, 1fr); }
+    .patient-shortcuts a { padding: 15px 26px; justify-content: space-between; }
+    .patient-shortcuts a + a { border: 0; border-top: 1px solid #465668; }
+    .travel-feature img { max-height: 400px; object-fit: cover; }
+    .travel-feature > div { padding: 26px 20px; }
+    .travel-feature .btn { font-size: .9rem; padding: 14px 16px; }
+}

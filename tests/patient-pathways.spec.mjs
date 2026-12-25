@@ -159,3 +159,71 @@ for (const width of [390, 820, 1280]) {
     });
   }
 }
+
+for (const width of [375, 390, 1440]) {
+  test(`location links keep the requested heading below the fixed header at ${width}px`, async ({ page, context, baseURL }) => {
+    await localOnly(context, baseURL);
+    await page.setViewportSize({ width, height: 810 });
+    for (const id of ['insurance', 'scheduling', 'referrals']) {
+      const checkHeading = async () => {
+        await expect.poll(() => page.locator('#' + id + ' h2').evaluate(heading => {
+          const rect = heading.getBoundingClientRect();
+          return rect.top >= document.querySelector('#navbar').getBoundingClientRect().bottom
+            && rect.bottom < innerHeight - 80;
+        })).toBe(true);
+      };
+      await page.goto('/');
+      await page.locator('#home a[href="locations/#' + id + '"]').click();
+      await page.waitForURL('**/locations/#' + id);
+      await page.waitForLoadState('load');
+      await checkHeading();
+      // A late change above the anchor must not hide the heading on a cold load.
+      await page.evaluate(() => {
+        document.documentElement.style.overflowAnchor = 'none';
+        document.querySelector('#clinics').style.marginBottom = '-230px';
+      });
+      await checkHeading();
+      await page.reload();
+      await checkHeading();
+    }
+  });
+}
+
+test('initial location alignment leaves deliberate scrolling alone', async ({ page, context, baseURL }) => {
+  await localOnly(context, baseURL);
+  await page.goto('/locations/#insurance');
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => page.locator('#insurance h2').evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThan(0);
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('scrollend'));
+    document.body.style.paddingBottom = '100px';
+  });
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  expect((await page.locator('#insurance h2').boundingBox()).y).toBeLessThan(0);
+});
+
+test('patients can find the library and researchers can reach the independent travel resource', async ({ page, context, baseURL }) => {
+  await localOnly(context, baseURL);
+  await page.goto('/');
+  const shortcuts = page.getByRole('navigation', { name: 'Patient shortcuts' });
+  await expect(shortcuts.locator('a')).toHaveCount(3);
+  await expect(shortcuts.getByText('Explore your injury')).toHaveAttribute('href', '#expertise');
+  await expect(page.locator('#home a[href*="herolabsportsmedicine.com"]')).toHaveCount(0);
+  await shortcuts.getByText('Find an exercise program').click();
+  await expect(page).toHaveURL(/home-exercise-programs\/#programs$/);
+  await expect(page.locator('#programs')).toBeInViewport();
+  await page.goto('/#publications');
+  await expect(page.locator('#pubFullList')).toBeHidden();
+  const sample = 'https://herolabsportsmedicine.com/app/#sample-trip';
+  await expect(page.locator('#hero-app .btn')).toHaveAttribute('href', sample);
+  await page.locator('#publications a[href="research/"]').click();
+  await expect(page.locator('.research-reading article')).toHaveCount(5);
+  await page.locator('main a[href="../athlete-travel/"]').click();
+  await expect(page.locator('.trip-schedule dt')).toHaveCount(6);
+  await expect(page.locator('.research-tool a')).toHaveAttribute('href', sample);
+  for (const sport of ['basketball', 'pickleball']) {
+    await page.goto('/' + sport + '-medicine/');
+    await expect(page.locator('#player-guides a[href="' + sample + '"]')).toBeVisible();
+    await expect(page.locator('#appointments a[href*="herolabsportsmedicine.com"]')).toHaveCount(0);
+  }
+});
