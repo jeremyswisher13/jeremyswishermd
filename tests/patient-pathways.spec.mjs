@@ -215,15 +215,53 @@ test('patients can find the library and researchers can reach the independent tr
   await page.goto('/#publications');
   await expect(page.locator('#pubFullList')).toBeHidden();
   const sample = 'https://herolabsportsmedicine.com/app/#sample-trip';
-  await expect(page.locator('#hero-app .btn')).toHaveAttribute('href', sample);
+  await expect(page.locator('#hero-app .hero-preview')).toHaveAttribute('href', sample);
   await page.locator('#publications a[href="research/"]').click();
   await expect(page.locator('.research-reading article')).toHaveCount(5);
   await page.locator('main a[href="../athlete-travel/"]').click();
   await expect(page.locator('.trip-schedule dt')).toHaveCount(6);
-  await expect(page.locator('.research-tool a')).toHaveAttribute('href', sample);
+  await expect(page.locator('.research-tool .hero-preview')).toHaveAttribute('href', sample);
   for (const sport of ['basketball', 'pickleball']) {
     await page.goto('/' + sport + '-medicine/');
     await expect(page.locator('#player-guides a[href="' + sample + '"]')).toBeVisible();
     await expect(page.locator('#appointments a[href*="herolabsportsmedicine.com"]')).toHaveCount(0);
+  }
+});
+
+test('HERO download badges and sports links go directly to the app without entering the appointment flow', async ({ page, context, baseURL }) => {
+  await localOnly(context, baseURL);
+  const store = 'https://apps.apple.com/us/app/hero-recovery-performance/id6826496101';
+  for (const path of ['/', '/research/', '/athlete-travel/', '/basketball-medicine/', '/pickleball-medicine/']) {
+    await page.goto(path);
+    const link = page.locator('a[href="' + store + '"]');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAccessibleName(/download HERO on the App Store/i);
+    await expect(page.locator('#navLinks, #home, #appointments').locator('a[href*="apps.apple.com"]')).toHaveCount(0);
+    if (path.endsWith('-medicine/')) {
+      await expect(page.locator('#player-guides .court-travel a[href="' + store + '"]')).toBeVisible();
+      await expect(page.locator('.hero-download')).toHaveCount(0);
+      continue;
+    }
+
+    const badge = link.locator('img');
+    const qr = page.locator('.hero-download .hero-scan img');
+    await expect(badge).toHaveAttribute('src', /images\/hero-app-store-badge\.svg$/);
+    await expect(qr).toHaveAttribute('src', /images\/hero-app-store-qr\.png$/);
+    for (const width of [390, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      await link.scrollIntoViewIfNeeded();
+      await expect(badge).toBeVisible();
+      await expect.poll(() => badge.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      expect((await badge.boundingBox()).height).toBeGreaterThanOrEqual(40);
+      if (width < 1024) await expect(qr).toBeHidden();
+      else {
+        await expect(qr).toBeVisible();
+        await expect.poll(() => qr.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+        const { width: side, height } = await qr.boundingBox();
+        expect(side).toBe(height);
+        expect(side).toBeGreaterThanOrEqual(147);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
   }
 });

@@ -77,3 +77,61 @@
     .research-page .trip-schedule dl > div { padding-block: 4pt; }
     .trip-schedule, .travel-checklist, .research-reading article { break-inside: avoid; }
 }
+
+/* Shared by the publication feature, research page and travel guide. */
+.hero-download {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px clamp(28px, 4vw, 62px);
+    margin-top: 24px;
+}
+.hero-download > div { min-width: 0; }
+.hero-download .hero-store {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 14px;
+}
+.hero-download .hero-store img { display: block; width: auto; height: 52px; max-width: 100%; object-fit: contain; }
+.hero-download .hero-availability {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: .9rem;
+    line-height: 1.5;
+}
+.hero-download .hero-preview, .research-tool .hero-related {
+    display: inline-block;
+    padding-block: 10px;
+    color: var(--color-primary-dark);
+    font-size: .92rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .23em;
+}
+.hero-download .hero-preview:hover { text-decoration-thickness: 2px; }
+.hero-download .hero-scan { display: none; margin: 0; }
+.hero-download .hero-scan img { display: block; width: 147px; height: 147px; image-rendering: pixelated; }
+.hero-download figcaption {
+    margin-top: 6px;
+    text-align: center;
+    color: var(--color-text-light);
+    font-size: .8rem;
+    font-weight: 600;
+}
+@media screen and (min-width: 1024px) {
+    .hero-download .hero-scan { display: block; }
+    .research-reading + .research-tool {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+        column-gap: clamp(30px, 4vw, 60px);
+    }
+    .research-reading + .research-tool .hero-download {
+        grid-area: 1 / 2 / 5 / 3;
+        align-self: center;
+        justify-content: space-evenly;
+        column-gap: 24px;
+        margin-top: 0;
+    }
+}
+.research-tool .hero-related, .research-tool .hero-download + .tool-credit { margin-top: 20px; }
