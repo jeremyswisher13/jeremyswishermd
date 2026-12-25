@@ -292,13 +292,16 @@ function editStamps(record, field) {
 function mergeEntry(local, stored, pendingResponse) {
     const localResponse = local.responseUpdatedAt ?? local.updatedAt ?? 0;
     const storedResponse = stored.responseUpdatedAt ?? stored.updatedAt ?? 0;
-    const response = pendingResponse || localResponse > storedResponse
-        || (localResponse === storedResponse && local.response > stored.response) ? local : stored;
+    const takeLocalResponse = pendingResponse || localResponse > storedResponse
+        || (localResponse === storedResponse && local.response > stored.response);
+    const response = takeLocalResponse ? local : stored;
     // An older response-only edit has no independent stamp for its entry.
     // Its updatedAt cannot establish that the note or exercises changed.
     const localEntry = local.entryUpdatedAt ?? (pendingResponse ? 0 : local.updatedAt ?? 0);
     const storedEntry = stored.entryUpdatedAt ?? stored.updatedAt ?? 0;
-    const entry = localEntry > storedEntry ? local : localEntry < storedEntry || pendingResponse ? stored : response;
+    let entry = stored;
+    if (localEntry > storedEntry) entry = local;
+    else if (localEntry === storedEntry && !pendingResponse) entry = response;
     if (!pendingResponse && entry === response) return { ...entry };
     const entryUpdatedAt = Math.max(localEntry, storedEntry);
     const responseUpdatedAt = pendingResponse
@@ -1529,6 +1532,8 @@ function initializeGuidedSession(root, program) {
         if (moveFocus) focusHeading(heading);
     }
     function showDiscardConfirmation() {
+        // Choosing Keep editing must never trigger a save on the way back.
+        state.requireExplicitSave = true;
         const heading = focusHeadingElement('Discard this session?');
         const actions = element('div', 'hep-session-actions');
         actions.append(button('Keep editing', () => renderFinish(true), 'data-hep-cancel-discard'),
@@ -1562,6 +1567,8 @@ function initializeGuidedSession(root, program) {
 
     function returnToSession() {
         if (!state.started) { renderIntro(); return; }
+        // A suspended tab can resume before its storage event arrives.
+        try { observeProgressClear(readClearRevision()); } catch { /* Keep the active session usable. */ }
         if (state.resumeView === 'finish') renderFinish(true);
         else if (state.exerciseTimer?.active) {
             state.view = 'exercise';

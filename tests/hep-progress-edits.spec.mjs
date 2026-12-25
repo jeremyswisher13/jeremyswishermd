@@ -53,6 +53,29 @@ test('first finish keeps a draft private until it is explicitly saved or discard
   await expect(view).toBeHidden();
 });
 
+test('resume detects a cleared log even before a suspended tab receives storage events', async ({ page }) => {
+  await finish(page);
+  await edit(page);
+  await player(page).locator('[data-hep-save]').click();
+  await player(page).locator('[data-hep-close]').click();
+  await expect(panel(page).locator('[data-hep-resume]')).toBeVisible();
+  // Same-window changes do not dispatch a storage event to this page.
+  await page.evaluate(key => {
+    localStorage.removeItem(key);
+    localStorage.setItem(key + ':clear', 'delayed-clear');
+  }, key);
+  await panel(page).locator('[data-hep-resume]').click();
+  await expect(player(page).locator('[data-hep-save]')).toBeVisible();
+  await expect(player(page).locator('#hep-session-goal')).toHaveValue('');
+  await expect(player(page).locator('#hep-session-notes')).toHaveValue('Evening walk');
+  await player(page).locator('[data-hep-finish]').click();
+  await player(page).locator('[data-hep-confirm-discard]').click();
+  await panel(page).locator('[data-hep-log]').click();
+  await expect(page.locator('[data-hep-storage]')).not.toBeChecked();
+  await expect(panel(page).locator('[data-hep-entry]')).toHaveCount(0);
+  expect(await read(page)).toBeNull();
+});
+
 for (const clearInPeer of [false, true]) {
   test(`clearing in ${clearInPeer ? 'another' : 'this'} tab keeps the paused session out of a re-enabled log`, async ({ page, context }) => {
     const view = player(page);

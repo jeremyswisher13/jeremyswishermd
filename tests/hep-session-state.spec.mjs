@@ -162,6 +162,9 @@ test('an invalid date can be corrected after resuming a session with saving enab
   await panel(page).locator('[data-hep-resume]').click();
   await expect(player.locator('#hep-session-date')).toBeVisible();
   await player.locator('#hep-session-date').fill('2026-10-20');
+  await player.locator('[data-hep-finish]').click();
+  await player.locator('[data-hep-cancel-discard]').click();
+  expect((await store(page)).records).toEqual([]);
   await player.locator('[data-hep-save]').click();
   expect((await store(page)).records[0].date).toBe('2026-10-20');
 });
