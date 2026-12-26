@@ -208,7 +208,7 @@ function renderRelated(items) {
     ].filter(Boolean).join('\n')).join('\n');
 }
 
-function validateVideo(video, slug) {
+function validateVideo({ video, slug, exercises }) {
     if (!video) return;
 
     for (const field of ['id', 'title', 'description', 'caution']) {
@@ -219,6 +219,11 @@ function validateVideo(video, slug) {
 
     if (!youtubeIdPattern.test(video.id)) {
         throw new Error('Invalid YouTube video ID for ' + slug + ': ' + video.id);
+    }
+
+    if (video.exercise !== undefined && (!exercises.some(item => item.name === video.exercise)
+        || !Number.isInteger(video.startSeconds) || !Number.isInteger(video.endSeconds))) {
+        throw new Error('A movement demonstration needs a matching exercise and a timed segment for ' + slug);
     }
 
     if (video.startSeconds !== undefined || video.endSeconds !== undefined) {
@@ -265,6 +270,12 @@ function chapterTime(seconds) {
 function renderVideoSection(video) {
     if (!video) return '';
 
+    const demonstration = Boolean(video.exercise);
+    const heading = demonstration ? escapeHtml(video.exercise) + ' demonstration' : 'See the movement principles in context.';
+    const guidance = demonstration
+        ? '                        <p class="section-intro" id="video-guidance">' + escapeHtml(video.caution) + ' The written program below remains the prescription.</p>'
+        : '                        <p class="section-intro">The written program below remains the prescription. This independent third-party video adds a visual explanation of the condition and common exercise options.</p>';
+    const describedBy = demonstration ? ' aria-describedby="video-guidance"' : '';
     const chapterQuery = Number.isInteger(video.startSeconds) ? '&t=' + video.startSeconds + 's' : '';
     const watchUrl = 'https://www.youtube.com/watch?v=' + video.id + chapterQuery;
     const timingAttributes = Number.isInteger(video.startSeconds)
@@ -277,15 +288,15 @@ function renderVideoSection(video) {
     return [
         '                    <section class="content-section no-print video-section" id="video" aria-labelledby="video-section-title">',
         '                        <p class="section-label">Optional video companion</p>',
-        '                        <h2 id="video-section-title">See the movement principles in context.</h2>',
-        '                        <p class="section-intro">The written program below remains the prescription. This independent third-party video adds a visual explanation of the condition and common exercise options.</p>',
+        '                        <h2 id="video-section-title">' + heading + '</h2>',
+        guidance,
         '                        <figure class="video-resource" data-video-resource data-video-id="' + escapeHtml(video.id) + '" data-video-title="' + escapeHtml(video.title) + '"' + timingAttributes + '>',
         '                            <div class="video-stage" data-video-stage>',
         '                                <div class="video-facade">',
         '                                    <p class="video-facade-label">E3 Rehab video</p>',
         '                                    <h3>' + escapeHtml(video.title) + '</h3>',
         '                                    <p class="video-facade-byline">Third-party educational resource</p>',
-        '                                    <button class="video-load-button" type="button" data-load-video data-analytics-event="exercise_video_load">',
+        '                                    <button class="video-load-button" type="button" data-load-video data-analytics-event="exercise_video_load"' + describedBy + '>',
         '                                        <span class="video-play-mark" aria-hidden="true"></span>',
         '                                        <span>Load video player</span>',
         '                                    </button>',
@@ -294,14 +305,16 @@ function renderVideoSection(video) {
         '                            </div>',
         '                            <figcaption class="video-caption">',
         '                                <p>' + escapeHtml(video.description) + '</p>',
-        timingAttributes ? '                                <p>Suggested chapter from ' + chapterTime(video.startSeconds) + ' to ' + chapterTime(video.endSeconds) + '. YouTube may keep playing after this section.</p>' : '',
+        timingAttributes ? '                                <p>Suggested ' + (demonstration ? 'clip' : 'chapter') + ' from ' + chapterTime(video.startSeconds) + ' to ' + chapterTime(video.endSeconds) + '. YouTube may keep playing after this section.</p>' : '',
         '                                <a class="text-link" href="' + escapeHtml(watchUrl) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a>',
         '                            </figcaption>',
         '                        </figure>',
         '                        <p class="sr-only" data-video-status role="status" aria-live="polite"></p>',
         '                        <div class="video-use-note">',
         '                            <strong>Use with this program</strong>',
-        '                            <p>Use this video for education and technique, not as a second exercise program. Follow the exercises, dose, progression, and symptom rules on this page. Video examples are options, not additions. Links or promotions inside the video are provided by E3 Rehab and are not part of this program. ' + escapeHtml(video.caution) + '</p>',
+        demonstration
+            ? '                            <p>Use the clip to check technique. Follow the <a href="#program">written exercises</a> for how much to do and when to progress. Skip extra exercises and promotions in the full video.</p>'
+            : '                            <p>Use this video for education and technique, not as a second exercise program. Follow the exercises, dose, progression, and symptom rules on this page. Video examples are options, not additions. Links or promotions inside the video are provided by E3 Rehab and are not part of this program. ' + escapeHtml(video.caution) + '</p>',
         relatedLink,
         '                        </div>',
         '                    </section>'
@@ -405,7 +418,7 @@ for (const program of programs) {
     // the review date vouch for later wording.
     const updatedAfterReview = Boolean(reviewedDate) && modifiedDate !== program.reviewedDate;
     formatDate(program.publishedDate || '2026-07-17', program.slug, 'publishedDate');
-    validateVideo(program.video, program.slug);
+    validateVideo(program);
     const afterReviewNote = reviewedDate && program.reviewedDate < '2026-09-08'
         && program.sources.some(source => source.href?.includes('oa-guideline-summary-2026.pdf'))
         ? ' The 2026 American College of Rheumatology summary was added after that review.' : '';
@@ -525,14 +538,17 @@ for (const program of programs) {
     writeFileSync(join(outputDirectory, 'index.html'), html);
 }
 
-// Keep the library schedule and equipment synchronized with the full plans.
+// Keep the visible video cue, schedule and equipment synchronized with the full plans.
 const libraryPath = join(root, 'home-exercise-programs/index.html');
 const guides = new Map(programs.map(program => [program.slug, program]));
 const library = readFileSync(libraryPath, 'utf8').replace(
     /(<a class="program-card"[^>]*href="\.\.\/([a-z0-9-]+)\/">[\s\S]*?<\/p>)(?:\s*<dl class="plan-overview">[\s\S]*?<\/dl>)?/g,
     (_, head, slug) => {
         const program = guides.get(slug);
-        const card = head.replace(/(?: data-exercise-count="\d+")? href=/, ` data-exercise-count="${program.exercises.length}" href=`);
+        const cue = program.video ? ' <span class="program-video-cue">Video available</span>' : '';
+        const card = head
+            .replace(/(?: data-exercise-count="\d+")? href=/, ` data-exercise-count="${program.exercises.length}" href=`)
+            .replace(/(?: <span class="program-video-cue">[^<]*<\/span>)?<\/p>$/, cue + '</p>');
         return card + '\n        ' + planOverview(program);
     }
 );

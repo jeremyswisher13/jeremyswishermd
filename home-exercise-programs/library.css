@@ -408,6 +408,22 @@
     outline-offset: 3px;
 }
 
+.program-video-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    margin-inline-start: 0.2em;
+    color: var(--color-primary-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.program-video-cue::before {
+    content: "";
+    border-block: 0.35em solid transparent;
+    border-left: 0.55em solid currentColor;
+}
+
 #programs .plan-help,
 .plan-overview,
 #programs:has([data-program-empty]:not([hidden])) :is(.plan-toggle, #show-plan-details, .plan-help) {
