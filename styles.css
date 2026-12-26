@@ -3846,6 +3846,18 @@ html.mobile-nav-open body {
         max-width: 100%;
     }
 
+    /* Allow the closing actions to fit their column at 200% phone zoom. */
+    .landing-page .conversion-band .landing-actions {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .landing-page .landing-actions .btn[href^="tel:"],
+    .landing-page #scheduling .btn[href^="tel:"] {
+        padding-inline: 5px;
+        font-size: min(0.95rem, 6.65vw);
+    }
+
     /* Without the icon beside it, the phone number fits on one line. */
     .text-link[href^="tel:"] > .material-symbols-outlined {
         display: none;

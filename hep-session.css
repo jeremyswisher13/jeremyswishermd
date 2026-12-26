@@ -41,6 +41,7 @@
     }
 }
 @media (max-width: 360px) {
+    .hep-guide-tools [data-hep-save-program] svg,
     .hep-guide-tools [data-hep-save-program]:not([hidden]) + .hep-show-qr svg { display: none; }
 }
 
