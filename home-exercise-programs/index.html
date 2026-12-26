@@ -34,7 +34,7 @@
 
     <link rel="stylesheet" href="../styles.css?v=20261225-home1">
     <noscript><link rel="stylesheet" href="../navigation-nojs.css?v=20261007-audit1"></noscript>
-    <link rel="stylesheet" href="library.css?v=20261225-compare">
+    <link rel="stylesheet" href="library.css?v=20261225-return1">
     <link rel="stylesheet" href="../landing-pages.css?v=20261225-clinic3">
 
     <script type="application/ld+json">
@@ -146,7 +146,8 @@
                         <p class="landing-summary">Find the plan for the condition your clinician identified. Follow the exercises one at a time on your phone or print a copy to use at home.</p>
                         <div class="landing-actions">
                             <a href="#programs" class="btn btn-primary">Find a program</a>
-                            <a href="../locations/#scheduling" class="btn btn-outline">Request an evaluation</a>
+                            <button type="button" class="btn btn-outline no-print" data-open-saved aria-haspopup="dialog" hidden>My saved programs</button>
+                            <a href="../locations/#scheduling" class="text-link">Request an evaluation</a>
                         </div>
                         <p class="page-update">Last clinical review August 28, 2026. Library updated December 25, 2026.</p>
                     </div>
@@ -187,6 +188,7 @@
                         <h2>Choose by diagnosis</h2>
                         <p>Look for the condition your clinician identified. If you’re unsure which plan fits, <a href="../locations/#scheduling">ask for an evaluation</a>.</p>
                         <div class="hep-library-actions no-print">
+                            <button type="button" class="text-link" data-open-saved aria-haspopup="dialog" hidden>My saved programs</button>
                             <a href="../share-program/" class="text-link">Share a program by link or QR code <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
                         </div>
                         <fieldset class="hep-filter-controls" data-program-filter hidden>
@@ -228,7 +230,7 @@
                                 <input type="checkbox" id="hep-athlete-only" value="athlete" data-program-audience-filter>
                                 <label for="hep-athlete-only">
                                     <span class="material-symbols-outlined" aria-hidden="true" data-icon="sports_basketball"></span>
-                                    <span><strong>Only athlete and return-to-sport programs (8)</strong><small>Some plans start with early rehab. Others build on a foundation program. Check the starting criteria with your clinician.</small></span>
+                                    <span><strong>Only athlete and return-to-sport programs <span data-program-audience-count>(8)</span></strong><small>Some plans start with early rehab. Others build on a foundation program. Check the starting criteria with your clinician.</small></span>
                                 </label>
                             </div>
                             <div class="hep-filter-summary">
@@ -261,7 +263,7 @@
                         </label>
                         <p class="plan-help no-print">Use your diagnosis to compare plans. Review the full starting criteria with your clinician before you begin or move up a stage.</p>
                         <div class="program-card-grid" id="program-grid">
-    <a class="program-card" data-program-region="knee-thigh" data-program-search="knee arthritis osteoarthritis OA joint pain stiffness walking stairs chair older adult beginner start pickleball" href="../knee-osteoarthritis-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-search="knee arthritis osteoarthritis OA joint pain stiffness walking stairs chair older adult beginner start pickleball" data-exercise-count="5" href="../knee-osteoarthritis-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="directions_walk"></span>
         <span class="program-card-label">Knee OA · Start here</span>
         <h3>Knee osteoarthritis: beginner</h3>
@@ -270,7 +272,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Start here · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-search="knee arthritis osteoarthritis OA joint pain advanced progression strength single leg hills recreation" href="../knee-osteoarthritis-advanced-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-search="knee arthritis osteoarthritis OA joint pain advanced progression strength single leg hills recreation" data-exercise-count="6" href="../knee-osteoarthritis-advanced-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="fitness_center"></span>
         <span class="program-card-label">Knee OA · Advanced rehab</span>
         <h3>Knee osteoarthritis: advanced</h3>
@@ -279,7 +281,7 @@
         <span class="program-card-meta">Guided session · 6 movements · Build capacity · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-search="runner's knee runners knee kneecap front anterior knee pain patellofemoral syndrome PFP PFPS chondromalacia squat stairs running" href="../patellofemoral-pain-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-search="runner's knee runners knee kneecap front anterior knee pain patellofemoral syndrome PFP PFPS chondromalacia squat stairs running" data-exercise-count="4" href="../patellofemoral-pain-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="stairs"></span>
         <span class="program-card-label">Runner’s knee · Front of knee · Start here</span>
         <h3>Patellofemoral pain</h3>
@@ -288,7 +290,7 @@
         <span class="program-card-meta">Guided session · 4 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="patellofemoral front knee pain running jumping progression runner runner's knee runners knee PFPS PFP athlete return sport landing deceleration" href="../patellofemoral-pain-return-to-running-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="patellofemoral front knee pain running jumping progression runner runner's knee runners knee PFPS PFP athlete return sport landing deceleration" data-exercise-count="6" href="../patellofemoral-pain-return-to-running-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="directions_run"></span>
         <span class="program-card-label">Front of knee · Return to sport · After foundation rehab</span>
         <h3>Patellofemoral return to running and jumping</h3>
@@ -297,7 +299,7 @@
         <span class="program-card-meta">Guided session · 6 elements · After the foundation plan · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="jumper's knee jumpers knee patellar tendon tendonitis tendinitis front knee pain below the kneecap basketball volleyball jumping athlete" href="../patellar-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="jumper's knee jumpers knee patellar tendon tendonitis tendinitis front knee pain below the kneecap basketball volleyball jumping athlete" data-exercise-count="6" href="../patellar-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="sports_basketball"></span>
         <span class="program-card-label">Jumper’s knee · Includes early rehab</span>
         <h3>Patellar tendinopathy</h3>
@@ -306,7 +308,7 @@
         <span class="program-card-meta">Guided session · 6 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="pulled hamstring pain posterior thigh pain muscle strain sprinting running athlete" href="../hamstring-strain-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="pulled hamstring pain posterior thigh pain muscle strain sprinting running athlete" data-exercise-count="6" href="../hamstring-strain-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="directions_run"></span>
         <span class="program-card-label">Posterior thigh · Includes early rehab</span>
         <h3>Hamstring strain</h3>
@@ -315,7 +317,7 @@
         <span class="program-card-meta">Guided session · 6 elements · Sprint progression · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-search="meniscal meniscus tear injury knee pain catching locking swelling nonoperative rehabilitation rehab" href="../meniscus-tear-rehabilitation-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-search="meniscal meniscus tear injury knee pain catching locking swelling nonoperative rehabilitation rehab" data-exercise-count="6" href="../meniscus-tear-rehabilitation-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="diagnosis"></span>
         <span class="program-card-label">Meniscus · After diagnosis · Start here</span>
         <h3>Nonoperative meniscus rehabilitation</h3>
@@ -324,7 +326,7 @@
         <span class="program-card-meta">Guided session · 6 movements · 8- to 12-week trial · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="meniscal meniscus tear injury knee pain advanced athlete running cutting pivoting landing return sport nonoperative rehab" href="../advanced-meniscus-rehabilitation-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="meniscal meniscus tear injury knee pain advanced athlete running cutting pivoting landing return sport nonoperative rehab" data-exercise-count="6" href="../advanced-meniscus-rehabilitation-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="sports_basketball"></span>
         <span class="program-card-label">Meniscus · Return to sport · After foundation rehab</span>
         <h3>Advanced nonoperative meniscus rehabilitation</h3>
@@ -333,7 +335,7 @@
         <span class="program-card-meta">Guided session · 6 elements · Criteria based · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="IT band ITB ITBS iliotibial band syndrome outside lateral knee pain runner running" href="../iliotibial-band-syndrome-exercises/">
+    <a class="program-card" data-program-region="knee-thigh" data-program-audience="athlete" data-program-search="IT band ITB ITBS iliotibial band syndrome outside lateral knee pain runner running" data-exercise-count="5" href="../iliotibial-band-syndrome-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="directions_run"></span>
         <span class="program-card-label">Outside knee · Includes early rehab</span>
         <h3>Iliotibial band syndrome</h3>
@@ -342,7 +344,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Runner plan · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="shoulder" data-program-search="rotator cuff shoulder pain tendinopathy tendonitis tendinitis impingement subacromial reaching lifting" href="../rotator-cuff-pain-exercises/">
+    <a class="program-card" data-program-region="shoulder" data-program-search="rotator cuff shoulder pain tendinopathy tendonitis tendinitis impingement subacromial reaching lifting" data-exercise-count="5" href="../rotator-cuff-pain-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="accessibility_new"></span>
         <span class="program-card-label">Shoulder · Start here</span>
         <h3>Rotator cuff-related pain</h3>
@@ -351,7 +353,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="shoulder" data-program-audience="athlete" data-program-search="rotator cuff related shoulder pain interval throwing thrower overhead athlete return to throwing baseball softball pitcher flat ground catch" href="../rotator-cuff-return-to-throwing-exercises/">
+    <a class="program-card" data-program-region="shoulder" data-program-audience="athlete" data-program-search="rotator cuff related shoulder pain interval throwing thrower overhead athlete return to throwing baseball softball pitcher flat ground catch" data-exercise-count="4" href="../rotator-cuff-return-to-throwing-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="fitness_center"></span>
         <span class="program-card-label">Shoulder · Return to throwing · After foundation rehab</span>
         <h3>Return to throwing after rotator cuff pain</h3>
@@ -360,7 +362,7 @@
         <span class="program-card-meta">Guided session · 4 drills · Printable</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="shoulder" data-program-search="frozen shoulder stiff shoulder shoulder pain stiffness adhesive capsulitis limited motion range" href="../adhesive-capsulitis-exercises/">
+    <a class="program-card" data-program-region="shoulder" data-program-search="frozen shoulder stiff shoulder shoulder pain stiffness adhesive capsulitis limited motion range" data-exercise-count="5" href="../adhesive-capsulitis-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="accessibility"></span>
         <span class="program-card-label">Frozen shoulder · Start here</span>
         <h3>Adhesive capsulitis</h3>
@@ -369,7 +371,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="elbow" data-program-search="tennis elbow lateral outside elbow pain common extensor tendinopathy tendonitis tendinitis forearm grip pickleball paddle side epicondylitis" href="../lateral-elbow-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="elbow" data-program-search="tennis elbow lateral outside elbow pain common extensor tendinopathy tendonitis tendinitis forearm grip pickleball paddle side epicondylitis" data-exercise-count="5" href="../lateral-elbow-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="front_hand"></span>
         <span class="program-card-label">Outside elbow · Start here</span>
         <h3>Tennis elbow</h3>
@@ -378,7 +380,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="elbow" data-program-search="golfer's elbow golfers elbow medial inside elbow pain common flexor tendinopathy tendonitis tendinitis forearm throwing pickleball paddle side epicondylitis" href="../medial-elbow-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="elbow" data-program-search="golfer's elbow golfers elbow medial inside elbow pain common flexor tendinopathy tendonitis tendinitis forearm throwing pickleball paddle side epicondylitis" data-exercise-count="5" href="../medial-elbow-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="sports_golf"></span>
         <span class="program-card-label">Inside elbow · Start here</span>
         <h3>Golfer’s elbow</h3>
@@ -387,7 +389,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="hand-wrist" data-program-search="thumb arthritis OA basal joint arthritis CMC carpometacarpal hand pain pinch grip brace guide" href="../thumb-cmc-osteoarthritis-exercises/">
+    <a class="program-card" data-program-region="hand-wrist" data-program-search="thumb arthritis OA basal joint arthritis CMC carpometacarpal hand pain pinch grip brace guide" data-exercise-count="5" href="../thumb-cmc-osteoarthritis-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="front_hand"></span>
         <span class="program-card-label">Thumb-base arthritis · Start here</span>
         <h3>Thumb CMC osteoarthritis</h3>
@@ -396,7 +398,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Brace guide</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="hand-wrist" data-program-search="De Quervain dequervains thumb side wrist pain wrist tendonitis tenosynovitis thumb spica mother's thumb mothers thumb mommy thumb activity guide starter brace" href="../de-quervain-tenosynovitis-exercises/">
+    <a class="program-card" data-program-region="hand-wrist" data-program-search="De Quervain dequervains thumb side wrist pain wrist tendonitis tenosynovitis thumb spica mother's thumb mothers thumb mommy thumb activity guide starter brace" data-exercise-count="5" href="../de-quervain-tenosynovitis-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="front_hand"></span>
         <span class="program-card-label">Thumb-side wrist · Assessment first</span>
         <h3>De Quervain tenosynovitis</h3>
@@ -405,7 +407,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Evidence limits clear</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-search="Achilles tendon heel cord tendon pain tendonitis tendinitis posterior ankle pain calf pain loading morning stiffness pickleball" href="../achilles-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-search="Achilles tendon heel cord tendon pain tendonitis tendinitis posterior ankle pain calf pain loading morning stiffness pickleball" data-exercise-count="5" href="../achilles-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="footprint"></span>
         <span class="program-card-label">Midportion tendon · Start here</span>
         <h3>Midportion Achilles tendinopathy</h3>
@@ -414,7 +416,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-search="insertional Achilles tendinopathy tendonitis tendinitis posterior heel heel bone attachment heel pain heel cord insertion calf loading back-of-heel" href="../insertional-achilles-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-search="insertional Achilles tendinopathy tendonitis tendinitis posterior heel heel bone attachment heel pain heel cord insertion calf loading back-of-heel" data-exercise-count="6" href="../insertional-achilles-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="footprint"></span>
         <span class="program-card-label">Heel attachment · Start here</span>
         <h3>Insertional Achilles tendinopathy</h3>
@@ -423,7 +425,7 @@
         <span class="program-card-meta">Guided session · 6 movements · Printable</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-audience="athlete" data-program-search="midportion Achilles tendinopathy athlete progression return running jumping basketball sprint court plyometric tendon sport" href="../achilles-tendinopathy-return-to-sport-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-audience="athlete" data-program-search="midportion Achilles tendinopathy athlete progression return running jumping basketball sprint court plyometric tendon sport" data-exercise-count="6" href="../achilles-tendinopathy-return-to-sport-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="sports_basketball"></span>
         <span class="program-card-label">Achilles · Return to sport · After foundation rehab</span>
         <h3>Achilles return to running, jumping, and basketball</h3>
@@ -432,7 +434,7 @@
         <span class="program-card-meta">Guided session · 6 elements · After the foundation plan · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-search="plantar fasciitis plantar fasciopathy plantar fascia heel pain bottom heel arch first step morning foot pain" href="../plantar-fasciitis-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-search="plantar fasciitis plantar fasciopathy plantar fascia heel pain bottom heel arch first step morning foot pain" data-exercise-count="5" href="../plantar-fasciitis-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="footprint"></span>
         <span class="program-card-label">Bottom of heel · Start here</span>
         <h3>Plantar heel pain</h3>
@@ -441,7 +443,7 @@
         <span class="program-card-meta">Guided session · 5 movements · 12-week trial · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="hip" data-program-search="greater trochanteric pain syndrome GTPS lateral outside hip pain gluteal tendon trochanteric bursitis side lying printable" href="../gluteal-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="hip" data-program-search="greater trochanteric pain syndrome GTPS lateral outside hip pain gluteal tendon trochanteric bursitis side lying printable" data-exercise-count="5" href="../gluteal-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="airline_seat_flat"></span>
         <span class="program-card-label">Lateral hip · Start here</span>
         <h3>Gluteal tendinopathy</h3>
@@ -450,7 +452,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="hip" data-program-search="proximal hamstring tendinopathy tendonitis tendinitis high hamstring tendon pain sit bone sitting buttock pain posterior hip pain running hills" href="../proximal-hamstring-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="hip" data-program-search="proximal hamstring tendinopathy tendonitis tendinitis high hamstring tendon pain sit bone sitting buttock pain posterior hip pain running hills" data-exercise-count="4" href="../proximal-hamstring-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="directions_run"></span>
         <span class="program-card-label">Sit bone · Posterior hip · Start here</span>
         <h3>Proximal hamstring tendinopathy</h3>
@@ -459,7 +461,7 @@
         <span class="program-card-meta">Guided session · 4 movements · Printable</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="hip" data-program-search="hip arthritis osteoarthritis OA groin pain joint stiffness walking chair beginner" href="../hip-osteoarthritis-exercises/">
+    <a class="program-card" data-program-region="hip" data-program-search="hip arthritis osteoarthritis OA groin pain joint stiffness walking chair beginner" data-exercise-count="6" href="../hip-osteoarthritis-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="chair"></span>
         <span class="program-card-label">Hip arthritis · Beginner · Start here</span>
         <h3>Hip osteoarthritis</h3>
@@ -468,7 +470,7 @@
         <span class="program-card-meta">Guided session · 6 movements · Beginner plan · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-search="rolled ankle pain inversion ankle sprain pain ligament injury swelling balance return sport ankle instability unstable ankle" href="../lateral-ankle-sprain-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-search="rolled ankle pain inversion ankle sprain pain ligament injury swelling balance return sport ankle instability unstable ankle" data-exercise-count="5" href="../lateral-ankle-sprain-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="balance"></span>
         <span class="program-card-label">Rolled ankle · Start here after diagnosis</span>
         <h3>Lateral ankle sprain</h3>
@@ -477,7 +479,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Printable · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-audience="athlete" data-program-search="ankle pain after sprain athlete progression advanced return sport basketball soccer cutting agility hop jump landing deceleration instability" href="../ankle-sprain-return-to-sport-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-audience="athlete" data-program-search="ankle pain after sprain athlete progression advanced return sport basketball soccer cutting agility hop jump landing deceleration instability" data-exercise-count="6" href="../ankle-sprain-return-to-sport-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="route"></span>
         <span class="program-card-label">Ankle · Return to sport · After foundation rehab</span>
         <h3>Lateral ankle sprain return to sport</h3>
@@ -486,7 +488,7 @@
         <span class="program-card-meta">Guided session · 6 elements · PAASS-informed progression · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-search="peroneal fibularis tendon outer outside lateral ankle pain tendonitis tendinitis eversion" href="../peroneal-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-search="peroneal fibularis tendon outer outside lateral ankle pain tendonitis tendinitis eversion" data-exercise-count="5" href="../peroneal-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="footprint"></span>
         <span class="program-card-label">Outer ankle tendon · Assessment first</span>
         <h3>Peroneal tendinopathy</h3>
@@ -495,7 +497,7 @@
         <span class="program-card-meta">Guided session · 5 movements · After evaluation · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="foot-ankle" data-program-search="posterior tibial tendon dysfunction PTTD tibialis posterior tendonitis tendinitis inner medial ankle arch foot pain flatfoot adult acquired flatfoot" href="../tibialis-posterior-tendinopathy-exercises/">
+    <a class="program-card" data-program-region="foot-ankle" data-program-search="posterior tibial tendon dysfunction PTTD tibialis posterior tendonitis tendinitis inner medial ankle arch foot pain flatfoot adult acquired flatfoot" data-exercise-count="5" href="../tibialis-posterior-tendinopathy-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="footprint"></span>
         <span class="program-card-label">Inner ankle and arch tendon · Start here</span>
         <h3>Tibialis posterior tendinopathy</h3>
@@ -504,7 +506,7 @@
         <span class="program-card-meta">Guided session · 5 movements · Early-stage plan · Video available</span>
         <span class="material-symbols-outlined program-card-arrow" aria-hidden="true" data-icon="arrow_forward"></span>
     </a>
-    <a class="program-card" data-program-region="back" data-program-search="low lower back pain backache back ache LBP lumbar pain lumbago nonspecific persistent recurrent spine mobility strength" href="../low-back-pain-exercises/">
+    <a class="program-card" data-program-region="back" data-program-search="low lower back pain backache back ache LBP lumbar pain lumbago nonspecific persistent recurrent spine mobility strength" data-exercise-count="6" href="../low-back-pain-exercises/">
         <span class="program-card-icon material-symbols-outlined" aria-hidden="true" data-icon="exercise"></span>
         <span class="program-card-label">Low back · Persistent or recurrent · Start here</span>
         <h3>Nonspecific low back pain</h3>
@@ -615,10 +617,21 @@
                 <div class="landing-actions"><a href="tel:+13103191234" class="btn btn-primary">Call 310-319-1234</a><a href="https://cloud.h.uclahealth.org/appointment-request?utm_campaign=enterprise_aq_request-appointment&amp;utm_content=make-an-appointment&amp;utm_medium=landing-page&amp;utm_source=uclah_organic" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request on UCLA Health<span class="sr-only"> (opens in a new tab)</span></a></div>
             </div>
         </section>
+        <dialog class="saved-programs no-print" aria-labelledby="saved-title" aria-describedby="saved-help" id="saved-programs">
+            <div class="saved-header">
+                <h2 id="saved-title">My saved programs</h2>
+                <form method="dialog"><button type="submit" autofocus>Close</button></form>
+            </div>
+            <p id="saved-help">Open a program to start your next session or view your progress log. Only programs with sessions saved in this browser appear here.</p>
+            <p role="status" id="saved-status"></p>
+            <ol id="saved-list"></ol>
+            <p class="saved-foot">Anyone using this browser can open these programs. <a href="../privacy/#exercise-progress">How to clear saved progress</a></p>
+        </dialog>
     </main>
 
     <footer class="footer"><div class="landing-shell"><div class="footer-content"><div class="footer-brand"><span class="footer-name">Jeremy Swisher, MD</span><span class="footer-title">UCLA Sports Medicine</span></div><nav class="landing-footer-nav" aria-label="Care pages"><a href="../">Home</a><a href="../tendon-pain/">Tendon Pain</a><a href="../knee-hip-shoulder-pain/">Joint Pain</a><a href="../sports-injuries/">Sports Injuries</a><a href="../osteoarthritis-care/">Osteoarthritis</a><a href="../home-exercise-programs/" aria-current="page">Exercise Programs</a><a href="../orthobiologics/">PRP &amp; Orthobiologics</a><a href="../prp-knee-osteoarthritis/">PRP for Knee OA</a><a href="../hyaluronic-acid-knee-osteoarthritis/">Hyaluronic Acid</a><a href="../msk-ultrasound-guided-procedures/">MSK Ultrasound</a><a href="../locations/">Locations</a></nav><p class="footer-copy">&copy; 2026 Jeremy Swisher, MD.</p></div><nav class="footer-projects" aria-label="Research and independent projects"><a href="../research/">Research &amp; innovation</a><a href="https://herolabsportsmedicine.com/" rel="noreferrer">HERO Lab</a><a href="https://herolabsportsmedicine.com/app/" rel="noreferrer">HERO app</a></nav>
             <p class="footer-professional-disclosure"><strong>This is the independent professional website of Jeremy Swisher, MD.</strong> References to UCLA Health describe his current employment and clinical practice. This is not an official UCLA Health website. The views and educational content are his own and do not necessarily represent UCLA Health or the University of California. UCLA Health manages appointments, medical records, billing, and clinical communication.</p><p class="footer-privacy-link"><a href="../privacy/">Privacy and analytics</a></p><p class="footer-disclaimer">For general educational information only; not individualized medical advice. If you have a medical emergency, call 911.</p></div></footer>
-    <script src="../script.js?v=20261225-hero1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
+    <script src="../script.js?v=20261225-library1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
+    <script type="module" src="saved-programs.js?v=20261225-return1"></script>
 </body>
 </html>

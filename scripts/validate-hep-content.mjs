@@ -280,7 +280,7 @@ for (const program of programs) {
             }
         }
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
-        assert(page.includes('src="../hep-session.js?v=20261225-preview"'), `${slug}: guided-session module is missing`);
+        assert(page.includes('src="../hep-session.js?v=20261225-return1"'), `${slug}: guided-session module is missing`);
         assert(page.includes('href="../hep-session.css?v=20261225-preview"'), `${slug}: guided-session stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
@@ -441,6 +441,7 @@ const programCardRecords = [...hub.matchAll(/<a class="program-card"([^>]*)>([\s
             label,
             aliases,
             audiences,
+            exerciseCount: Number(attributes.match(/data-exercise-count="(\d+)"/)?.[1]),
             body,
             searchEntry: createProgramSearchCard(title, label, aliases, audiences.join(' ')).words,
             slug
@@ -473,6 +474,7 @@ for (const program of programs) {
     if (!card) continue;
 
     assert(card.body.includes(planOverview(program)), `${program.slug}: regenerate the library plan overview`);
+    assert(card.exerciseCount === program.exercises.length, `${program.slug}: regenerate the library exercise count`);
     const hasVideoCue = card.body.includes('Video available');
     assert(
         card.body.includes('Guided session · ') === guidedSessionSlugs.has(program.slug),
@@ -503,7 +505,10 @@ assert(
     programCardRecords.filter(card => card.audiences.includes('athlete')).length === athletePrograms.length,
     'Athlete filter count does not match athlete program metadata'
 );
-assert(hub.includes('Only athlete and return-to-sport programs (8)'), 'Library athlete-filter count is stale');
+assert(
+    hub.includes(`Only athlete and return-to-sport programs <span data-program-audience-count>(${athletePrograms.length})</span>`),
+    'Library athlete-filter count is stale'
+);
 
 const expectedVideoCueCount = programs.filter(program => Boolean(program.video)).length;
 assert(

@@ -51,14 +51,19 @@ test('mobile search and combined filters remain usable without recording the que
   await expect(search).toBeFocused();
   await expect(cards).toHaveCount(programs.length);
   await page.locator('label[for="hep-athlete-only"]').click();
+  await expect(page.locator('#hep-filter-foot-ankle')).toHaveAccessibleName('Foot & ankle 2');
   await page.locator('label[for="hep-filter-foot-ankle"]').click();
   await search.fill('cutting');
+  await expect(page.locator('#hep-filter-all')).toHaveAccessibleName('All 2');
+  await expect(page.locator('#hep-filter-foot-ankle')).toHaveAccessibleName('Foot & ankle 1');
+  await expect(page.locator('#hep-athlete-only')).toHaveAccessibleName(/programs \(1\)/);
   await expect(cards).toHaveCount(1);
   await expect(cards).toHaveAttribute('href', '../ankle-sprain-return-to-sport-exercises/');
   await search.fill('no matching program');
   await expect(page.locator('[data-program-empty]')).toBeVisible();
   await page.locator('[data-program-reset]').click();
   await expect(search).toHaveValue('');
+  await expect(page.locator('#hep-filter-foot-ankle')).toHaveAccessibleName('Foot & ankle 8');
   await expect(cards).toHaveCount(programs.length);
   expect(await page.evaluate(() => [location.search, localStorage.length, sessionStorage.length])).toEqual(['', 0, 0]);
 });
@@ -130,6 +135,15 @@ test('opted-in exercise progress survives a reload in WebKit', async ({ page }) 
   await page.reload();
   await session(page).locator('.hep-session-panel [data-hep-log]').click();
   await expect(session(page).locator('[data-hep-storage]')).toBeChecked();
+  await expect(session(page).locator('[data-hep-history]')).toContainText('WebKit progress smoke check');
+  await page.goto('/home-exercise-programs/');
+  await page.locator('.landing-hero [data-open-saved]').click();
+  await expect(page.locator('#saved-list a')).toHaveCount(1);
+  await expect(page.locator('#saved-programs')).not.toContainText('WebKit progress smoke check');
+  await page.locator('#saved-list a').click();
+  await expect(page).toHaveURL(`/${knee.slug}/#guided-session`);
+  await expect(session(page).locator('[data-hep-start]')).toBeInViewport();
+  await session(page).locator('.hep-session-panel [data-hep-log]').click();
   await expect(session(page).locator('[data-hep-history]')).toContainText('WebKit progress smoke check');
 });
 
