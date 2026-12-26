@@ -5003,9 +5003,13 @@
 
 /* Keep the program's sharing action beside navigation, above the guide title. */
 .landing-page .hep-guide-tools {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
     padding-block: 8px;
+}
+
+/* Let the QR action wrap below the library link before zoom splits its words. */
+.landing-page .hep-guide-tools nav {
+    flex: 1 1 7.5rem;
+    min-width: 0;
 }
 
 .landing-page .hep-guide-tools .hep-show-qr {
@@ -5034,6 +5038,7 @@
     }
 
     .landing-page .hep-guide-tools .hep-show-qr {
-        max-width: 48vw;
+        width: fit-content;
+        max-width: 100%;
     }
 }
