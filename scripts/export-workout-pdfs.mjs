@@ -160,6 +160,7 @@ try {
           if (!await session.locator('[data-hep-storage]').isChecked()) throw new Error(`${fixture.id}: v1 opted-in store did not restore`);
           await session.locator('[data-hep-log]').click();
           if (await session.locator('[data-hep-entry]').count() !== fixture.records.length) throw new Error(`${fixture.id}: record fixture did not restore`);
+          await session.locator('[data-hep-preview-summary]').click();
           await session.locator('[data-hep-print-summary]').click();
           await page.emulateMedia({ media: 'print' });
           await page.evaluate(() => document.fonts.ready);
@@ -175,7 +176,7 @@ try {
           await page.emulateMedia({ media: 'screen' });
           const clean = await page.evaluate(() => !document.querySelector('.hep-summary-printout')
             && !document.body.classList.contains('hep-summary-printing')
-            && [...document.querySelectorAll('[data-hep-print-summary]')].every(button => !button.disabled && !button.hasAttribute('aria-busy')));
+            && [...document.querySelectorAll('[data-hep-preview-summary]')].every(button => !button.disabled && !button.hasAttribute('aria-busy')));
           if (!clean) throw new Error(`${fixture.id}: afterprint did not restore the progress log`);
         } finally {
           await page.close();

@@ -491,6 +491,7 @@ test('saving is off by default and private session details never enter requests,
   // A saved session stays in this browser only.
   await addRecord(page, { notes: privateNote, goal: privateGoal, response: 'more-symptomatic' });
   await page.evaluate(() => { window.print = () => {}; });
+  await session(page).locator('[data-hep-preview-summary]').click();
   await session(page).locator('[data-hep-print-summary]').click();
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(session(page).locator('[data-hep-storage]')).toBeChecked();
@@ -728,6 +729,7 @@ test('next-morning response edits survive reload and notes remain plain text in 
       window.__hepPrintedSummary = { text: summary?.textContent, imageCount: summary?.querySelectorAll('img').length };
     };
   });
+  await session(page).locator('[data-hep-preview-summary]').click();
   await session(page).locator('[data-hep-print-summary]').click();
   const summary = await page.evaluate(() => window.__hepPrintedSummary);
   expect(summary.text).toContain(note);
@@ -751,6 +753,8 @@ test('clearing progress requires confirmation, cancel preserves it, and unrelate
   await session(page).locator('[data-hep-cancel-clear]').click();
   await expect(session(page).locator('[data-hep-history]')).toContainText('CLEAR_CONFIRM_SENTINEL');
   expect(await page.evaluate(key => localStorage.getItem(key), storageKey(knee.slug))).toBe(before);
+  await session(peer).locator('[data-hep-preview-summary]').click();
+  await expect(peer.locator('.hep-summary-printout')).toContainText('CLEAR_CONFIRM_SENTINEL');
   await session(page).locator('[data-hep-clear]').click();
   await session(page).locator('[data-hep-confirm-clear]').click();
   await expect(session(page).locator('[data-hep-history]')).not.toContainText('CLEAR_CONFIRM_SENTINEL');
@@ -758,7 +762,9 @@ test('clearing progress requires confirmation, cancel preserves it, and unrelate
   expect(await page.evaluate(() => localStorage.getItem('unrelated-setting'))).toBe('keep-me');
   await expect(session(peer).locator('[data-hep-storage]')).not.toBeChecked();
   await expect(session(peer).locator('[data-hep-entry]')).toHaveCount(0);
-  await expect(session(peer).locator('[data-hep-print-summary]')).toBeDisabled();
+  await expect(peer.locator('.hep-summary-preview, .hep-summary-printout')).toHaveCount(0);
+  await expect(peer.locator('html')).not.toHaveClass(/hep-focus-open/);
+  await expect(session(peer).locator('[data-hep-preview-summary]')).toBeDisabled();
   expect(await page.evaluate(key => localStorage.getItem(key), storageKey(knee.slug))).toBeNull();
   await session(peer).locator('[data-hep-storage]').check();
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey(knee.slug))).toMatchObject({ goal: '', records: [] });
@@ -863,6 +869,13 @@ test('program printing excludes interactive progress and summary printing exclud
   await page.evaluate(() => {
     window.print = () => { window.__hepSummaryWasPrinting = document.body.classList.contains('hep-summary-printing'); };
   });
+  await session(page).locator('[data-hep-preview-summary]').click();
+  // Ordinary browser printing must keep private details hidden until confirmed.
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.hep-summary-printout')).toBeHidden();
+  await expect(page.locator('#program')).toBeVisible();
+  await page.emulateMedia({ media: 'screen' });
+  await expect(page.locator('.hep-summary-printout')).toBeVisible();
   await session(page).locator('[data-hep-print-summary]').click();
   expect(await page.evaluate(() => window.__hepSummaryWasPrinting)).toBe(true);
   await page.emulateMedia({ media: 'print' });
@@ -893,10 +906,11 @@ test('unavailable and throwing summary printing restore the page and leave contr
     try {
       await visit(page, knee, baseURL);
       await addRecord(page);
+      await session(page).locator('[data-hep-preview-summary]').click();
       await session(page).locator('[data-hep-print-summary]').click();
       await expect(page.locator('body')).not.toHaveClass(/hep-summary-printing/);
       await expect(page.locator('.hep-summary-printout')).toHaveCount(0);
-      await expect(session(page).locator('[data-hep-print-summary]')).toBeEnabled();
+      await expect(session(page).locator('[data-hep-preview-summary]')).toBeEnabled();
       await expect(session(page).locator('[data-hep-status]')).toContainText(/print|browser/i);
       await expect(page.locator('#program')).toBeVisible();
     } finally {

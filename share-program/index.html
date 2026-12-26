@@ -32,8 +32,8 @@
     <meta name="twitter:image:alt" content="Jeremy Swisher, MD, courtside while providing sports medicine coverage">
     <link rel="stylesheet" href="../styles.css?v=20261225-home1">
     <noscript><link rel="stylesheet" href="../navigation-nojs.css?v=20261007-audit1"></noscript>
-    <link rel="stylesheet" href="../landing-pages.css?v=20261225-library2">
-    <link rel="stylesheet" href="share-program.css?v=20261225-clinic2">
+    <link rel="stylesheet" href="../landing-pages.css?v=20261225-clinic3">
+    <link rel="stylesheet" href="share-program.css?v=20261225-clinic3">
     <noscript><style>.clinic-share-page .clinic-workspace { display: none !important; }</style></noscript>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebPage","@id":"https://jeremyswishermd.com/share-program/#webpage","url":"https://jeremyswishermd.com/share-program/","name":"Share a Home Exercise Program | Jeremy Swisher, MD","description":"Share a clinician-selected home exercise program with a link and locally generated QR card.","inLanguage":"en-US","dateModified":"2026-12-25","author":{"@id":"https://jeremyswishermd.com/#jeremy-swisher"}}
@@ -64,7 +64,10 @@
                 <h1>Send the plan home.</h1>
                 <p>Choose the program discussed during the visit to copy its link, show a QR code, or print a take-home card.</p>
             </header>
-            <p class="clinic-fallback" data-clinic-fallback><a class="clinic-library-link" href="../home-exercise-programs/">Browse the full exercise library <span aria-hidden="true">→</span></a></p>
+            <p class="clinic-fallback" data-clinic-fallback>
+                <noscript>QR codes need JavaScript. You can open a program in the library and copy its address to share it.<br></noscript>
+                <a class="clinic-library-link" href="../home-exercise-programs/">Browse the full exercise library <span aria-hidden="true">→</span></a>
+            </p>
             <div class="clinic-workspace" data-clinic-workspace>
                 <section class="clinic-controls" aria-labelledby="clinic-choose-title">
                     <p class="clinic-step">01 / Choose</p>
@@ -126,9 +129,12 @@
                         <p class="clinic-card-eyebrow">Your home exercise program</p>
                         <h3 id="clinic-card-title" data-clinic-title></h3>
                         <div class="clinic-card-qr" data-clinic-qr></div>
-                        <p class="clinic-scan" data-clinic-scan>Scan with your phone’s camera to open the full program.</p>
+                        <p class="clinic-scan" data-clinic-scan>Scan <span>with your phone’s camera </span>to open the full program.</p>
                         <p class="clinic-qr-fallback" data-clinic-qr-fallback hidden>The QR code is unavailable. Open the program using the link below.</p>
                         <a class="clinic-card-url" data-clinic-card-url href="../home-exercise-programs/"></a>
+                        <div class="clinic-quick-actions" data-clinic-quick hidden>
+                            <button class="btn btn-outline" type="button" data-clinic-change>Change program</button>
+                        </div>
                         <div class="clinic-card-note"><strong>Follow the plan from your visit.</strong><p>This program was chosen by your clinician. Follow its stages, exercise frequency, symptom guidance, and readiness criteria, including any changes agreed during your visit. Contact your care team if the program no longer fits or symptoms worsen.</p></div>
                         <p class="clinic-card-disclosure">General exercise education from the independent professional website of Jeremy Swisher, MD. This card links to the full program; it is not a personalized prescription or return-to-sport clearance.</p>
                     </article>
@@ -143,6 +149,6 @@
     <!-- CLINIC_PROGRAM_DATA_END -->
     <script src="../script.js?v=20261225-hero1" onerror="document.documentElement.classList.add('nav-load-failed')"></script>
     <script src="vendor/qrcodegen-v1.8.0.js?v=1.8.0" defer></script>
-    <script src="share-program.js?v=20261225-clinic" defer></script>
+    <script src="share-program.js?v=20261225-clinic3" defer></script>
 </body>
 </html>

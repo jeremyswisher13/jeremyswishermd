@@ -11,6 +11,7 @@ const fixedPublicFiles = [
   'index.html', '404.html', 'hero-download.html', 'CNAME', 'robots.txt', 'sitemap.xml',
   'styles.css', 'landing-pages.css', 'navigation-nojs.css', 'script.js',
   'research.css', 'court-medicine-home.css', 'court-medicine.css', 'patellar-guide.css', 'joint-navigation.css',
+  'home-exercise-programs/library.css',
   'hep-session.css', 'hep-session.js', 'hep-workout.js',
   'resources/jeremy-swisher-referral-guide.pdf', 'resources/patellar-tendon-visit-planner.pdf',
   'share-program/share-program.css', 'share-program/share-program.js',

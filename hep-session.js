@@ -579,6 +579,7 @@ function initializeGuidedSession(root, program) {
         state.clearRevision = revision;
         storageCheckbox.checked = false;
         updateStorageHelp();
+        closeSummaryPreview();
         resetSummaryPrint();
         // Remove references to the cleared log without rebuilding an active
         // exercise, which would interrupt its timer or draft fields.
@@ -831,12 +832,17 @@ function initializeGuidedSession(root, program) {
     }
     dialog.addEventListener('close', handleFocusClosed);
     window.addEventListener('hashchange', () => {
+        closeSummaryPreview();
         if (!dialog.hasAttribute('open') || window.location.hash === '#guided-session') return;
         // Back can restore an earlier section while the session is still covering it.
         historyTarget = document.querySelector(':target') || document.getElementById('page-title');
         hideFocus();
     });
-    window.addEventListener('pagehide', stopActiveTimer);
+    window.addEventListener('pagehide', () => {
+        stopActiveTimer();
+        closeSummaryPreview();
+        resetSummaryPrint();
+    });
     window.addEventListener('pageshow', event => {
         if (event.persisted) {
             try { observeProgressClear(readClearRevision()); } catch { /* Keep the active session usable. */ }
@@ -1596,30 +1602,20 @@ function initializeGuidedSession(root, program) {
         paragraph(panel, 'A record of your sessions and next-morning responses to bring to follow-up. Keep using your program’s dose, frequency, and symptom rules.');
         const actions = element('div', 'hep-session-actions');
         actions.append(button(state.started ? 'Return to session' : 'Start session', state.started ? returnToSession : renderIntro, state.started ? 'data-hep-resume' : 'data-hep-start'));
-        const printButton = button('Print follow-up summary', printSummary, 'data-hep-print-summary', true);
+        const printButton = button('Preview & print summary', previewSummary, 'data-hep-preview-summary', true);
+        printButton.setAttribute('aria-haspopup', 'dialog');
         printButton.disabled = state.records.length === 0;
         actions.append(printButton);
         const clearButton = button('Clear progress', () => showClearConfirmation(clearButton), 'data-hep-clear', false, true);
         clearButton.disabled = !canClearProgress();
         actions.append(clearButton);
         panel.append(actions);
-        if (sessionsByDate().slice(0, 6).some(record => record.outcomes)) {
-            const label = element('label', 'hep-session-check');
-            const input = element('input');
-            input.type = 'checkbox';
-            input.setAttribute('data-hep-print-names', '');
-            label.append(input, element('span', '', 'Add a done and skipped list to each printed entry when available'));
-            panel.append(label);
-            if (sessionsByDate().slice(0, 6).some(record => record.setCounts || record.workout)) {
-                paragraph(panel, 'Saved set counts and workout details always include exercise names.', 'hep-session-entry-meta');
-            }
-        }
         const history = element('div', 'hep-session-history');
         history.setAttribute('data-hep-history', '');
         if (state.records.length === 0) {
             paragraph(history, 'No entries yet. At the end of a session you can save it here.', 'hep-session-empty');
         } else {
-            paragraph(history, `${state.records.length} ${state.records.length === 1 ? 'entry' : 'entries'} · Latest 6 included in the follow-up summary.`);
+            paragraph(history, `${state.records.length} ${state.records.length === 1 ? 'entry' : 'entries'} · The summary includes up to 6 recent entries and the latest recorded set details.`);
             sessionsByDate().forEach((record, index) => {
                 const entry = element('article', 'hep-session-entry');
                 entry.setAttribute('data-hep-entry', record.id);
@@ -1697,6 +1693,74 @@ function initializeGuidedSession(root, program) {
         cancel.focus();
     }
 
+    // Use a separate dialog so a paused exercise and its timer stay intact.
+    let preview = null;
+    function closeSummaryPreview() {
+        if (!preview) return;
+        preview.close?.();
+        preview.remove();
+        preview = null;
+        document.documentElement.classList.remove('hep-focus-open');
+        panel.querySelector('[data-hep-preview-summary]')?.focus({ preventScroll: true });
+    }
+    function previewSummary() {
+        if (state.printing || preview || !state.records.length) return;
+        const sessions = sessionsByDate();
+        const entries = sessions.slice(0, 6);
+        const goal = state.goal;
+        const workout = sessions.find(record => record.workout?.some(entry => entry.sets.some(hasRecordedSetDetails)));
+        preview = element('dialog', 'hep-session-dialog hep-summary-preview');
+        preview.setAttribute('aria-labelledby', 'hep-preview-title');
+        const frame = element('div', 'hep-focus');
+        const body = element('div', 'hep-focus-body');
+        const heading = element('h3', '', 'Print preview');
+        heading.id = 'hep-preview-title';
+        heading.tabIndex = -1;
+        body.append(heading);
+        paragraph(body, 'Review the details below before you print or save a PDF. Nothing is sent to your doctor.');
+        if (workout && !entries.includes(workout)) {
+            paragraph(body, `The summary also includes set details from ${displayDate(workout.date)}, a workout outside the latest 6 entries.`, 'hep-first-stage');
+        }
+        let report = buildSummary(entries, goal, workout, false);
+        if (entries.some(record => record.outcomes)) {
+            const label = element('label', 'hep-session-check');
+            const input = element('input');
+            input.type = 'checkbox';
+            input.setAttribute('data-hep-print-names', '');
+            input.addEventListener('change', () => {
+                const next = buildSummary(entries, goal, workout, input.checked);
+                report.replaceWith(next);
+                report = next;
+            });
+            label.append(input, element('span', '', 'Include lists of exercises done and skipped when available'));
+            body.append(label);
+            if (workout || entries.some(record => record.setCounts)) {
+                paragraph(body, 'Set counts and workout details always include exercise names.', 'hep-session-entry-meta');
+            }
+        }
+        body.append(report);
+        const actions = element('div', 'hep-focus-foot');
+        actions.append(button('Back to log', closeSummaryPreview, 'data-hep-preview-back', true),
+            button('Print or save PDF', () => {
+                closeSummaryPreview();
+                printSummary(report);
+            }, 'data-hep-print-summary'));
+        frame.append(body, actions);
+        preview.append(frame);
+        preview.addEventListener('close', event => {
+            if (event.target === preview) closeSummaryPreview();
+        });
+        shell.append(preview);
+        document.documentElement.classList.add('hep-focus-open');
+        if (typeof preview.showModal === 'function') preview.showModal();
+        else {
+            preview.setAttribute('open', '');
+            preview.addEventListener('keydown', event => {
+                if (event.key === 'Escape') closeSummaryPreview();
+            });
+        }
+        heading.focus();
+    }
     function resetSummaryPrint() {
         if (!state.printing && !state.printout) return;
         if (state.printTimer !== null) window.clearTimeout(state.printTimer);
@@ -1705,33 +1769,34 @@ function initializeGuidedSession(root, program) {
         state.printout?.remove();
         state.printout = null;
         document.body.classList.remove('hep-summary-printing');
-        root.querySelectorAll('[data-hep-print-summary]').forEach(node => {
+        root.querySelectorAll('[data-hep-preview-summary]').forEach(node => {
             node.disabled = state.records.length === 0;
             node.removeAttribute('aria-busy');
+            if (document.activeElement === document.body) node.focus({ preventScroll: true });
         });
     }
-    function buildSummary() {
+    function buildSummary(entries, goal, latestWorkout, includeNames) {
         const report = element('article', 'hep-summary-printout');
         report.setAttribute('aria-label', 'Patient-recorded exercise follow-up summary');
         report.append(element('h1', '', 'Exercise follow-up summary'));
         paragraph(report, 'Patient-recorded', 'hep-summary-meta');
         report.append(element('h2', '', program.title));
-        const entryCount = Math.min(state.records.length, 6);
+        const entryCount = entries.length;
         paragraph(report, `Prepared ${displayDate(localDateString())} · Latest ${entryCount} ${entryCount === 1 ? 'entry' : 'entries'}`, 'hep-summary-meta');
-        if (state.goal) paragraph(report, `Current activity goal: ${state.goal}`, 'hep-summary-goal');
+        if (goal) paragraph(report, `Current activity goal: ${goal}`, 'hep-summary-goal');
         const table = element('table', 'hep-summary-table');
         const caption = element('caption', '', 'Patient-recorded sessions and next-morning responses');
         const head = element('thead');
         const headRow = element('tr');
-        ['Date', 'Done', 'Skipped', 'Next-morning response', 'Notes / activity goal'].forEach(label => {
+        const labels = ['Date', 'Done', 'Skipped', 'Next-morning response', 'Notes / activity goal'];
+        labels.forEach(label => {
             const cell = element('th', '', label);
             cell.scope = 'col';
             headRow.append(cell);
         });
         head.append(headRow);
         const body = element('tbody');
-        const sessions = sessionsByDate();
-        sessions.slice(0, 6).forEach(record => {
+        entries.forEach(record => {
             const row = element('tr');
             const dateCell = element('th', '', displayDate(record.date));
             dateCell.scope = 'row';
@@ -1739,16 +1804,16 @@ function initializeGuidedSession(root, program) {
             if (record.notes) paragraph(notesCell, record.notes);
             if (record.goal) paragraph(notesCell, `Goal: ${record.goal}`);
             if (record.setCounts) paragraph(notesCell, `Sets: ${describeSetCounts(record)}`);
-            if (record.outcomes && panel.querySelector('[data-hep-print-names]')?.checked) {
+            if (record.outcomes && includeNames) {
                 for (const line of describeOutcomes(record)) paragraph(notesCell, line);
             }
-            if (!notesCell.childElementCount) notesCell.textContent = '—';
+            if (!notesCell.childElementCount) notesCell.textContent = 'None';
             row.append(dateCell, element('td', '', String(record.completed)), element('td', '', String(record.skipped)), element('td', '', responseLabel(record.response)), notesCell);
+            Array.from(row.cells).forEach((cell, index) => { cell.dataset.label = labels[index]; });
             body.append(row);
         });
         table.append(caption, head, body);
         report.append(table);
-        const latestWorkout = sessions.find(record => record.workout?.some(entry => entry.sets.some(hasRecordedSetDetails)));
         if (latestWorkout) {
             paragraph(report, `Set details · Most recent workout with recorded sets: ${displayDate(latestWorkout.date)}`, 'hep-summary-meta hep-summary-workout-date');
             appendWorkoutDetails(report, latestWorkout.workout, program.exercises, true);
@@ -1758,17 +1823,18 @@ function initializeGuidedSession(root, program) {
         paragraph(report, 'Printing or saving this summary does not send it to your doctor. Bring it to follow-up if helpful.', 'hep-summary-meta');
         return report;
     }
-    function printSummary() {
+    function printSummary(report) {
         if (state.printing || state.records.length === 0) return;
         if (typeof window.print !== 'function') {
             announce('Printing is unavailable in this browser. Your entries remain in the progress log.');
             return;
         }
-        state.printout = buildSummary();
+        // Move the reviewed report intact, even if another tab has since edited the log.
+        state.printout = report;
         document.body.append(state.printout);
         document.body.classList.add('hep-summary-printing');
         state.printing = true;
-        root.querySelectorAll('[data-hep-print-summary]').forEach(node => {
+        root.querySelectorAll('[data-hep-preview-summary]').forEach(node => {
             node.disabled = true;
             node.setAttribute('aria-busy', 'true');
         });
