@@ -516,7 +516,10 @@ for (const program of programs) {
 
     const outputDirectory = join(root, program.slug);
     mkdirSync(outputDirectory, { recursive: true });
-    writeFileSync(join(outputDirectory, 'index.html'), output);
+    // Keep the template readable without shipping its indentation on every guide.
+    // Preserve line breaks, text, and the whitespace between inline elements.
+    const html = output.replace(/^ +(?=<)/gm, '');
+    writeFileSync(join(outputDirectory, 'index.html'), html);
 }
 
 const sharePath = join(root, 'share-program/index.html');
