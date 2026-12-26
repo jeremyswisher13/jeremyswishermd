@@ -212,8 +212,8 @@
     .pt-source-details > summary { display:none; }
     .pt-source-details { border:0; }
     .pt-source-details::details-content { display:block; content-visibility:visible; }
-    .pt-page main .pt-book .pt-button-line { display:inline!important; padding:0; border:0; color:black!important; }
-    .pt-page main .pt-book .pt-button-dark { display:none!important; }
+    .pt-page main .pt-book .pt-button[href^="tel:"] { display:inline!important; padding:0; border:0; color:black!important; }
+    .pt-page main .pt-book .pt-button:not([href^="tel:"]) { display:none!important; }
 }
 .pt-section .pt-source-details + .pt-credit { border-top:0; }
 /* Author and review date, matching the reviewed-by line on the other condition guides. */

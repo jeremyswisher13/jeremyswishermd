@@ -1,3 +1,4 @@
+import { guideStyles, guideStylesFile, guideStylesHref } from './hep-styles.mjs';
 import { planOverview } from './hep-library.mjs';
 import { GUIDED_PROGRAM_SLUGS } from '../hep-session.js';
 import { prescribedTimerOptions } from './hep-timer-presets.mjs';
@@ -8,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDirectory, '..');
+writeFileSync(join(root, guideStylesFile), guideStyles);
 const template = readFileSync(join(scriptDirectory, 'hep-page.template'), 'utf8');
 const programs = JSON.parse(readFileSync(join(scriptDirectory, 'hep-programs.json'), 'utf8'));
 const workoutOptions = JSON.parse(readFileSync(join(scriptDirectory, 'hep-workout-options.json'), 'utf8'));
@@ -426,11 +428,11 @@ for (const program of programs) {
         PAGE_CLASS: 'hep-program-' + program.slug,
         PRINT_BUTTON_CLASS: guidedSession ? 'btn-outline' : 'btn-primary',
         SESSION_NOJS: guidedSession ? ',[data-hep-launch]' : '',
-        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261225-preview">' : '',
+        GUIDE_STYLE_HREF: guideStylesHref,
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
         // Prioritize the readable guide and its fonts over the optional interactive session.
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" fetchpriority="low" src="../hep-session.js?v=20261225-five1"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" fetchpriority="low" src="../hep-session.js?v=20261226-save1"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,
@@ -499,7 +501,6 @@ for (const program of programs) {
     }
 
     const htmlTokens = [
-        'SESSION_STYLES',
         'SESSION_LAUNCH',
         'SESSION_SECTION',
         'SESSION_SCRIPT',

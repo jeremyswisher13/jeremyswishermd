@@ -181,3 +181,26 @@ for (const [scenario, options] of [
     }
   });
 }
+
+test('mobile scheduling records only the page and placement and leaves both actions native', async ({ context, page }) => {
+  const { events } = await useOfflineProduction(context);
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto(origin + '/locations/?q=PRIVATE_SENTINEL#scheduling');
+  const bar = page.getByRole('region', { name: 'Call to schedule' });
+  await expect(bar).toBeVisible();
+  const native = await bar.getByRole('link').evaluateAll(links => links.map(link => {
+    let allowed;
+    link.addEventListener('click', event => {
+      allowed = !event.defaultPrevented;
+      event.preventDefault(); // Do not place a call or visit the appointment service.
+    }, { once: true });
+    link.click();
+    return allowed;
+  }));
+  expect(native).toEqual([true, true]);
+  await expect.poll(() => events.map(event => event.name)).toEqual(['page_view', 'call_click', 'appointment_request_click']);
+  for (const action of events.slice(1)) {
+    expect(action.metadata).toEqual({ page: '/locations/', cta_location: 'mobile_sticky' });
+    expect(action.hasCallback).toBe(false);
+  }
+});

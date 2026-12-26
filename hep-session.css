@@ -1,3 +1,50 @@
+/* Guide shortcuts sit beside the QR action, above even long program titles. */
+.hep-guide-tools [data-hep-save-program][hidden],
+.hep-guide-tools .hep-library-short,
+.hep-guide-tools #hep-save-status:empty {
+    display: none;
+}
+.hep-guide-tools [data-hep-save-program] {
+    font: 650 .82rem/1.25 var(--font-family);
+    /* Switching between solid and outline must retain readable contrast. */
+    transition: none;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 5px 12px;
+    overflow-wrap: anywhere;
+}
+.hep-guide-tools [data-hep-save-program] svg { flex: none; color: inherit; }
+.hep-guide-tools [data-hep-save-program].btn-outline svg { fill: currentColor; }
+.hep-guide-tools [data-hep-save-program]:disabled { cursor: default; }
+.hep-guide-tools #hep-save-help { display: block; font-size: .75rem; font-weight: 500; }
+.hep-guide-tools #hep-save-status {
+    flex-basis: 100%;
+    margin: 4px 0;
+    font: 500 .9rem/1.5 var(--font-family);
+    color: var(--color-dark);
+    letter-spacing: normal;
+}
+@media (max-width: 540px) {
+    .landing-page .hep-guide-tools:has([data-hep-save-program]:not([hidden])) {
+        gap: 7px;
+    }
+    .landing-page .hep-guide-tools:has([data-hep-save-program]:not([hidden])) nav {
+        flex-basis: 3rem;
+    }
+    .hep-guide-tools:has([data-hep-save-program]:not([hidden])) nav span:first-child,
+    .hep-guide-tools [data-hep-save-program]:not([hidden]) + .hep-show-qr span span { display: none; }
+    .hep-guide-tools:has([data-hep-save-program]:not([hidden])) .hep-library-short { display: inline; }
+    .landing-page .hep-guide-tools [data-hep-save-program],
+    .landing-page .hep-guide-tools .hep-show-qr {
+        gap: 4px;
+        padding-inline: 7px;
+    }
+}
+@media (max-width: 360px) {
+    .hep-guide-tools [data-hep-save-program] svg,
+    .hep-guide-tools [data-hep-save-program]:not([hidden]) + .hep-show-qr svg { display: none; }
+}
+
 /* Guided sessions and optional workout logging for maintained home programs. */
 .hep-page .hep-start-guide {
     max-width: 66ch;

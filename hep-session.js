@@ -85,6 +85,65 @@ export function progressStorageKey(slug) {
     return `swishermd:hep-progress:v1:${slug}`;
 }
 
+// A shortcut is independent of logging consent. Store just the time under
+// this guide's key, so clearing one program cannot affect another.
+export function programShortcutKey(slug) {
+    return `swishermd:hep-shortcut:v1:${slug}`;
+}
+
+export function programShortcutTime(storage, slug) {
+    if (!SUPPORTED_PROGRAM_SLUGS.has(slug)) return null;
+    const raw = storage.getItem(programShortcutKey(slug));
+    if (!/^[1-9]\d{0,15}$/.test(raw)) return null;
+    const time = Number(raw);
+    return Number.isSafeInteger(time) ? time : null;
+}
+
+function initializeProgramShortcut(slug) {
+    const save = document.querySelector('[data-hep-save-program]');
+    const label = document.getElementById('hep-save-label');
+    const help = document.getElementById('hep-save-help');
+    const status = document.getElementById('hep-save-status');
+    if (!save || !label || !help || !status) return;
+    const key = programShortcutKey(slug);
+    let saved = false;
+
+    function refresh(message = '') {
+        try {
+            saved = programShortcutTime(window.localStorage, slug) !== null;
+            label.textContent = saved ? 'Remove shortcut' : 'Save My Program';
+            help.textContent = saved ? 'Saved here only' : 'This browser only';
+            save.disabled = false;
+            save.classList.toggle('btn-outline', saved);
+            save.classList.toggle('btn-primary', !saved);
+            status.textContent = message;
+        } catch {
+            save.disabled = true;
+            status.textContent = 'Browser storage is unavailable. You can still bookmark this page or print the program.';
+        }
+    }
+    save.addEventListener('click', () => {
+        try {
+            if (saved) {
+                window.localStorage.removeItem(key);
+                refresh('Shortcut removed. Programs with saved sessions stay in My saved programs.');
+            } else {
+                window.localStorage.setItem(key, String(Date.now()));
+                refresh('Saved in this browser under Library → My saved programs. Session saving is separate.');
+            }
+        } catch {
+            refresh(saved ? 'Could not remove this shortcut. Try again or clear site data in this browser.'
+                : 'Could not save this shortcut. You can still bookmark this page or print the program.');
+        }
+    });
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) refresh();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+    refresh();
+    save.hidden = false;
+}
+
 // Reads the set range already written in a dose ("1 to 3 sets of ...") so a
 // patient can tap off sets. Doses without sets (holds, minutes) get no circles.
 export function doseSetRange(dose) {
@@ -1921,6 +1980,7 @@ export function initGuidedSession() {
     let program;
     try { program = validateProgramData(JSON.parse(source.textContent)); } catch { return false; }
     if (!program) return false;
+    initializeProgramShortcut(program.slug);
     try {
         initializeGuidedSession(root, program);
         root.dataset.hepSessionReady = 'true';
