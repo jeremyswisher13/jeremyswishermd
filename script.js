@@ -1247,6 +1247,7 @@ const callBarClosing = document.querySelector('.conversion-band, #contact, .cour
 if (callBarOpening && callBarClosing && 'IntersectionObserver' in window) {
     const openingPhone = callBarOpening.querySelector('a[href^="tel:"]');
     const openingTarget = openingPhone || callBarOpening.querySelector('h1') || callBarOpening;
+    const closingPhone = callBarClosing.querySelector('a[href^="tel:"]');
     const phoneIcon = '<span class="material-symbols-outlined" data-icon="call" aria-hidden="true"></span>';
 
     // Keep a shortcut outside the collapsed menu on tablets and on pages
@@ -1254,7 +1255,15 @@ if (callBarOpening && callBarClosing && 'IntersectionObserver' in window) {
     const navPhone = navLinks?.querySelector('a.nav-appointment');
     if (navPhone && navToggle) {
         const shortcut = navPhone.cloneNode(false);
-        shortcut.className = openingPhone ? 'nav-call' : 'nav-call nav-call-intro';
+        shortcut.className = 'nav-call';
+        // On short phones the opening action can be below the fold.
+        if (openingPhone) {
+            new IntersectionObserver(entries => {
+                shortcut.classList.toggle('nav-call-intro', !entries[entries.length - 1].isIntersecting);
+            }, { rootMargin: '1000000px 0px -36px 0px' }).observe(openingPhone);
+        } else {
+            shortcut.classList.add('nav-call-intro');
+        }
         shortcut.innerHTML = phoneIcon + '<span>Call 310-319-1234</span>';
         navToggle.before(shortcut);
     }
@@ -1286,12 +1295,12 @@ if (callBarOpening && callBarClosing && 'IntersectionObserver' in window) {
         updateCallBar();
     }, { rootMargin: '-78px 0px 1000000px 0px' }).observe(openingTarget);
 
-    // Extending the observed area upward means a closing section still counts as
-    // reached after a link or a reload jumps past it, so the footer stays clear.
+    // Retire the bar once the closing phone action has room on screen.
+    // Extending the observed area upward also handles jumps to the footer.
     new IntersectionObserver(entries => {
         isClosingReached = entries[entries.length - 1].isIntersecting;
         updateCallBar();
-    }, { rootMargin: '1000000px 0px 0px 0px' }).observe(callBarClosing);
+    }, { rootMargin: closingPhone ? '1000000px 0px -72px 0px' : '1000000px 0px 0px 0px' }).observe(closingPhone || callBarClosing);
 }
 
 // Privacy-safe action measurement

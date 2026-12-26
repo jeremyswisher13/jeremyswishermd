@@ -65,7 +65,16 @@ for (const [path, closing] of pages) {
     await expect(link).toHaveAttribute('data-analytics-location', 'mobile_sticky');
     expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
 
-    await scrollTo(page, closingTop - 300);
+    const closingPhone = page.locator(closing).locator('a[href^="tel:"]').first();
+    if (await closingPhone.count()) {
+      const phoneTop = await closingPhone.evaluate(element => element.getBoundingClientRect().top + scrollY);
+      await scrollTo(page, phoneTop - 790);
+      await expect(bar).toBeVisible();
+      await scrollTo(page, phoneTop - 600);
+      await expect(closingPhone).toBeInViewport({ ratio: 1 });
+    } else {
+      await scrollTo(page, closingTop - 300);
+    }
     await expect(bar).toBeHidden();
 
     // Jumping from the top straight past the closing section must not cover the footer.
@@ -169,4 +178,16 @@ test('a collapsed menu never hides the only call action', async ({ page }) => {
       await expect(callBar(page)).toBeVisible();
     }
   }
+});
+
+test('small phones can call before reaching the opening button', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 500 });
+  await page.goto('/knee-hip-shoulder-pain/');
+  const openingPhone = page.locator('.landing-hero a[href^="tel:"]').first();
+  await expect(openingPhone).not.toBeInViewport();
+  await expect(page.locator('.nav-call')).toBeInViewport();
+  await openingPhone.scrollIntoViewIfNeeded();
+  await expect(openingPhone).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.nav-call')).toBeHidden();
+  await expect(callBar(page)).toBeHidden();
 });
