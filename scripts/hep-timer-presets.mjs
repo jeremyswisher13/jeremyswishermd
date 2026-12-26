@@ -1,6 +1,22 @@
 // Each duration is a verbatim part of a specific written dose or cue. A change to that
 // wording requires revisiting the corresponding shortcuts before publishing.
 const durationsByProgram = {
+    'calf-strain-exercises': {
+        'Two-leg heel raise': [['Hold', '5 seconds']]
+    },
+    'chronic-ankle-instability-exercises': {
+        'Supported single-leg balance': [['Balance', '10 to 20 seconds']]
+    },
+    'adductor-related-groin-pain-exercises': {
+        'Bent-knee ball squeeze': [['Hold', '5 seconds']]
+    },
+    'osgood-schlatter-exercises': {
+        'Thigh press into a towel': [['Hold', '10 seconds']]
+    },
+    'shoulder-osteoarthritis-exercises': {
+        'Outward shoulder press': [['Hold', '10 seconds']],
+        'Inward shoulder press': [['Hold', '10 seconds']]
+    },
     'insertional-achilles-tendinopathy-exercises': {
         'Seated heel lift and hold': [['Hold', '15 to 30 seconds'], ['Rest', '45 to 60 seconds'], ['Hold', '5 to 10 seconds', 'easier']],
         'Slow seated calf raise': [['Rest', '1 minute']],

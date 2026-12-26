@@ -20,7 +20,7 @@ const ignoredHtmlDirectories = new Set([
 const analyticsEventCounts = new Map();
 const expectedAssetCacheKey = '20261225-home1';
 const expectedLandingStyleCacheKey = '20261225-clinic3';
-const sharedScriptCacheKey = '20261225-library1';
+const sharedScriptCacheKey = '20261225-five1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',
     'Appointments &amp; Insurance',
@@ -904,11 +904,11 @@ if (!/<meta name="robots" content="noindex, follow">/.test(notFoundPage)) {
 }
 
 const expectedProgramRegionCounts = new Map([
-    ['knee-thigh', 9],
-    ['shoulder', 3],
+    ['knee-thigh', 10],
+    ['shoulder', 4],
     ['elbow', 2],
-    ['hip', 3],
-    ['foot-ankle', 8],
+    ['hip', 4],
+    ['foot-ankle', 10],
     ['hand-wrist', 2],
     ['back', 1]
 ]);
@@ -964,8 +964,8 @@ for (const [region, expectedCount] of expectedProgramRegionCounts) {
 if (!exerciseHubFilters.includes('all')) {
     errors.push('Exercise library is missing the all-programs filter');
 }
-if (exerciseHubAthleteCardCount !== 8) {
-    errors.push('Exercise library expected eight athlete progressions, found ' + exerciseHubAthleteCardCount);
+if (exerciseHubAthleteCardCount !== 12) {
+    errors.push('Exercise library expected twelve athlete programs, found ' + exerciseHubAthleteCardCount);
 }
 if (!/<input type="checkbox"[^>]*\bdata-program-audience-filter\b/.test(exerciseHubPage)) {
     errors.push('Exercise library is missing the athlete-progression filter');
@@ -1014,8 +1014,8 @@ if (
 }
 
 const patientSearchExpectations = new Map([
-    ['OA', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/', '../thumb-cmc-osteoarthritis-exercises/']],
-    ['O.A.', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/', '../thumb-cmc-osteoarthritis-exercises/']],
+    ['OA', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/', '../shoulder-osteoarthritis-exercises/', '../thumb-cmc-osteoarthritis-exercises/']],
+    ['O.A.', ['../hip-osteoarthritis-exercises/', '../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/', '../shoulder-osteoarthritis-exercises/', '../thumb-cmc-osteoarthritis-exercises/']],
     ['IT', ['../iliotibial-band-syndrome-exercises/']],
     ['I.T. band', ['../iliotibial-band-syndrome-exercises/']],
     ['ITBS', ['../iliotibial-band-syndrome-exercises/']],
@@ -1035,7 +1035,7 @@ const patientSearchExpectations = new Map([
     ['low back pain program', ['../low-back-pain-exercises/']],
     ['hip pain', ['../gluteal-tendinopathy-exercises/', '../hip-osteoarthritis-exercises/', '../proximal-hamstring-tendinopathy-exercises/']],
     ['knee arthritis exercises', ['../knee-osteoarthritis-advanced-exercises/', '../knee-osteoarthritis-exercises/']],
-    ['ankle instability rehab', ['../ankle-sprain-return-to-sport-exercises/', '../lateral-ankle-sprain-exercises/']],
+    ['ankle instability rehab', ['../chronic-ankle-instability-exercises/']],
     ['sprained ankle', ['../ankle-sprain-return-to-sport-exercises/', '../lateral-ankle-sprain-exercises/']],
     ['mommy thumb', ['../de-quervain-tenosynovitis-exercises/']]
 ]);

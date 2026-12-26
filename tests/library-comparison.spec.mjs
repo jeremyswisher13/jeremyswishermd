@@ -73,7 +73,7 @@ test.describe('no scripts', () => {
   test('all plans can be compared without scripts', async ({ page }) => {
     await page.goto(library);
     await page.locator(toggle).click();
-    await expect(page.locator('.plan-overview:visible')).toHaveCount(28);
+    await expect(page.locator('.plan-overview:visible')).toHaveCount(33);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await page.locator('#program-grid a').first().click();
     await expect(page).toHaveURL(/\/knee-osteoarthritis-exercises\/$/);

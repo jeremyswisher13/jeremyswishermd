@@ -9,6 +9,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 const urgentWarningCases = [
+  ['calf-strain-exercises', ['Call 911', 'coughing blood', 'one-sided calf swelling', 'loss of push-off']],
+  ['chronic-ankle-instability-exercises', ['ankle buckles', 'Get assessed before restarting', 'cold, pale or numb foot']],
+  ['adductor-related-groin-pain-exercises', ['emergency department now', 'sudden testicular pain', 'stay off the leg']],
+  ['osgood-schlatter-exercises', ['tell an adult', 'sudden severe pain', 'new limp', 'stay off the leg', 'emergency department now']],
+  ['shoulder-osteoarthritis-exercises', ['Call 911', 'chest pressure', 'sudden arm weakness', 'unusually cold arm']],
   ['hamstring-strain-exercises', ['same-day sports-medicine or orthopedic assessment', 'new neurologic symptoms', 'Stop the current exercise for a new pop or tearing sensation', 'Seek emergency assessment', 'coughing blood', 'whole-leg swelling']],
   ['peroneal-tendinopathy-exercises', ['same-day urgent assessment', 'a wound with spreading redness', 'tendon displacement']],
   ['tibialis-posterior-tendinopathy-exercises', ['same-day urgent assessment', 'especially with diabetes or reduced sensation', 'new arch collapse']],

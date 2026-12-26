@@ -416,7 +416,7 @@ for (const program of programs) {
         SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261225-preview">' : '',
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261225-return1"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261225-five1"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,
@@ -425,7 +425,8 @@ for (const program of programs) {
         CANONICAL: canonical,
         DATE_LINE: reviewedDate
             ? 'Clinically reviewed ' + displayDate + (updatedAfterReview ? '. Page updated ' + formattedModifiedDate + '.' : '') + afterReviewNote
-            : 'Published ' + displayDate + (modifiedDate !== program.publishedDate ? '. Page updated ' + formattedModifiedDate + '.' : ''),
+            : 'Published ' + displayDate + (modifiedDate !== program.publishedDate ? '. Page updated ' + formattedModifiedDate : '') + '. Clinical review pending.',
+        PRINT_REVIEW_STATUS: reviewedDate ? '' : ' · Clinical review pending',
         DATE_LABEL: reviewedDate ? 'Clinical review' : 'Published',
         DISPLAY_DATE: displayDate,
         SOURCE_DATE_LINE: reviewedDate ? 'Last clinical review: ' + displayDate : 'Published ' + displayDate,

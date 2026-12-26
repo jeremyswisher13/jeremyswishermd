@@ -1,6 +1,11 @@
 // Brief descriptions of the intended audience in each guide's "Who this is for" section.
 // Keep these about choosing a guide. Individual readiness checks belong in the full plan.
 const startingPoints = {
+    'calf-strain': 'Adults with a diagnosed calf muscle strain who can start gentle exercise. New calf pain or swelling needs assessment first.',
+    'chronic-ankle-instability': 'Adults evaluated for repeated ankle rolling or giving way. A new injury needs its own assessment.',
+    'adductor-related-groin-pain': 'Adult athletes evaluated for persistent pain in the inner thigh or groin related to the adductor muscles.',
+    'osgood-schlatter': 'Growing athletes with a confirmed diagnosis, working with a parent or guardian and their clinician.',
+    'shoulder-osteoarthritis': 'Adults starting nonsurgical care for arthritis in the ball-and-socket joint of the shoulder.',
     'knee-osteoarthritis': 'Adults with knee arthritis who are starting supported exercises.',
     'knee-osteoarthritis-advanced': 'You tolerate the beginner plan and symptoms stay stable the next day. Advanced refers to exercise difficulty.',
     'patellofemoral-pain': 'Adults starting knee and hip exercises after evaluation for pain around the kneecap.',

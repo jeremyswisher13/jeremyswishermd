@@ -52,6 +52,19 @@ test('easier and harder options retain shared rest timers and distinguish holds 
   assert.equal(options(bySlug('knee-osteoarthritis'), 'Walking or cycling base').harder, undefined);
 });
 
+test('guided holds use the prescribed seconds, including both ends of the ankle balance range', () => {
+  for (const [slug, name, seconds] of [
+    ['calf-strain', 'Two-leg heel raise', [5]],
+    ['chronic-ankle-instability', 'Supported single-leg balance', [10, 20]],
+    ['adductor-related-groin-pain', 'Bent-knee ball squeeze', [5]],
+    ['osgood-schlatter', 'Thigh press into a towel', [10]],
+    ['shoulder-osteoarthritis', 'Outward shoulder press', [10]],
+    ['shoulder-osteoarthritis', 'Inward shoulder press', [10]],
+  ]) {
+    assert.deepEqual(options(bySlug(slug), name).starting.timers.map(timer => timer.seconds), seconds, name);
+  }
+});
+
 test('all one-sided and directional set prescriptions explain what one tap counts', () => {
   const doses = programs.flatMap(p => p.exercises.map(e => e.dose)).filter(doseSetRange);
   const sides = doses.filter(dose => /\bside\b/.test(dose));

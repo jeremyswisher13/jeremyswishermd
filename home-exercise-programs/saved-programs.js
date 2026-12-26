@@ -10,7 +10,7 @@ async function showPrograms() {
     dialog.showModal();
     status.textContent = 'Checking this browser for saved sessions…';
     try {
-        const { latestSavedSessionTime } = await import('../hep-session.js?v=20261225-return1');
+        const { latestSavedSessionTime } = await import('../hep-session.js?v=20261225-five1');
         if (!dialog.open) return;
         const programs = [];
         for (const card of cards) {

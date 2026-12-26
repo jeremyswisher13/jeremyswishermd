@@ -12,8 +12,8 @@ const measures = new Set(['reps', 'seconds', 'minutes', 'contacts']);
 const firstProgram = programs[0];
 const firstOptions = optionsBySlug[firstProgram.slug];
 
-test('the manually maintained logging sidecar covers all 28 programs and 148 exercises in source order', () => {
-  assert.equal(programs.length, 28);
+test('the manually maintained logging sidecar covers all 33 programs and 169 exercises in source order', () => {
+  assert.equal(programs.length, 33);
   assert.deepEqual(Object.keys(optionsBySlug).sort(), programs.map(program => program.slug).sort());
   let exerciseCount = 0;
   for (const program of programs) {
@@ -32,7 +32,7 @@ test('the manually maintained logging sidecar covers all 28 programs and 148 exe
       assert.ok(!/[<>\r\n\u0000-\u001f]/.test(option.label), context);
     }
   }
-  assert.equal(exerciseCount, 148);
+  assert.equal(exerciseCount, 169);
 });
 
 test('optional logging metadata does not modify or extend the maintained clinical prescriptions', () => {
@@ -42,10 +42,10 @@ test('optional logging metadata does not modify or extend the maintained clinica
     }
   }
   // Changing the logging UI must not silently rewrite an existing dose, cue, or progression.
-  // The Dec 25 editorial update clarified four frequency fields in the heel, Achilles and meniscus guides.
+  // The Dec 25 expansion added five programs and preserved the original 28 prescriptions.
   const prescriptions = JSON.stringify(programs.map(program => ({ slug: program.slug, exercises: program.exercises })));
   assert.equal(createHash('sha256').update(prescriptions).digest('hex'),
-    'e63a0a58eb614289ff1490da3a841ea127dbfdd1978ef6d8e3ed72e77d6b9878');
+    'dbcee2c42ea64afd8e6f14f55dfc1efc53fdc32e2404f8f99ec51675e56ec430');
 });
 
 test('logging option validation enforces coverage, literal units, exact fields, and bounded labels', () => {

@@ -149,34 +149,34 @@ test('exercise library combines athlete, region, and search filters and resets c
   await expect(controls).toBeVisible();
   await page.locator('label[for="hep-athlete-only"]').click();
   await expect(athleteFilter).toBeChecked();
-  await expect(visibleCards).toHaveCount(8);
-  await expect(status).toHaveText('Showing 8 of 8 athlete programs.');
+  await expect(visibleCards).toHaveCount(12);
+  await expect(status).toHaveText('Showing 12 of 12 athlete programs.');
 
   await page.locator('label[for="hep-filter-foot-ankle"]').click();
   await expect(page.locator('#hep-filter-foot-ankle')).toBeChecked();
-  await expect(visibleCards).toHaveCount(2);
-  await expect(status).toHaveText('Showing 2 of 8 athlete programs for foot and ankle.');
+  await expect(visibleCards).toHaveCount(4);
+  await expect(status).toHaveText('Showing 4 of 12 athlete programs for foot and ankle.');
 
   await search.fill('cutting');
   await expect(visibleCards).toHaveCount(1);
   await expect(visibleCards).toHaveAttribute('href', '../ankle-sprain-return-to-sport-exercises/');
-  await expect(status).toHaveText('Showing 1 of 8 athlete programs for foot and ankle matching your search.');
+  await expect(status).toHaveText('Showing 1 of 12 athlete programs for foot and ankle matching your search.');
 
   await search.fill('patellofemoral');
   await expect(visibleCards).toHaveCount(0);
   await expect(page.locator('[data-program-empty]')).toBeVisible();
-  await expect(status).toHaveText('Showing 0 of 8 athlete programs for foot and ankle matching your search.');
+  await expect(status).toHaveText('Showing 0 of 12 athlete programs for foot and ankle matching your search.');
   await expect(page.locator('[data-program-empty]').getByRole('link', { name: 'request an evaluation' }))
     .toHaveAttribute('href', '../locations/#scheduling');
 
   await page.locator('label[for="hep-filter-all"]').click();
   await search.fill('achilles');
   await expect(visibleCards).toHaveCount(1);
-  await expect(status).toHaveText('Showing 1 of 8 athlete programs matching your search.');
+  await expect(status).toHaveText('Showing 1 of 12 athlete programs matching your search.');
 
   await page.locator('label[for="hep-athlete-only"]').click();
   await expect(visibleCards).toHaveCount(3);
-  await expect(status).toHaveText('Showing 3 of 28 programs matching your search.');
+  await expect(status).toHaveText('Showing 3 of 33 programs matching your search.');
   await page.locator('label[for="hep-athlete-only"]').click();
   await search.fill('doesnotmatchanyprogram');
   await expect(visibleCards).toHaveCount(0);
@@ -187,8 +187,8 @@ test('exercise library combines athlete, region, and search filters and resets c
   await expect(page.locator('#hep-filter-all')).toBeChecked();
   await expect(search).toHaveValue('');
   await expect(search).toBeFocused();
-  await expect(visibleCards).toHaveCount(28);
-  await expect(status).toHaveText('Showing all 28 programs.');
+  await expect(visibleCards).toHaveCount(33);
+  await expect(status).toHaveText('Showing all 33 programs.');
 });
 
 test('phone body-area filters show all eight choices without sideways scrolling', async ({ page }) => {
@@ -235,7 +235,7 @@ test('phone body-area filters keep the focused choice visible during keyboard na
     await expect(page.locator('.hep-filter-list label').nth(index)).toBeInViewport({ ratio: 1 });
   }
   await expect(choices.first()).toBeChecked();
-  await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(28);
+  await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(33);
 });
 
 test('returning to the exercise library reapplies the restored search and filters', async ({ page }) => {
@@ -256,7 +256,7 @@ test('returning to the exercise library reapplies the restored search and filter
   await expect(page.locator('#hep-filter-shoulder')).toBeChecked();
   await expect(page.locator('#hep-athlete-only')).toBeChecked();
   await expect(page.locator('[data-program-filter-status]')).toHaveText(
-    'Showing 1 of 8 athlete programs for shoulder matching your search.',
+    'Showing 1 of 12 athlete programs for shoulder matching your search.',
   );
   await expect(results).toHaveCount(1);
   await expect(page.locator('[data-program-results-jump]')).toHaveText('View 1 matching program');
@@ -269,7 +269,7 @@ test('exercise library remains complete without JavaScript', async ({ browser })
   await page.goto('/home-exercise-programs/', { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('[data-program-filter]')).toBeHidden();
-  await expect(page.locator('#program-grid .program-card')).toHaveCount(28);
+  await expect(page.locator('#program-grid .program-card')).toHaveCount(33);
   expect(await page.locator('#program-grid .program-card').evaluateAll((cards) => (
     cards.every((card) => !card.hidden)
   ))).toBe(true);
@@ -326,7 +326,7 @@ test('exercise search ranks every published title and library label first', asyn
   }
 });
 
-test('exercise library sports links open eight athlete programs or the complete fallback list', async ({ browser }) => {
+test('exercise library sports links open twelve athlete programs or the complete fallback list', async ({ browser }) => {
   const athletePaths = exercisePrograms.filter(program => program.audiences?.includes('athlete'))
     .map(program => `../${program.slug}/`).sort();
   for (const mode of ['disabled', 'blocked', 'enabled']) {
@@ -346,25 +346,25 @@ test('exercise library sports links open eight athlete programs or the complete 
           await expect(target.locator('label')).toBeInViewport();
           await expect(target.getByRole('checkbox')).toBeChecked();
           const cards = page.locator('#program-grid .program-card:visible');
-          await expect(cards).toHaveCount(8);
+          await expect(cards).toHaveCount(12);
           expect(await cards.evaluateAll(links => links.map(link => link.getAttribute('href')).sort())).toEqual(athletePaths);
-          await expect(page.locator('.program-card:visible .program-card-label').filter({ hasText: 'Includes early rehab' })).toHaveCount(3);
+          await expect(page.locator('.program-card:visible .program-card-label').filter({ hasText: 'Includes early rehab' })).toHaveCount(7);
           await expect(page.locator('.program-card:visible .program-card-label').filter({ hasText: 'After foundation rehab' })).toHaveCount(5);
-          const reset = page.getByRole('button', { name: 'Show all 28 programs' });
+          const reset = page.getByRole('button', { name: 'Show all 33 programs' });
           await expect(reset).toBeInViewport();
           await reset.click();
           await expect(page).toHaveURL(/\/home-exercise-programs\/$/);
           await expect(target.getByRole('checkbox')).not.toBeChecked();
-          await expect(cards).toHaveCount(28);
+          await expect(cards).toHaveCount(33);
           await expect(cards.first()).toBeFocused();
           await expect(reset).toBeHidden();
         } else {
           await expect(target.locator('h3')).toBeInViewport();
           const paths = await target.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')).sort());
           expect(paths).toEqual(athletePaths);
-          await expect(target.locator('ul').first().locator('a')).toHaveCount(3);
+          await expect(target.locator('ul').first().locator('a')).toHaveCount(7);
           await expect(target.locator('ul').last().locator('a')).toHaveCount(5);
-          await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(28);
+          await expect(page.locator('#program-grid .program-card:visible')).toHaveCount(33);
         }
       }
     } finally {
@@ -377,12 +377,12 @@ test('the athlete link works from within the library and resets cleanly on reloa
   await blockThirdPartyRequests(page);
   await page.goto('/home-exercise-programs/');
   const cards = page.locator('#program-grid .program-card:visible');
-  await expect(cards).toHaveCount(28);
+  await expect(cards).toHaveCount(33);
   await page.goto('/home-exercise-programs/#athlete-programs');
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(12);
   await page.locator('[data-program-reset]').click();
   await page.reload();
-  await expect(cards).toHaveCount(28);
+  await expect(cards).toHaveCount(33);
   await expect(page.locator('#hep-athlete-only')).not.toBeChecked();
 });
 
@@ -391,11 +391,11 @@ test('returning through browser history respects changes made after following a 
   await page.goto('/basketball-medicine/');
   await page.locator('a[href="../home-exercise-programs/#athlete-programs"]').click();
   const cards = page.locator('#program-grid .program-card:visible');
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(12);
   await cards.first().click();
   await expect(page).toHaveURL(/\/patellofemoral-pain-return-to-running-exercises\/$/);
   await page.goBack();
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(12);
   await page.locator('label[for="hep-athlete-only"]').click();
   await page.locator('label[for="hep-filter-back"]').click();
   await expect(cards).toHaveCount(1);
@@ -421,7 +421,7 @@ test('exercise search finds maintained programs for common phrasing and word for
   const cases = [
     ['sprained ankle', 'ankle sprain', 2],
     ['torn meniscus', 'meniscus tear', 2],
-    ['knees', 'knee', 8],
+    ['knees', 'knee', 9],
     ['tendinosis', ['tendinopathy', 'tendonitis'], 12],
     ['planter fasciitis', 'plantar fasciitis', 1],
     ['rotater cuff', 'rotator cuff', 2],
@@ -437,10 +437,10 @@ test('exercise search finds maintained programs for common phrasing and word for
     ['paddle-side elbow pain', 'elbow pain', 2],
     ['pickleball elbow', 'elbow pain', 2],
     ['pickleball outside elbow', 'tennis elbow', 1],
-    ['O.A.', 'OA', 4],
+    ['O.A.', 'OA', 5],
     ['thumb OA', 'thumb CMC arthritis', 1],
-    ['left shoulder pain', 'shoulder pain', 3],
-    ['right shoulder pain', 'shoulder pain', 3],
+    ['left shoulder pain', 'shoulder pain', 4],
+    ['right shoulder pain', 'shoulder pain', 4],
     ['I.T. band', 'IT band', 1],
   ];
 

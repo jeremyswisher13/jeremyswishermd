@@ -202,5 +202,36 @@
     { "measure": "reps", "label": "Reps", "resistance": false },
     { "measure": "reps", "label": "Rehearsals", "resistance": false },
     { "measure": "reps", "label": "Throws", "resistance": false }
+  ],
+  "calf-strain-exercises": [
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false }
+  ],
+  "chronic-ankle-instability-exercises": [
+    { "measure": "reps", "label": "Reps", "resistance": true },
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "seconds", "label": "Seconds held", "resistance": false },
+    { "measure": "reps", "label": "Rounds", "resistance": false }
+  ],
+  "adductor-related-groin-pain-exercises": [
+    { "measure": "seconds", "label": "Seconds held", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "reps", "label": "Reps per side", "resistance": false },
+    { "measure": "reps", "label": "Reps per side", "resistance": true }
+  ],
+  "osgood-schlatter-exercises": [
+    { "measure": "seconds", "label": "Seconds held per side", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "reps", "label": "Reps per side", "resistance": false }
+  ],
+  "shoulder-osteoarthritis-exercises": [
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false },
+    { "measure": "seconds", "label": "Seconds held", "resistance": false },
+    { "measure": "seconds", "label": "Seconds held", "resistance": false },
+    { "measure": "reps", "label": "Reps", "resistance": false }
   ]
 }

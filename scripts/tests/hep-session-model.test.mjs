@@ -85,8 +85,8 @@ test('program validation preserves the published clinical prescription and rejec
   assert.equal(validateProgramData({ ...validProgram, frequency: null }), null);
 });
 
-test('all 28 maintained programs preserve their prescriptions and use isolated valid progress stores', () => {
-  assert.equal(programs.length, 28);
+test('all 33 maintained programs preserve their prescriptions and use isolated valid progress stores', () => {
+  assert.equal(programs.length, 33);
   assert.deepEqual(new Set(GUIDED_PROGRAM_SLUGS), new Set(programs.map(item => item.slug)));
   const keys = new Set();
   for (const maintained of programs) {

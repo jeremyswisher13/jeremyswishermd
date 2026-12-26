@@ -14,20 +14,20 @@ const paths = page => results(page).evaluateAll(cards => cards.map(card => card.
 
 test('area and athlete counts preview each choice, including zero, and reset with the sports link', async ({ page }) => {
   const badges = page.locator('.hep-filter-list label span');
-  const fullCounts = ['28', '9', '3', '2', '3', '8', '2', '1'];
-  const athleteCounts = ['8', '5', '1', '0', '0', '2', '0', '0'];
+  const fullCounts = ['33', '10', '4', '2', '4', '10', '2', '1'];
+  const athleteCounts = ['12', '6', '1', '0', '1', '4', '0', '0'];
   const athletes = page.getByRole('checkbox', { name: /Only athlete and return-to-sport programs/ });
   const foot = page.locator('#hep-filter-foot-ankle');
   await expect(badges).toHaveText(fullCounts);
-  await expect(foot).toHaveAccessibleName('Foot & ankle 8');
+  await expect(foot).toHaveAccessibleName('Foot & ankle 10');
   await page.goto('/home-exercise-programs/#athlete-programs');
   await expect(athletes).toBeChecked();
   await expect(badges).toHaveText(athleteCounts);
-  await expect(foot).toHaveAccessibleName('Foot & ankle 2');
+  await expect(foot).toHaveAccessibleName('Foot & ankle 4');
   await page.locator('label[for="hep-filter-foot-ankle"]').click();
-  await expect(athletes).toHaveAccessibleName(/programs \(2\)/);
+  await expect(athletes).toHaveAccessibleName(/programs \(4\)/);
   await expect(badges).toHaveText(athleteCounts);
-  await expect(results(page)).toHaveCount(2);
+  await expect(results(page)).toHaveCount(4);
 
   await foot.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Hand & wrist 0' })).toBeChecked();
@@ -45,10 +45,10 @@ test('area and athlete counts preview each choice, including zero, and reset wit
   await expect(page.locator('[data-program-empty]')).toBeVisible();
   await page.locator('[data-program-reset]').click();
   await expect(badges).toHaveText(fullCounts);
-  await expect(athletes).toHaveAccessibleName(/programs \(8\)/);
-  await expect(page.getByRole('radio', { name: 'All 28' })).toBeChecked();
+  await expect(athletes).toHaveAccessibleName(/programs \(12\)/);
+  await expect(page.getByRole('radio', { name: 'All 33' })).toBeChecked();
   await expect(page.getByRole('searchbox')).toBeFocused();
-  await expect(results(page)).toHaveCount(28);
+  await expect(results(page)).toHaveCount(33);
 });
 
 test('search counts span areas while the athlete count follows the selected area, including on Back', async ({ page }) => {
@@ -77,11 +77,11 @@ test('search counts span areas while the athlete count follows the selected area
   await expect(page.getByRole('radio', { name: 'Foot & ankle 1' })).toBeChecked();
   await expect(badges).toHaveText(cuttingCounts);
   await expect(page.locator('[data-program-filter-status]')).toHaveText(
-    'Showing 1 of 8 athlete programs for foot and ankle matching your search.',
+    'Showing 1 of 12 athlete programs for foot and ankle matching your search.',
   );
   await search.press('Escape');
-  await expect(page.getByRole('radio', { name: 'Foot & ankle 2' })).toBeChecked();
-  await expect(athletes).toHaveAccessibleName(/programs \(2\)/);
+  await expect(page.getByRole('radio', { name: 'Foot & ankle 4' })).toBeChecked();
+  await expect(athletes).toHaveAccessibleName(/programs \(4\)/);
 });
 
 test('exact ankle progression leads the list, Enter, touch shortcut and tab order until cleared', async ({ page }) => {
@@ -108,7 +108,7 @@ test('audience words, stage labels and sport plurals keep the correct programs',
   const search = page.getByRole('searchbox');
   await page.locator('label[for="hep-athlete-only"]').click();
   const athletePaths = await paths(page);
-  expect(athletePaths).toHaveLength(8);
+  expect(athletePaths).toHaveLength(12);
   await page.locator('label[for="hep-athlete-only"]').click();
   for (const query of ['athlete', 'athletes', 'for athletes']) {
     await search.fill(query);
@@ -116,7 +116,7 @@ test('audience words, stage labels and sport plurals keep the correct programs',
   }
   await search.fill('early rehab');
   const early = await paths(page);
-  expect(early).toHaveLength(3);
+  expect(early).toHaveLength(7);
   await search.fill('after foundation rehab');
   const later = await paths(page);
   expect(later).toHaveLength(5);
@@ -129,8 +129,30 @@ test('audience words, stage labels and sport plurals keep the correct programs',
   await page.locator('label[for="hep-filter-foot-ankle"]').click();
   await search.fill('athletes');
   expect(await paths(page)).toEqual([
-    '/achilles-tendinopathy-return-to-sport-exercises/', '/ankle-sprain-return-to-sport-exercises/',
+    '/achilles-tendinopathy-return-to-sport-exercises/', '/calf-strain-exercises/',
+    '/ankle-sprain-return-to-sport-exercises/', '/chronic-ankle-instability-exercises/',
   ]);
+});
+
+test('specific diagnoses and everyday wording lead to the same guide without dropping injury qualifiers', async ({ page }) => {
+  const search = page.getByRole('searchbox');
+  for (const [slug, queries] of [
+    ['calf-strain', ['pulled calf', 'soleus strain', 'tennis leg']],
+    ['chronic-ankle-instability', ['ankle keeps rolling', 'recurrent ankle sprains', 'ankle giving way', 'CAI']],
+    ['adductor-related-groin-pain', ['adductor pain', 'inner thigh pain']],
+    ['osgood-schlatter', ['OSD', 'Osgood Schlatters', 'tibial tubercle']],
+    ['shoulder-osteoarthritis', ['shoulder OA', 'glenohumeral arthritis']],
+  ]) {
+    for (const query of queries) {
+      await search.fill(query);
+      expect(await paths(page), query).toEqual(['/' + slug + '-exercises/']);
+    }
+  }
+  for (const query of ['post-op calf strain', 'recurrent ankle sprains after surgery', 'torn adductor',
+    'child knee pain', 'shoulder replacement']) {
+    await search.fill(query);
+    expect(await paths(page), query).toEqual([]);
+  }
 });
 
 test('patient spelling variants preserve context and offer an optional correction', async ({ page }) => {
@@ -177,7 +199,7 @@ test('no-match help stays near the field and allows a deliberate area choice', a
   await expect(page.locator('#hep-filter-knee-thigh')).toBeChecked();
   await expect(search).toHaveValue('');
   await expect(help).toBeHidden();
-  await expect(results(page)).toHaveCount(9);
+  await expect(results(page)).toHaveCount(10);
   await expect(results(page).first()).toBeFocused();
 });
 
