@@ -4184,8 +4184,17 @@
       "athlete"
     ],
     "publishedDate": "2026-12-25",
-    "modifiedDate": "2026-12-25",
+    "modifiedDate": "2026-12-26",
     "reviewStatus": "pending",
+    "video": {
+      "id": "Q8egrbpRO2U",
+      "title": "Calf Muscle Strain Injury (Best Exercises for Rehab and How to Return to Running)",
+      "exercise": "Two-leg heel raise",
+      "description": "Watch how both heels rise and lower together on a flat floor.",
+      "caution": "Wait until seated raises are easy and you walk without pain or a limp. Hold a counter, raise both heels and pause for 5 seconds. Save one-leg raises for later and stay on a flat floor.",
+      "startSeconds": 152,
+      "endSeconds": 173
+    },
     "metaDescription": "Exercises for an assessed calf muscle strain. Start seated, build to one-leg heel raises and learn what to check before running or returning to sport.",
     "breadcrumb": "Calf strain",
     "kicker": "Calf strain · Athlete home exercise plan",
@@ -4373,8 +4382,17 @@
       "athlete"
     ],
     "publishedDate": "2026-12-25",
-    "modifiedDate": "2026-12-25",
+    "modifiedDate": "2026-12-26",
     "reviewStatus": "pending",
+    "video": {
+      "id": "mr0YhNAc4a8",
+      "title": "Chronic Ankle Instability | Recurrent Lateral Sprains (Strength | Plyometrics | Balance Exercises)",
+      "exercise": "Three-way toe taps",
+      "description": "Focus on the foot reaching toward the cones while the standing heel stays down. You can do this without cones.",
+      "caution": "Wait until you can balance steadily with fingertip support. Keep a hand on the counter and your eyes open. Tap forward, to the side and behind you. Skip the hand reaches.",
+      "startSeconds": 246,
+      "endSeconds": 270
+    },
     "metaDescription": "Exercises for adults with assessed chronic ankle instability. Practice supported balance, ankle strength and controlled reaching after recurrent sprains.",
     "breadcrumb": "Chronic ankle instability",
     "kicker": "Ankle stability · Athlete home exercise plan",
@@ -4566,8 +4584,17 @@
     "shortTitle": "Adductor-related groin pain exercises",
     "conditionName": "Adductor-related groin pain",
     "publishedDate": "2026-12-25",
-    "modifiedDate": "2026-12-25",
+    "modifiedDate": "2026-12-26",
     "reviewStatus": "pending",
+    "video": {
+      "id": "6Z_vCGwOuOk",
+      "title": "Groin Pain Rehab | Adductor Strain / Pull (Education | Myths | Stretches & Strengthening Exercises)",
+      "exercise": "Bent-knee ball squeeze",
+      "description": "Keep your knees bent, feet flat and hips down. Skip the longer holds, straight-leg squeezes and side planks in the full video.",
+      "caution": "The clip shows a foam roller between the knees. Use your soft ball in the same position. Squeeze gently for 5 seconds, relax fully and repeat for 5 holds total.",
+      "startSeconds": 624,
+      "endSeconds": 633
+    },
     "metaDescription": "Exercises for adult athletes with persistent adductor-related groin pain. Build inner thigh strength and plan a gradual return to running, cutting and kicking.",
     "breadcrumb": "Adductor-related groin pain exercises",
     "kicker": "Hip and groin · Adult athletes",

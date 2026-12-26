@@ -12,6 +12,21 @@ test.beforeEach(async ({ context, page, baseURL }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
+test('video cues are visible only on guides with a player in both library views', async ({ page }) => {
+  await page.goto(library);
+  const expected = programs.filter(p => p.video).map(p => p.slug).sort();
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({width, height: 810});
+    for (const compare of [false, true]) {
+      if (await page.locator('#show-plan-details').isChecked() !== compare) await page.locator(toggle).click();
+      const visible = page.locator('#program-grid .program-video-cue:visible');
+      await expect(visible).toHaveCount(expected.length);
+      const slugs = await visible.evaluateAll(cues => cues.map(cue => cue.closest('a').pathname.split('/')[1]));
+      expect(slugs.sort()).toEqual(expected);
+    }
+  }
+});
+
 test('comparison keeps guide order and all equipment and schedules synchronized', async ({ page }) => {
   await page.goto(library);
   await expect(page.locator('.plan-overview:visible')).toHaveCount(0);

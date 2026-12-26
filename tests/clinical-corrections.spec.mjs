@@ -253,6 +253,28 @@ test('knee OA overview accurately counts the beginner exercise options', async (
   await expect(page.locator('#program .exercise-item').last()).toContainText(/walking|cycling/i);
 });
 
+for (const [slug, id, start, end, exercise, guidance] of [
+  ['calf-strain', 'Q8egrbpRO2U', 152, 173, 'Two-leg heel raise', ['Hold a counter', '5 seconds', 'flat floor']],
+  ['chronic-ankle-instability', 'mr0YhNAc4a8', 246, 270, 'Three-way toe taps', ['hand on the counter', 'eyes open', 'Skip the hand reaches']],
+  ['adductor-related-groin-pain', '6Z_vCGwOuOk', 624, 633, 'Bent-knee ball squeeze', ['foam roller', 'soft ball', '5 seconds', '5 holds total']],
+]) {
+  test(`${slug} introduces the selected demonstration with its own technique and safety guidance`, async ({ page }) => {
+    await page.goto(`/${slug}-exercises/`);
+    const video = page.locator('#video');
+    await expect(video.locator('h2')).toContainText(exercise);
+    await expect(page.locator('#program').getByRole('heading', { name: exercise, exact: true })).toBeAttached();
+    const resource = video.locator('[data-video-resource]');
+    await expect(resource).toHaveAttribute('data-video-id', id);
+    await expect(resource).toHaveAttribute('data-video-start', String(start));
+    await expect(resource).toHaveAttribute('data-video-end', String(end));
+    await expect(video.locator('#video-guidance + figure')).toBeVisible();
+    for (const phrase of guidance) {
+      await expect(video.locator('[data-load-video]')).toHaveAccessibleDescription(new RegExp(phrase));
+    }
+    await expect(video.getByRole('link', { name: 'written exercises' })).toHaveAttribute('href', '#program');
+  });
+}
+
 test('hamstring video preserves the written plan and exclusions', async ({ page }) => {
   await page.goto('/hamstring-strain-exercises/');
   const video = page.locator('#video');
