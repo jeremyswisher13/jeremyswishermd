@@ -12,7 +12,7 @@ const fixedPublicFiles = [
   'styles.css', 'landing-pages.css', 'navigation-nojs.css', 'script.js',
   'research.css', 'court-medicine-home.css', 'court-medicine.css', 'patellar-guide.css', 'joint-navigation.css',
   'home-exercise-programs/library.css', 'home-exercise-programs/saved-programs.js',
-  'hep-session.css', 'hep-session.js', 'hep-workout.js',
+  'hep-guide.min.css', 'hep-session.css', 'hep-session.js', 'hep-workout.js',
   'resources/jeremy-swisher-referral-guide.pdf', 'resources/patellar-tendon-visit-planner.pdf',
   'share-program/share-program.css', 'share-program/share-program.js',
   'share-program/vendor/qrcodegen-v1.8.0.js',

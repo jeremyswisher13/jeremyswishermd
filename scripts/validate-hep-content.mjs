@@ -1,3 +1,4 @@
+import { guideStyles, guideStylesFile, guideStylesHref } from './hep-styles.mjs';
 import { planOverview } from './hep-library.mjs';
 import { GUIDED_PROGRAM_SLUGS } from '../hep-session.js';
 import { prescribedTimerOptions } from './hep-timer-presets.mjs';
@@ -9,6 +10,9 @@ import { createProgramSearchCard, getProgramSearchTokens, programSearchEntryMatc
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDirectory, '..');
+if (readFileSync(join(root, guideStylesFile), 'utf8') !== guideStyles) {
+    throw new Error('Exercise styles are stale. Run node scripts/generate-hep-pages.mjs.');
+}
 const programs = JSON.parse(readFileSync(join(scriptDirectory, 'hep-programs.json'), 'utf8'));
 const hub = readFileSync(join(root, 'home-exercise-programs', 'index.html'), 'utf8');
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
@@ -282,7 +286,7 @@ for (const program of programs) {
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
         assert(page.includes('data-hep-save-program') && page.includes('>Save My Program</span>'), `${slug}: missing program shortcut`);
         assert(page.includes('src="../hep-session.js?v=20261226-save1"'), `${slug}: guided-session module is missing`);
-        assert(page.includes('href="../hep-session.css?v=20261226-save1"'), `${slug}: guided-session stylesheet is missing`);
+        assert(page.includes(`href="${guideStylesHref}"`), `${slug}: current guide stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
     }

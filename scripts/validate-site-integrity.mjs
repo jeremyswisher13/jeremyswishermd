@@ -1,3 +1,4 @@
+import { guideStylesHref } from './hep-styles.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import process from 'node:process';
@@ -258,7 +259,12 @@ for (const file of htmlFiles) {
     }
 
     const sharedStyleReferences = [...html.matchAll(/<link\b[^>]*\bhref="[^"]*styles\.css\?v=([^"]+)"/gi)];
-    if (sharedStyleReferences.length !== 1) {
+    if (hepProgramFiles.has(displayFile)) {
+        const expected = '<link rel="stylesheet" href="' + guideStylesHref + '">';
+        if (html.split(expected).length !== 2 || sharedStyleReferences.length || /href="[^"]*(?:landing-pages|hep-session)\.css/.test(html)) {
+            errors.push(displayFile + ': use the current combined stylesheet once on exercise guides');
+        }
+    } else if (sharedStyleReferences.length !== 1) {
         errors.push(displayFile + ': expected exactly one versioned shared stylesheet reference');
     } else if (sharedStyleReferences[0][1] !== expectedAssetCacheKey) {
         errors.push(displayFile + ': shared stylesheet cache key is not ' + expectedAssetCacheKey);
