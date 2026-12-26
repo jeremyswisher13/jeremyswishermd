@@ -202,7 +202,8 @@ test('the phone call bar appears mid-page and leaves the footer clear', async ({
     await expect(bar).toBeHidden();
     await page.evaluate(() => window.scrollTo(0, 3000));
     await expect(bar).toBeVisible();
-    await expect(bar.getByRole('link')).toHaveAttribute('href', 'tel:+13103191234');
+    await expect(bar.getByRole('link', { name: /Call 310-319-1234/ })).toHaveAttribute('href', 'tel:+13103191234');
+    await expect(bar.getByRole('link', { name: /Request online/ })).toHaveAttribute('href', /^https:\/\/cloud\.h\.uclahealth\.org\/appointment-request/);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(bar).toBeHidden();
   }

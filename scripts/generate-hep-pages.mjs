@@ -426,11 +426,11 @@ for (const program of programs) {
         PAGE_CLASS: 'hep-program-' + program.slug,
         PRINT_BUTTON_CLASS: guidedSession ? 'btn-outline' : 'btn-primary',
         SESSION_NOJS: guidedSession ? ',[data-hep-launch]' : '',
-        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261225-preview">' : '',
+        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261226-save1">' : '',
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
         // Prioritize the readable guide and its fonts over the optional interactive session.
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" fetchpriority="low" src="../hep-session.js?v=20261225-five1"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" fetchpriority="low" src="../hep-session.js?v=20261226-save1"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,

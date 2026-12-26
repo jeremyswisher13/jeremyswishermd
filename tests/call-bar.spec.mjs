@@ -34,6 +34,8 @@ const pages = [
   ['/pickleball-medicine/', '.court-visit'],
   ['/patellar-tendinopathy/', '#visit'],
   ['/privacy/', 'footer'],
+  ['/research/', 'footer'],
+  ['/athlete-travel/', 'footer'],
 ];
 
 for (const [path, closing] of pages) {
@@ -47,9 +49,19 @@ for (const [path, closing] of pages) {
     await scrollTo(page, closingTop - 1100);
     await expect(bar).toBeVisible();
     await expect(bar).toBeInViewport({ ratio: 1 });
-    const link = page.getByRole('region', { name: 'Call to schedule' }).getByRole('link');
+    const actions = page.getByRole('region', { name: 'Call to schedule' }).getByRole('link');
+    await expect(actions).toHaveCount(2);
+    const link = actions.first();
+    const online = actions.last();
+    await expect(online).toHaveAttribute('href', /^https:\/\/cloud\.h\.uclahealth\.org\/appointment-request\?/);
+    await expect(online).toHaveAttribute('data-analytics-location', 'mobile_sticky');
+    await expect(online).toHaveAccessibleName(/Request online with UCLA Health/);
+    await expect(online).toHaveAttribute('target', '_blank');
+    await expect(online).toHaveAttribute('rel', /noreferrer/);
+    expect((await online.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect((await link.boundingBox()).width).toBeGreaterThan((await online.boundingBox()).width);
     await expect(link).toHaveAttribute('href', 'tel:+13103191234');
-    await expect(link).toHaveAccessibleName('Schedule with Dr. Swisher Call 310-319-1234');
+    await expect(link).toHaveAccessibleName('Call 310-319-1234 to schedule with Dr. Swisher');
     await expect(link).toHaveAttribute('data-analytics-location', 'mobile_sticky');
     expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
 
@@ -127,6 +139,34 @@ test('enlarged text never lets the call bar take over a phone screen', async ({ 
       expect(bar.height, `${size} at ${viewport.width}px`).toBeLessThan(viewport.height * 0.2);
       expect(button.x).toBeGreaterThanOrEqual(0);
       expect(button.x + button.width).toBeLessThanOrEqual(viewport.width);
+    }
+  }
+});
+
+test('the phone action stays in reach as a long introduction scrolls', async ({ page }) => {
+  await page.goto('/');
+  const phone = page.locator('.hero-actions a[href^="tel:"]');
+  await expect(phone).toBeInViewport({ratio: 1});
+  await scrollTo(page, await phone.evaluate(a => a.getBoundingClientRect().bottom));
+  await expect(page.locator('.hero')).toBeInViewport();
+  await expect(callBar(page)).toBeVisible();
+  await scrollTo(page, 0);
+  await expect(callBar(page)).toBeHidden();
+});
+
+test('a collapsed menu never hides the only call action', async ({ page }) => {
+  for (const width of [320, 390, 820, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 780 });
+    await page.goto('/plantar-fasciitis-exercises/');
+    const phone = page.locator('.nav-call');
+    await expect(phone).toBeInViewport({ratio: 1});
+    await expect(phone).toHaveAttribute('href', 'tel:+13103191234');
+    await expect(phone).toHaveAccessibleName(/Call 310-319-1234/);
+    await scrollTo(page, 1900);
+    if (width > 820) await expect(phone).toBeVisible();
+    else {
+      await expect(phone).toBeHidden();
+      await expect(callBar(page)).toBeVisible();
     }
   }
 });

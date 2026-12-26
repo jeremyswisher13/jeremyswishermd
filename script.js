@@ -1238,36 +1238,53 @@ if (hasCompleteProgramDiscovery) {
     }
 }
 
-// Phone call bar
-//
-// On phones, keep the scheduling number in reach between a page's opening
-// section and its closing appointment section. It stays hidden while either one
-// is on screen, so the number never appears twice. styles.css limits it to phones.
-const callBarOpening = document.querySelector('.hero, .landing-hero, .court-cover, .pt-cover');
+// Keep scheduling available as the page moves from the opening action to
+// the appointment section. Staff tools and the error page have no opener.
+const callBarOpening = document.querySelector('.hero, .landing-hero, .court-cover, .pt-cover, .research-lead');
 const callBarClosing = document.querySelector('.conversion-band, #contact, .court-visit, .pt-page #visit')
     || document.querySelector('footer');
 
 if (callBarOpening && callBarClosing && 'IntersectionObserver' in window) {
+    const openingPhone = callBarOpening.querySelector('a[href^="tel:"]');
+    const openingTarget = openingPhone || callBarOpening.querySelector('h1') || callBarOpening;
+    const phoneIcon = '<span class="material-symbols-outlined" data-icon="call" aria-hidden="true"></span>';
+
+    // Keep a shortcut outside the collapsed menu on tablets and on pages
+    // that open with exercise or reading tools instead of a call button.
+    const navPhone = navLinks?.querySelector('a.nav-appointment');
+    if (navPhone && navToggle) {
+        const shortcut = navPhone.cloneNode(false);
+        shortcut.className = openingPhone ? 'nav-call' : 'nav-call nav-call-intro';
+        shortcut.innerHTML = phoneIcon + '<span>Call 310-319-1234</span>';
+        navToggle.before(shortcut);
+    }
+
     const callBar = document.createElement('div');
     callBar.className = 'mobile-call-bar';
     callBar.setAttribute('role', 'region');
     callBar.setAttribute('aria-label', 'Call to schedule');
-    callBar.innerHTML = '<a href="tel:+13103191234" data-analytics-location="mobile_sticky">'
-        + '<span>Schedule with Dr. Swisher</span> <strong>Call 310-319-1234</strong></a>';
+    callBar.innerHTML = '<div class="mobile-scheduling">'
+        + '<a href="tel:+13103191234" data-analytics-location="mobile_sticky" aria-label="Call 310-319-1234 to schedule with Dr. Swisher">'
+        + phoneIcon + '<strong>Call<span> 310-319-1234</span></strong></a>'
+        + '<a href="https://cloud.h.uclahealth.org/appointment-request?utm_campaign=enterprise_aq_request-appointment&amp;utm_content=make-an-appointment&amp;utm_medium=landing-page&amp;utm_source=uclah_organic"'
+        + ' data-analytics-location="mobile_sticky" target="_blank" rel="noopener noreferrer" aria-label="Request online with UCLA Health (opens in a new tab)">Request online</a>'
+        + '</div>';
     document.body.append(callBar);
 
-    let isOpeningOnScreen = true;
+    let isOpeningPassed = false;
     let isClosingReached = false;
     const updateCallBar = () => {
-        const isVisible = !isOpeningOnScreen && !isClosingReached;
+        const isVisible = isOpeningPassed && !isClosingReached;
         callBar.classList.toggle('is-visible', isVisible);
         document.documentElement.classList.toggle('call-bar-visible', isVisible);
     };
 
+    // Include the space below the screen so a phone button that is initially
+    // below the fold never counts as having scrolled behind the fixed header.
     new IntersectionObserver(entries => {
-        isOpeningOnScreen = entries[entries.length - 1].isIntersecting;
+        isOpeningPassed = !entries[entries.length - 1].isIntersecting;
         updateCallBar();
-    }).observe(callBarOpening);
+    }, { rootMargin: '-78px 0px 1000000px 0px' }).observe(openingTarget);
 
     // Extending the observed area upward means a closing section still counts as
     // reached after a link or a reload jumps past it, so the footer stays clear.

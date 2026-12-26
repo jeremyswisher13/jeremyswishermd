@@ -280,8 +280,9 @@ for (const program of programs) {
             }
         }
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
-        assert(page.includes('src="../hep-session.js?v=20261225-five1"'), `${slug}: guided-session module is missing`);
-        assert(page.includes('href="../hep-session.css?v=20261225-preview"'), `${slug}: guided-session stylesheet is missing`);
+        assert(page.includes('data-hep-save-program') && page.includes('>Save My Program</span>'), `${slug}: missing program shortcut`);
+        assert(page.includes('src="../hep-session.js?v=20261226-save1"'), `${slug}: guided-session module is missing`);
+        assert(page.includes('href="../hep-session.css?v=20261226-save1"'), `${slug}: guided-session stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
     }
