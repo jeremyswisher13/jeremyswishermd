@@ -63,7 +63,7 @@ jobs:
   rendered:
     name: Rendered accessibility and behavior
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - name: Check out the website
         uses: actions/checkout@v4
@@ -147,7 +147,7 @@ jobs:
   visual-text:
     name: Rendered text clipping and visual evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - name: Check out the website
         uses: actions/checkout@v4

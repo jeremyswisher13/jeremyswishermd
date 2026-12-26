@@ -995,6 +995,8 @@ const normalizeProgramSearch = value => String(value || '')
     .replace(/\bknee cap\b/g, 'kneecap')
     .replace(/\bmid portion\b/g, 'midportion')
     .replace(/\bham string\b/g, 'hamstring')
+    // A history of repeated sprains has its own guide. Keep a new sprain in acute care.
+    .replace(/\b(?:recurrent|recurring|repeated) ankle sprains?\b/g, 'chronic ankle instability')
     .replace(/\brotator cup\b/g, 'rotator cuff')
     // Keep this published phrase together so "back pain" cannot match a heel guide.
     .replace(/\bback of (?:the |my )?heel\b/g, 'posteriorheel')

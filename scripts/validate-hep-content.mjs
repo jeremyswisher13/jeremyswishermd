@@ -280,7 +280,7 @@ for (const program of programs) {
             }
         }
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
-        assert(page.includes('src="../hep-session.js?v=20261225-return1"'), `${slug}: guided-session module is missing`);
+        assert(page.includes('src="../hep-session.js?v=20261225-five1"'), `${slug}: guided-session module is missing`);
         assert(page.includes('href="../hep-session.css?v=20261225-preview"'), `${slug}: guided-session stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
@@ -294,6 +294,7 @@ for (const program of programs) {
         assert(page.includes(`"lastReviewed": "${program.reviewedDate}"`), `${slug}: schema reviewed date is incorrect`);
     } else {
         assert(!/lastReviewed|reviewedBy|clinically reviewed|name="author"/i.test(page), `${slug}: attributes an unconfirmed clinical review or author`);
+        assert(/class="page-update">[^<]*Clinical review pending/.test(page), `${slug}: missing visible pending-review notice`);
     }
     assert(!page.includes('{{'), `${slug}: unresolved template token`);
     assert(!page.includes('\u2014'), `${slug}: contains an em dash`);
@@ -500,7 +501,7 @@ for (const program of programs) {
 }
 
 const athletePrograms = programs.filter(program => program.audiences?.includes('athlete'));
-assert(athletePrograms.length === 8, 'Expected eight athlete programs');
+assert(athletePrograms.length === 12, 'Expected twelve athlete programs');
 assert(
     programCardRecords.filter(card => card.audiences.includes('athlete')).length === athletePrograms.length,
     'Athlete filter count does not match athlete program metadata'
@@ -518,6 +519,7 @@ assert(
 
 const broadSearchExpectations = [
     ['knee pain', [
+        'osgood-schlatter-exercises',
         'knee-osteoarthritis-exercises',
         'knee-osteoarthritis-advanced-exercises',
         'patellofemoral-pain-exercises',
@@ -527,15 +529,16 @@ const broadSearchExpectations = [
         'advanced-meniscus-rehabilitation-exercises',
         'iliotibial-band-syndrome-exercises'
     ]],
-    ['front knee pain', ['patellofemoral-pain-exercises', 'patellofemoral-pain-return-to-running-exercises', 'patellar-tendinopathy-exercises']],
+    ['front knee pain', ['osgood-schlatter-exercises', 'patellofemoral-pain-exercises', 'patellofemoral-pain-return-to-running-exercises', 'patellar-tendinopathy-exercises']],
     ['hamstring pain', ['hamstring-strain-exercises', 'proximal-hamstring-tendinopathy-exercises']],
     ['meniscus pain', ['meniscus-tear-rehabilitation-exercises', 'advanced-meniscus-rehabilitation-exercises']],
-    ['shoulder pain', ['rotator-cuff-pain-exercises', 'rotator-cuff-return-to-throwing-exercises', 'adhesive-capsulitis-exercises']],
+    ['shoulder pain', ['rotator-cuff-pain-exercises', 'rotator-cuff-return-to-throwing-exercises', 'adhesive-capsulitis-exercises', 'shoulder-osteoarthritis-exercises']],
     ['elbow pain', ['lateral-elbow-tendinopathy-exercises', 'medial-elbow-tendinopathy-exercises']],
     ['hip pain', ['gluteal-tendinopathy-exercises', 'hip-osteoarthritis-exercises']],
     ['thumb pain', ['thumb-cmc-osteoarthritis-exercises', 'de-quervain-tenosynovitis-exercises']],
     ['heel pain', ['achilles-tendinopathy-exercises', 'insertional-achilles-tendinopathy-exercises', 'plantar-fasciitis-exercises']],
     ['ankle pain', [
+        'chronic-ankle-instability-exercises',
         'achilles-tendinopathy-exercises',
         'lateral-ankle-sprain-exercises',
         'ankle-sprain-return-to-sport-exercises',
@@ -559,11 +562,19 @@ for (const [query, expectedSlugs] of broadSearchExpectations) {
 }
 
 const exactSearchExpectations = [
+    ['gastrocnemius strain', ['calf-strain-exercises']],
+    ['recurrent ankle sprains', ['chronic-ankle-instability-exercises']],
+    ['adductor related groin pain', ['adductor-related-groin-pain-exercises']],
+    ['Osgood-Schlatter', ['osgood-schlatter-exercises']],
+    ['glenohumeral arthritis', ['shoulder-osteoarthritis-exercises']],
+    ['postoperative shoulder arthritis', []],
+    ['new calf swelling', []],
+    ['torn adductor', []],
     ['insertional achilles', ['insertional-achilles-tendinopathy-exercises']],
     ['proximal hamstring', ['proximal-hamstring-tendinopathy-exercises']],
     ['return to throwing', ['rotator-cuff-return-to-throwing-exercises']],
     ['hamstring strain', ['hamstring-strain-exercises']],
-    ['shoulder pain', ['rotator-cuff-pain-exercises', 'rotator-cuff-return-to-throwing-exercises', 'adhesive-capsulitis-exercises']],
+    ['shoulder pain', ['rotator-cuff-pain-exercises', 'rotator-cuff-return-to-throwing-exercises', 'adhesive-capsulitis-exercises', 'shoulder-osteoarthritis-exercises']],
     ['back pain', ['low-back-pain-exercises']],
     ['operative meniscus rehab', []],
     ['specific low back pain', []],

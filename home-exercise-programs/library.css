@@ -270,6 +270,8 @@
 }
 
 .hep-hub-page .hep-filter-list label span {
+    flex: none;
+    white-space: nowrap;
     min-width: 22px;
     padding: 3px 6px;
     border-radius: 999px;

@@ -32,7 +32,7 @@ EMERGENCY_DISCLOSURE = (
     "General education only, not individualized medical advice. "
     "For a medical emergency, call 911."
 )
-EXPECTED_PROGRAM_COUNT = 28
+EXPECTED_PROGRAM_COUNT = 33
 SUMMARY_TITLE = "Exercise follow-up summary"
 SUMMARY_CAPTION = "Patient-recorded sessions and next-morning responses"
 SUMMARY_HEADERS = ("Date", "Done", "Skipped", "Next-morning response", "Notes / activity goal")
@@ -71,6 +71,8 @@ def printed_blocks(program):
 
 def expected_fields(program):
     fields = {key: program[key] for key in PROGRAM_FIELDS}
+    if program.get("reviewStatus") == "pending":
+        fields["review status"] = "Clinical review pending"
     for index, exercise in enumerate(program["exercises"], 1):
         fields.update({f"exercise {index}.{key}": exercise[key] for key in EXERCISE_FIELDS})
     for index, stage in enumerate(program["progression"], 1):
@@ -311,7 +313,7 @@ def main():
     try:
         programs = json.loads(args.programs.read_text(encoding="utf-8"))
         if not isinstance(programs, list) or len(programs) != EXPECTED_PROGRAM_COUNT:
-            raise ValueError("expected exactly 28 maintained exercise programs")
+            raise ValueError("expected exactly 33 maintained exercise programs")
         sources = []
         slugs = set()
         for program in programs:

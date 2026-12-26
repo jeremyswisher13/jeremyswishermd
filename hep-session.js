@@ -38,7 +38,12 @@ export const GUIDED_PROGRAM_SLUGS = Object.freeze([
     'achilles-tendinopathy-return-to-sport-exercises',
     'insertional-achilles-tendinopathy-exercises',
     'proximal-hamstring-tendinopathy-exercises',
-    'rotator-cuff-return-to-throwing-exercises'
+    'rotator-cuff-return-to-throwing-exercises',
+    'calf-strain-exercises',
+    'chronic-ankle-instability-exercises',
+    'adductor-related-groin-pain-exercises',
+    'osgood-schlatter-exercises',
+    'shoulder-osteoarthritis-exercises'
 ]);
 const SUPPORTED_PROGRAM_SLUGS = new Set(GUIDED_PROGRAM_SLUGS);
 const RESPONSE_VALUES = new Set(NEXT_MORNING_RESPONSES.map(response => response.value));

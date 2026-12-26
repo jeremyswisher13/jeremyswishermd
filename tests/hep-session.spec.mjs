@@ -176,8 +176,8 @@ test('a phone user can follow a whole session with Done always on screen and fin
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('all 28 maintained programs have unique routes and enable guided sessions', () => {
-  expect(programs).toHaveLength(28);
+test('all 33 maintained programs have unique routes and enable guided sessions', () => {
+  expect(programs).toHaveLength(33);
   expect(new Set(programs.map(program => program.slug)).size).toBe(programs.length);
   expect(programs.every(program => program.guidedSession === true)).toBe(true);
   expect(advancedMeniscus.guidedExerciseOrder).toEqual([3, 4, 5, 0, 1, 2]);
