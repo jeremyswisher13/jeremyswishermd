@@ -66,6 +66,68 @@ test('mobile library sharing link works without JavaScript', async ({ browser, b
     }
 });
 
+for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1280, 720]]) {
+    test(`a guide opens its QR card in one tap and copies its public link in two at ${width}×${height}`, async ({ context, page, baseURL }) => {
+        const externalRequests = await localOnly(context, baseURL);
+        await page.setViewportSize({ width, height });
+        await context.addInitScript(() => {
+            Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+                writeText: async text => { window.__copiedProgram = text; },
+            } });
+        });
+        const program = programs.find(item => item.slug === 'advanced-meniscus-rehabilitation-exercises');
+        await page.goto(`/${program.slug}/`);
+        const show = page.getByRole('link', { name: 'Show QR code', exact: true });
+        await expect(show).toBeInViewport({ ratio: 1 });
+        await expect(show).toHaveAttribute('href', `../share-program/#program=${program.slug}`);
+        expect((await show.boundingBox()).height).toBeGreaterThanOrEqual(44);
+        await show.click();
+        await expect(page).toHaveURL(`/share-program/#program=${program.slug}`);
+        await expect(page.locator('[data-clinic-title]')).toHaveText(program.title);
+        const qr = page.locator('[data-clinic-qr] svg');
+        const link = page.locator('[data-clinic-card-url]');
+        const copy = page.getByRole('button', { name: 'Copy program link', exact: true });
+        const change = page.getByRole('button', { name: 'Change program', exact: true });
+        await expect(link).toHaveAttribute('href', canonical(program));
+        await page.evaluate(() => document.fonts.ready);
+        for (const element of [qr, link, copy, change]) {
+            await expect(element).toBeInViewport({ ratio: 1 });
+            expect((await element.boundingBox()).y).toBeGreaterThanOrEqual((await page.locator('.navbar').boundingBox()).height);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+        await copy.click();
+        await expect(page.locator('[data-clinic-status]')).toHaveText('Program link copied.');
+        expect(await page.evaluate(() => window.__copiedProgram)).toBe(canonical(program));
+        if (width === 320) expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+        await change.click();
+        const select = page.getByLabel('Home exercise program', { exact: true });
+        await expect(select).toBeFocused();
+        await expect(select).toBeInViewport({ ratio: 1 });
+        await select.selectOption(programs[0].slug);
+        await expect(link).toHaveAttribute('href', canonical(programs[0]));
+        await copy.click();
+        expect(await page.evaluate(() => window.__copiedProgram)).toBe(canonical(programs[0]));
+        expect(externalRequests).toEqual([]);
+    });
+}
+
+test('guide sharing preserves the exercise library fallback without JavaScript', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 568 } });
+    try {
+        await localOnly(context, baseURL);
+        const page = await context.newPage();
+        await page.goto(`/${programs[0].slug}/`);
+        await page.getByRole('link', { name: 'Show QR code', exact: true }).click();
+        await expect(page.locator('[data-clinic-workspace]')).toBeHidden();
+        await expect(page.locator('[data-clinic-fallback]')).toContainText('QR codes need JavaScript', { useInnerText: true });
+        await expect(page.locator('[data-clinic-fallback] a')).toHaveAttribute('href', '../home-exercise-programs/');
+        await page.locator('[data-clinic-fallback] a').click();
+        await expect(page).toHaveURL('/home-exercise-programs/');
+    } finally {
+        await context.close();
+    }
+});
+
 test('clinic tool starts with an explicit choice and shares every maintained canonical program', async ({ context, page, baseURL }) => {
     const externalRequests = await localOnly(context, baseURL);
     // Record the input to the actual bundled encoder, before the sharing tool runs.
@@ -187,6 +249,7 @@ for (const width of [1280, 320]) {
 
 test('copy succeeds locally and clipboard rejection selects the visible manual link', async ({ context, page, baseURL }) => {
     await localOnly(context, baseURL);
+    await page.setViewportSize({ width: 320, height: 568 });
     await context.addInitScript(() => {
         window.__copiedLinks = [];
         Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
@@ -206,6 +269,7 @@ test('copy succeeds locally and clipboard rejection selects the visible manual l
     await expect(field).toBeFocused();
     expect(await field.evaluate(element => element.value.slice(element.selectionStart, element.selectionEnd))).toBe(canonical(programs[0]));
     await expect(page.locator('[data-clinic-status]')).toContainText('The program link is selected');
+    await expect(page.locator('[data-clinic-status]')).toBeInViewport({ ratio: 1 });
 });
 
 test('returning to clinic sharing rebuilds the card for the restored selection', async ({ context, page, baseURL }) => {

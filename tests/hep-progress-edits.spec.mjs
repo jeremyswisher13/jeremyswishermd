@@ -230,11 +230,12 @@ test('a previously open log stays private until opt-in, then refreshes the goal,
   await expect(peer.locator('[data-hep-clear]')).toBeEnabled();
   await expect(peer.locator('[data-hep-storage]')).not.toBeChecked();
   await expect(panel(peer)).not.toContainText('Evening walk');
-  await expect(peer.locator('[data-hep-print-summary]')).toBeDisabled();
+  await expect(peer.locator('[data-hep-preview-summary]')).toBeDisabled();
   await peer.locator('[data-hep-storage]').check();
   expect(await read(peer)).toEqual(original);
   await expect(panel(peer).locator('[data-hep-entry]')).toContainText('Evening walk');
   await peer.evaluate(() => { window.print = () => { window.printed = document.querySelector('.hep-summary-printout').textContent; }; });
+  await peer.locator('[data-hep-preview-summary]').click();
   await peer.locator('[data-hep-print-summary]').click();
   expect(await peer.evaluate(() => window.printed)).toContain('Current activity goal: Walk to the park');
   await peer.evaluate(() => window.dispatchEvent(new Event('afterprint')));

@@ -38,7 +38,7 @@
 
     <link rel="stylesheet" href="../styles.css?v=20261225-home1">
     <noscript><link rel="stylesheet" href="../navigation-nojs.css?v=20261007-audit1"></noscript>
-    <link rel="stylesheet" href="../landing-pages.css?v=20261225-library2">
+    <link rel="stylesheet" href="../landing-pages.css?v=20261225-clinic3">
 {{SESSION_STYLES}}
     <noscript><style>.print-program-button,.video-load-button,.video-privacy-note,.print-dialog-guidance{{SESSION_NOJS}}{display:none!important}.print-fallback-guidance{display:inline}</style></noscript>
 
@@ -67,9 +67,15 @@
 
     <main id="main-content">
         <div class="landing-shell">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <ol><li><a href="../">Home</a></li><li><a href="../home-exercise-programs/">Home Exercise Programs</a></li><li aria-current="page">{{BREADCRUMB}}</li></ol>
-            </nav>
+            <div class="breadcrumb hep-guide-tools">
+                <nav aria-label="Breadcrumb">
+                    <ol><li><a href="../">Home</a></li><li><a href="../home-exercise-programs/">Home Exercise Programs</a></li><li aria-current="page">{{BREADCRUMB}}</li></ol>
+                </nav>
+                <a class="btn btn-outline hep-show-qr" href="../share-program/#program={{SLUG}}">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path fill-rule="evenodd" d="M0 0h8v8H0zM2 2v4h4V2zM10 0h8v8h-8zM12 2v4h4V2zM0 10h8v8H0zM2 12v4h4v-4zM10 10h4v4h-4zM16 10h2v4h-2zM10 16h4v2h-4zM16 16h2v2h-2z"/></svg>
+                    Show QR code
+                </a>
+            </div>
 
             <section class="landing-hero" aria-labelledby="page-title">
                 <div class="landing-hero-inner">

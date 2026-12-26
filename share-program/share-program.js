@@ -33,6 +33,10 @@
     const qrFallback = workspace.querySelector('[data-clinic-qr-fallback]');
     const copyButton = workspace.querySelector('[data-clinic-copy]');
     const printButton = workspace.querySelector('[data-clinic-print]');
+    const quickActions = workspace.querySelector('[data-clinic-quick]');
+    const changeButton = workspace.querySelector('[data-clinic-change]');
+    const preview = workspace.querySelector('.clinic-preview');
+    const libraryLink = document.querySelector('[data-clinic-fallback]');
     const canonicalOrigin = 'https://jeremyswishermd.com';
     const svgNamespace = 'http://www.w3.org/2000/svg';
     let selectedLink = '';
@@ -81,6 +85,40 @@
 
     const programUrl = program => program ? `${canonicalOrigin}/${program.slug}/` : '';
 
+    // A guide already identifies the program. Put its card and copy control
+    // first in both reading and tab order, keeping one live region and one URL.
+    function showCardFirst(enabled) {
+        if (enabled === !quickActions.hidden) return;
+        document.body.classList.toggle('clinic-direct', enabled);
+        quickActions.hidden = !enabled;
+        if (enabled) {
+            workspace.prepend(preview);
+            workspace.after(libraryLink);
+            changeButton.before(copyButton);
+        } else {
+            workspace.append(preview);
+            workspace.before(libraryLink);
+            printButton.before(copyButton);
+            actions.after(status);
+        }
+    }
+
+    // On narrow screens, manual copy and print can be far below the QR code.
+    function showStatus(message, onCard = false) {
+        const besideCard = onCard && !quickActions.hidden;
+        if (besideCard !== quickActions.contains(status)) {
+            if (besideCard) quickActions.append(status);
+            else actions.after(status);
+        }
+        status.textContent = message;
+    }
+
+    changeButton.addEventListener('click', () => {
+        showCardFirst(false);
+        select.focus({ preventScroll: true });
+        select.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+
     function updateProgram() {
         selectionVersion += 1;
         const program = programBySlug.get(select.value);
@@ -92,6 +130,7 @@
         selectedTitle.textContent = program?.title || '';
         selectedTitle.hidden = !program;
         if (!program) {
+            showCardFirst(false);
             cardTitle.textContent = '';
             cardLink.textContent = '';
             cardLink.removeAttribute('href');
@@ -105,7 +144,7 @@
         cardLink.href = selectedLink;
         openLink.href = selectedLink;
         const qrReady = renderQr(selectedLink, program.title);
-        status.textContent = qrReady ? 'Card ready to share.' : 'QR code unavailable. The link and printable card still work.';
+        showStatus(qrReady ? 'Card ready to share.' : 'QR code unavailable. The link and printable card still work.', true);
     }
 
     select.addEventListener('change', () => {
@@ -126,17 +165,17 @@
         try {
             if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
             await navigator.clipboard.writeText(url);
-            if (version === selectionVersion) status.textContent = 'Program link copied.';
+            if (version === selectionVersion) showStatus('Program link copied.', true);
         } catch {
             if (version !== selectionVersion) return;
+            showStatus('Copy is unavailable here. The program link is selected. Use your device’s copy command.');
             linkField.focus();
             linkField.select();
-            status.textContent = 'Copy is unavailable here. The program link is selected; use your device’s copy command.';
         }
     });
     printButton.addEventListener('click', () => {
         if (!selectedLink) return;
-        status.textContent = 'If the print dialog does not open, choose Print from your browser menu.';
+        showStatus('If the print dialog does not open, choose Print from your browser menu.');
         try {
             window.print();
         } catch {
@@ -151,6 +190,7 @@
         if (!params.has('program')) return;
         const requestedSlug = params.get('program');
         select.value = programBySlug.has(requestedSlug) ? requestedSlug : '';
+        showCardFirst(Boolean(select.value));
         updateProgram();
         if (requestedSlug && !programBySlug.has(requestedSlug)) {
             status.textContent = 'That program link is unavailable. Choose a program from the list.';

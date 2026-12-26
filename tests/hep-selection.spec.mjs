@@ -44,6 +44,7 @@ test('heel plan counts only selected exercises through back, pause, saving, relo
   await expect(entry).not.toContainText('Straight-knee calf stretch');
   await page.evaluate(() => { window.print = () => {}; });
   for (const showNames of [false, true]) {
+    await page.locator('[data-hep-preview-summary]').click();
     await page.locator('[data-hep-print-names]').setChecked(showNames);
     await page.locator('[data-hep-print-summary]').click();
     const row = page.locator('.hep-summary-printout tbody tr');

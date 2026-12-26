@@ -1,3 +1,4 @@
+import { planOverview } from './hep-library.mjs';
 import { GUIDED_PROGRAM_SLUGS } from '../hep-session.js';
 import { prescribedTimerOptions } from './hep-timer-presets.mjs';
 import { validateWorkoutOptions } from '../hep-workout.js';
@@ -412,10 +413,10 @@ for (const program of programs) {
         PAGE_CLASS: 'hep-program-' + program.slug,
         PRINT_BUTTON_CLASS: guidedSession ? 'btn-outline' : 'btn-primary',
         SESSION_NOJS: guidedSession ? ',[data-hep-launch]' : '',
-        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261223-stages">' : '',
+        SESSION_STYLES: guidedSession ? '    <link rel="stylesheet" href="../hep-session.css?v=20261225-preview">' : '',
         SESSION_LAUNCH: guidedSession ? '                            <a href="#guided-session" class="btn btn-primary" data-hep-launch data-hep-launch-start hidden>Start a guided session</a>' : '',
         SESSION_SECTION: guidedSession ? renderGuidedSessionData(program, canonical, timerOptions) : '',
-        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261225-progress2"></script>' : '',
+        SESSION_SCRIPT: guidedSession ? '    <script type="module" src="../hep-session.js?v=20261225-preview"></script>' : '',
         TITLE: program.title,
         SEO_TITLE: program.seoTitle,
         SHORT_TITLE: program.shortTitle,
@@ -521,6 +522,15 @@ for (const program of programs) {
     const html = output.replace(/^ +(?=<)/gm, '');
     writeFileSync(join(outputDirectory, 'index.html'), html);
 }
+
+// Keep the library schedule and equipment synchronized with the full plans.
+const libraryPath = join(root, 'home-exercise-programs/index.html');
+const guides = new Map(programs.map(program => [program.slug, program]));
+const library = readFileSync(libraryPath, 'utf8').replace(
+    /(<a class="program-card"[^>]*href="\.\.\/([a-z0-9-]+)\/">[\s\S]*?<\/p>)(?:\s*<dl class="plan-overview">[\s\S]*?<\/dl>)?/g,
+    (_, head, slug) => head + '\n        ' + planOverview(guides.get(slug))
+);
+writeFileSync(libraryPath, library);
 
 const sharePath = join(root, 'share-program/index.html');
 const shareData = JSON.stringify(programs.map(({ slug, title }) => ({ slug, title })))

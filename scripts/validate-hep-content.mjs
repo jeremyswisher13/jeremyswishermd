@@ -1,3 +1,4 @@
+import { planOverview } from './hep-library.mjs';
 import { GUIDED_PROGRAM_SLUGS } from '../hep-session.js';
 import { prescribedTimerOptions } from './hep-timer-presets.mjs';
 import { validateWorkoutOptions } from '../hep-workout.js';
@@ -279,8 +280,8 @@ for (const program of programs) {
             }
         }
         assert(page.includes('data-hep-session hidden'), `${slug}: guided session must start hidden until initialized`);
-        assert(page.includes('src="../hep-session.js?v=20261225-progress2"'), `${slug}: guided-session module is missing`);
-        assert(page.includes('href="../hep-session.css?v=20261223-stages"'), `${slug}: guided-session stylesheet is missing`);
+        assert(page.includes('src="../hep-session.js?v=20261225-preview"'), `${slug}: guided-session module is missing`);
+        assert(page.includes('href="../hep-session.css?v=20261225-preview"'), `${slug}: guided-session stylesheet is missing`);
     } else {
         assert(!sessionPayload && !page.includes('hep-session.js') && !page.includes('hep-session.css'), `${slug}: non-guided page includes guided-session assets`);
     }
@@ -471,6 +472,7 @@ for (const program of programs) {
     assert(Boolean(card), `${program.slug}: missing searchable library card`);
     if (!card) continue;
 
+    assert(card.body.includes(planOverview(program)), `${program.slug}: regenerate the library plan overview`);
     const hasVideoCue = card.body.includes('Video available');
     assert(
         card.body.includes('Guided session · ') === guidedSessionSlugs.has(program.slug),

@@ -142,6 +142,7 @@ test('tapped sets follow the written range, are saved only for completed exercis
   expect(record.workout).toBeUndefined();
   await expect(session(page).locator('[data-hep-entry]')).toContainText(`Sets: ${knee.exercises[0].name} 2`);
   await page.evaluate(() => { window.print = () => { window.__setSummary = document.querySelector('.hep-summary-printout').textContent; }; });
+  await session(page).locator('[data-hep-preview-summary]').click();
   await session(page).locator('[data-hep-print-summary]').click();
   expect(await page.evaluate(() => window.__setSummary)).toContain(`Sets: ${knee.exercises[0].name} 2`);
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
@@ -210,6 +211,63 @@ test('legacy v1 records and earlier workout records restore together; response e
   await expect(focusView(page).locator('[data-hep-load]')).toHaveValue('');
 });
 
+test('print preview shows the exact report, including an older workout, before the user chooses to print', async ({ context, page, baseURL }) => {
+  await localOnly(context, baseURL);
+  await page.setViewportSize({ width: 320, height: 640 });
+  const latest = { ...legacyRecord('latest', 'LongNote'.repeat(25)), date: '2026-10-08', goal: 'Walk to the park',
+    outcomes: knee.exercises.map(() => 'done'), response: 'baseline' };
+  const extra = { ...recordedWorkout('extra', 'Set note <img src=x>'), date: '2026-10-06', notes: 'Outside the table' };
+  await seed(context, [latest, ...Array.from({ length: 5 }, (_, n) => legacyRecord('entry-' + n)), extra]);
+  await visit(page);
+  await openLog(page);
+  const trigger = session(page).getByRole('button', { name: 'Preview & print summary' });
+  const preview = page.getByRole('dialog', { name: 'Print preview' });
+  const report = preview.locator('.hep-summary-printout');
+  const before = await readStore(page);
+  await page.evaluate(() => {
+    window.print = () => { window.printed = document.querySelector('body > .hep-summary-printout').textContent; };
+  });
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  await expect(preview.getByRole('heading', { name: 'Print preview' })).toBeFocused();
+  await expect(preview).toContainText('set details from Oct 6, 2026, a workout outside the latest 6 entries');
+  await expect(report).toBeVisible();
+  await expect(report.locator('tbody tr')).toHaveCount(6);
+  await expect(report.locator('tbody th').first()).toHaveText('Oct 8, 2026');
+  for (const value of [latest.notes, latest.goal, 'Back to usual baseline', '5 kg', 'Set note <img src=x>']) {
+    await expect(report).toContainText(value);
+  }
+  await expect(report).not.toContainText(extra.notes);
+  await expect(report.locator('img')).toHaveCount(0);
+  const names = preview.getByRole('checkbox', { name: /exercises done and skipped/ });
+  await expect(names).not.toBeChecked();
+  await expect(report.locator('tbody')).not.toContainText(knee.exercises[0].name);
+  await names.check();
+  await expect(report.locator('tbody')).toContainText(knee.exercises[0].name);
+  await expect(preview.locator('.hep-focus-foot button').last()).toBeInViewport({ ratio: 1 });
+  expect(await preview.locator('.hep-focus-body').evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  const results = await new AxeBuilder({ page }).include('.hep-summary-preview').withTags(wcag).analyze();
+  expect(results.violations).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(page.locator('.hep-summary-printout')).toHaveCount(0);
+  await trigger.click();
+  await expect(names).not.toBeChecked();
+  await preview.getByRole('button', { name: 'Back to log' }).click();
+  await expect(trigger).toBeFocused();
+  await expect(page.locator('.hep-summary-printout')).toHaveCount(0);
+  await trigger.click();
+  await names.check();
+  const reviewed = await report.textContent();
+  expect(await page.evaluate(() => window.printed)).toBeUndefined();
+  await preview.getByRole('button', { name: 'Print or save PDF' }).click();
+  expect(await page.evaluate(() => window.printed)).toBe(reviewed);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(trigger).toBeFocused();
+  await expect(page.locator('.hep-summary-preview, .hep-summary-printout')).toHaveCount(0);
+  expect(await readStore(page)).toEqual(before);
+});
+
 test('summary prints the latest six sessions and takes set details from the newest workout with a recorded set', async ({ context, page, baseURL }) => {
   await localOnly(context, baseURL);
   const blankWorkout = recordedWorkout('blank-workout', '', 100);
@@ -238,6 +296,7 @@ test('summary prints the latest six sessions and takes set details from the newe
       };
     };
   });
+  await session(page).locator('[data-hep-preview-summary]').click();
   await session(page).locator('[data-hep-print-summary]').click();
   const printed = await page.evaluate(() => window.__workoutPrinted);
   expect(printed.rows).toHaveLength(6);
@@ -250,7 +309,7 @@ test('summary prints the latest six sessions and takes set details from the newe
   expect(printed.controls).toBe(0);
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(page.locator('.hep-summary-printout')).toHaveCount(0);
-  await expect(session(page).locator('[data-hep-print-summary]')).toBeEnabled();
+  await expect(session(page).locator('[data-hep-preview-summary]')).toBeEnabled();
 });
 
 test('backfilled sessions use the workout date in history, the latest six and the next exercise', async ({ context, page, baseURL }) => {
@@ -279,6 +338,7 @@ test('backfilled sessions use the workout date in history, the latest six and th
       window.dispatchEvent(new Event('afterprint'));
     };
   });
+  await session(page).locator('[data-hep-preview-summary]').click();
   await session(page).locator('[data-hep-print-summary]').click();
   const print = await page.evaluate(() => ({ dates: window.printedDates, sets: window.printedSets }));
   expect(print.dates).toEqual(['7', '7', '6', '5', '4', '3'].map(day => 'Oct ' + day + ', 2026'));
@@ -370,6 +430,7 @@ test('weight, band, and notes never enter production analytics, links, or networ
   await session(page).locator('.hep-workout-record > summary').click();
   for (const value of privateValues) await expect(session(page).locator('[data-hep-entry]')).toContainText(value);
   await page.evaluate(() => { window.print = () => {}; });
+  await session(page).locator('[data-hep-preview-summary]').click();
   await session(page).locator('[data-hep-print-summary]').click();
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   const events = await page.evaluate(() => window.__hepAnalyticsEvents);

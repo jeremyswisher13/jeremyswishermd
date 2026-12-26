@@ -67,10 +67,55 @@
     .clinic-preview { margin-top: 34px; padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
     .clinic-intro { padding-top: 22px; }
 }
+/* Deep links start on the selected card. Leave the printable card unchanged. */
+@media screen {
+    .clinic-direct .breadcrumb,
+    .clinic-direct .clinic-intro p,
+    .clinic-direct .clinic-step,
+    .clinic-direct .clinic-scan span,
+    .clinic-direct .clinic-card-brand,
+    .clinic-direct .clinic-card-eyebrow { display: none; }
+    .clinic-direct .clinic-intro { padding: 24px 0 16px; }
+    .clinic-direct .clinic-intro h1 { font-size: clamp(1.75rem, 4vw, 3rem); }
+    .clinic-direct .clinic-fallback { margin: 18px 0 0; }
+    .clinic-direct .clinic-workspace { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); border: 0; gap: clamp(24px, 4vw, 50px); }
+    .clinic-direct .clinic-preview, .clinic-direct .clinic-controls { margin: 0; padding: 0; border: 0; }
+    .clinic-direct .clinic-preview-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .clinic-direct .clinic-card-qr { width: min(100%, clamp(176px, 33vh, 260px)); margin: 14px auto 8px; }
+    .clinic-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .clinic-quick-actions .btn { flex: 1 1 108px; min-height: 46px; justify-content: center; padding: 8px; font-size: .83rem; line-height: 1.35; }
+    .clinic-quick-actions [data-clinic-copy] { background: var(--color-primary); color: var(--color-text-inverse); }
+    .clinic-quick-actions [data-clinic-copy]:hover { background: var(--color-primary-dark); }
+    .clinic-quick-actions .clinic-status { width: 100%; margin: 0; }
+}
+@media screen and (max-width: 760px) {
+    .clinic-direct .clinic-workspace { grid-template-columns: minmax(0, 1fr); }
+    .clinic-direct .clinic-intro { padding: 14px 0 10px; }
+    .clinic-direct .clinic-card { padding: 16px 12px; }
+    .clinic-direct .clinic-card h3 { font-size: 1.35rem; }
+    .clinic-direct .clinic-scan { margin-bottom: 8px; }
+    .clinic-direct .clinic-card-url { line-height: 1.4; }
+}
+@media screen and (max-height: 700px) {
+    .clinic-direct .clinic-intro { padding: 0 0 10px; }
+    .clinic-direct .clinic-intro h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .clinic-direct .clinic-card { padding-block: 12px; }
+    .clinic-direct .clinic-card-qr { margin-block: 8px 4px; }
+    .clinic-direct .clinic-quick-actions { margin-top: 10px; }
+    .clinic-direct .clinic-scan { margin-bottom: 4px; }
+}
+/* Keep the code beside the link when a phone is turned sideways. */
+@media screen and (min-width: 550px) and (max-height: 540px) {
+    .clinic-direct .clinic-workspace { grid-template-columns: minmax(0, 1fr); }
+    .clinic-direct .clinic-card:has(.clinic-card-qr:not([hidden])) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; }
+    .clinic-direct .clinic-card h3 { font-size: 1.25rem; }
+    .clinic-direct .clinic-card-qr { grid-column: 1; grid-row: 1 / 5; align-self: center; width: min(34vw, 55vh, 250px); margin: 0; }
+    .clinic-direct .clinic-card :is(.clinic-card-note, .clinic-card-disclosure) { grid-column: 1 / -1; }
+}
 @media print {
     @page { size: auto; margin: .6in; }
     html, body.clinic-share-page { background: #fff !important; overflow: visible; }
-    .clinic-share-page :is(.navbar, .skip-link, .breadcrumb, .clinic-intro, .clinic-fallback, .clinic-controls, .clinic-preview-heading, .clinic-empty, .footer) { display: none !important; }
+    .clinic-share-page :is(.navbar, .skip-link, .breadcrumb, .clinic-intro, .clinic-fallback, .clinic-controls, .clinic-preview-heading, .clinic-empty, .clinic-quick-actions, .footer) { display: none !important; }
     .clinic-share-page main { padding: 0 !important; }
     .clinic-share-page .clinic-shell { width: 100%; max-width: none; padding: 0; }
     .clinic-workspace { display: block; border: 0; }

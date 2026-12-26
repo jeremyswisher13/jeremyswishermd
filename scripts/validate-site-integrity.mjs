@@ -19,7 +19,7 @@ const ignoredHtmlDirectories = new Set([
 ]);
 const analyticsEventCounts = new Map();
 const expectedAssetCacheKey = '20261225-home1';
-const expectedLandingStyleCacheKey = '20261225-library2';
+const expectedLandingStyleCacheKey = '20261225-clinic3';
 const sharedScriptCacheKey = '20261225-hero1';
 const expectedPrimaryNavigationLabels = [
     'Conditions &amp; Care',

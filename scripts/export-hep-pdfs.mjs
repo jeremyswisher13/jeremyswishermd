@@ -90,6 +90,7 @@ async function exportFollowUpSummaries() {
           if (await session.locator('[data-hep-entry]').count() !== 7) {
             throw new Error(`Summary fixture did not restore seven entries for ${fixture.slug}`);
           }
+          await session.locator('[data-hep-preview-summary]').click();
           await session.locator('[data-hep-print-summary]').click();
           await page.emulateMedia({ media: 'print' });
           await page.evaluate(() => document.fonts.ready);
