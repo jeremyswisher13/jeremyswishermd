@@ -6,6 +6,7 @@
 .hep-hub-page .hep-library-actions {
     display: flex;
     flex-wrap: wrap;
+    gap: 0 28px;
     margin-top: 8px;
 }
 
@@ -488,5 +489,137 @@
     .plan-switch::before {
         background-color: ButtonText !important;
         forced-color-adjust: none;
+    }
+}
+
+/* Saved-program names stay hidden until requested, including in print. */
+.hep-hub-page .landing-actions [data-open-saved][hidden],
+.hep-hub-page .hep-library-actions [data-open-saved][hidden],
+.saved-programs:not([open]),
+.saved-programs ol:empty {
+    display: none;
+}
+
+.hep-hub-page .landing-hero .landing-actions .text-link {
+    align-self: center;
+    width: fit-content;
+    max-width: 100%;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.hep-hub-page [data-open-saved],
+.saved-programs button {
+    font-family: inherit;
+    cursor: pointer;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.hep-hub-page .hep-library-actions button,
+.saved-programs button {
+    padding: 8px 0;
+    min-height: 44px;
+    background: none;
+    color: var(--color-primary-dark);
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.saved-programs {
+    box-sizing: border-box;
+    margin: auto;
+    width: min(32rem, 94vw);
+    max-height: 84vh;
+    max-height: 84dvh;
+    padding: clamp(16px, 5vw, 32px);
+    border: 0;
+    border-radius: 6px;
+    color: var(--color-dark);
+    background: #fff;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+}
+
+.saved-programs::backdrop {
+    background: rgba(13, 33, 55, 0.58);
+}
+
+.saved-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.saved-header h2 {
+    margin: 0;
+    font: 500 1.65rem/1.15 var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.saved-programs button {
+    font-size: 0.95rem;
+    font-weight: 600;
+    min-width: 44px;
+}
+
+.saved-programs p {
+    margin: 12px 0 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.saved-programs [role="status"] {
+    margin-top: 20px;
+    font-weight: 650;
+}
+
+.saved-programs ol {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+.saved-programs a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.saved-programs li a {
+    display: block;
+    min-height: 44px;
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.saved-programs li:first-child a {
+    background: var(--color-primary-dark);
+    color: white;
+    border-radius: 3px;
+    padding-inline: 16px;
+}
+
+.saved-programs .saved-foot {
+    margin-top: 24px;
+    font-size: 0.86rem;
+}
+
+.saved-programs :focus-visible,
+.hep-hub-page [data-open-saved]:focus-visible {
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 3px;
+}
+
+@media print {
+    .hep-hub-page .saved-programs,
+    .hep-hub-page [data-open-saved] {
+        display: none !important;
     }
 }

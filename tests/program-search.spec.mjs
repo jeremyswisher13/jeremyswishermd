@@ -12,6 +12,78 @@ test.beforeEach(async ({ context, baseURL, page }) => {
 const results = page => page.locator('#program-grid .program-card:visible');
 const paths = page => results(page).evaluateAll(cards => cards.map(card => card.pathname));
 
+test('area and athlete counts preview each choice, including zero, and reset with the sports link', async ({ page }) => {
+  const badges = page.locator('.hep-filter-list label span');
+  const fullCounts = ['28', '9', '3', '2', '3', '8', '2', '1'];
+  const athleteCounts = ['8', '5', '1', '0', '0', '2', '0', '0'];
+  const athletes = page.getByRole('checkbox', { name: /Only athlete and return-to-sport programs/ });
+  const foot = page.locator('#hep-filter-foot-ankle');
+  await expect(badges).toHaveText(fullCounts);
+  await expect(foot).toHaveAccessibleName('Foot & ankle 8');
+  await page.goto('/home-exercise-programs/#athlete-programs');
+  await expect(athletes).toBeChecked();
+  await expect(badges).toHaveText(athleteCounts);
+  await expect(foot).toHaveAccessibleName('Foot & ankle 2');
+  await page.locator('label[for="hep-filter-foot-ankle"]').click();
+  await expect(athletes).toHaveAccessibleName(/programs \(2\)/);
+  await expect(badges).toHaveText(athleteCounts);
+  await expect(results(page)).toHaveCount(2);
+
+  await foot.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Hand & wrist 0' })).toBeChecked();
+  await expect(athletes).toHaveAccessibleName(/programs \(0\)/);
+  await expect(results(page)).toHaveCount(0);
+  await athletes.press('Space');
+  await expect(page).toHaveURL(/\/home-exercise-programs\/$/);
+  await expect(athletes).not.toBeChecked();
+  await expect(athletes).toHaveAccessibleName(/programs \(0\)/);
+  await expect(badges).toHaveText(fullCounts);
+  await expect(results(page)).toHaveCount(2);
+  await athletes.press('Space');
+  await page.getByRole('searchbox').fill('postoperative ankle sprain');
+  await expect(badges).toHaveText(Array(8).fill('0'));
+  await expect(page.locator('[data-program-empty]')).toBeVisible();
+  await page.locator('[data-program-reset]').click();
+  await expect(badges).toHaveText(fullCounts);
+  await expect(athletes).toHaveAccessibleName(/programs \(8\)/);
+  await expect(page.getByRole('radio', { name: 'All 28' })).toBeChecked();
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await expect(results(page)).toHaveCount(28);
+});
+
+test('search counts span areas while the athlete count follows the selected area, including on Back', async ({ page }) => {
+  const search = page.getByRole('searchbox');
+  const athletes = page.locator('#hep-athlete-only');
+  const badges = page.locator('.hep-filter-list label span');
+  const cuttingCounts = ['2', '1', '0', '0', '0', '1', '0', '0'];
+  await search.fill('achilles');
+  await expect(badges).toHaveText(['3', '0', '0', '0', '0', '3', '0', '0']);
+  await expect(athletes).toHaveAccessibleName(/programs \(1\)/);
+  await athletes.press('Space');
+  await expect(badges).toHaveText(['1', '0', '0', '0', '0', '1', '0', '0']);
+  await page.locator('label[for="hep-filter-foot-ankle"]').click();
+  await search.fill('cutting');
+  await expect(badges).toHaveText(cuttingCounts);
+  await expect(athletes).toHaveAccessibleName(/programs \(1\)/);
+  await expect(results(page)).toHaveCount(1);
+  await search.press('Enter');
+  await expect(results(page)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/ankle-sprain-return-to-sport-exercises\/$/);
+  await page.goBack();
+  await expect(search).toHaveValue('cutting');
+  await expect(athletes).toBeChecked();
+  await expect(athletes).toHaveAccessibleName(/programs \(1\)/);
+  await expect(page.getByRole('radio', { name: 'Foot & ankle 1' })).toBeChecked();
+  await expect(badges).toHaveText(cuttingCounts);
+  await expect(page.locator('[data-program-filter-status]')).toHaveText(
+    'Showing 1 of 8 athlete programs for foot and ankle matching your search.',
+  );
+  await search.press('Escape');
+  await expect(page.getByRole('radio', { name: 'Foot & ankle 2' })).toBeChecked();
+  await expect(athletes).toHaveAccessibleName(/programs \(2\)/);
+});
+
 test('exact ankle progression leads the list, Enter, touch shortcut and tab order until cleared', async ({ page }) => {
   const search = page.getByRole('searchbox');
   const original = await paths(page);

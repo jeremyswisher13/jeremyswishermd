@@ -918,6 +918,7 @@ const programSearchBrowse = programFilter?.querySelector('[data-program-search-b
 const programSearchSpelling = programFilter?.querySelector('[data-program-search-spelling]');
 const programResultsJump = programFilter?.querySelector('[data-program-results-jump]');
 const programAudienceFilter = programFilter?.querySelector('[data-program-audience-filter]');
+const programAudienceCount = programFilter?.querySelector('[data-program-audience-count]');
 const programResetButton = document.querySelector('[data-program-reset]');
 const programEmptyState = document.querySelector('[data-program-empty]');
 const programFilterInputs = programFilter
@@ -926,9 +927,10 @@ const programFilterInputs = programFilter
 const programGrid = document.getElementById('program-grid');
 const allProgramCards = Array.from(document.querySelectorAll('#program-grid .program-card'));
 const programCards = Array.from(document.querySelectorAll('#program-grid .program-card[data-program-region]'));
-const athleteProgramCount = programCards.filter(card => (
+const athleteProgramCards = new Set(programCards.filter(card => (
     (card.dataset.programAudience || '').split(/\s+/).includes('athlete')
-)).length;
+)));
+const athleteProgramCount = athleteProgramCards.size;
 const programRegionLabels = new Map([
     ['knee-thigh', 'knee and thigh'],
     ['shoulder', 'shoulder'],
@@ -1052,6 +1054,10 @@ const hasCompleteProgramDiscovery = (
 );
 
 if (hasCompleteProgramDiscovery) {
+    const regionBadges = programFilterInputs.map(input => ({
+        region: input.value,
+        badge: input.labels[0]?.querySelector('span')
+    }));
     const updateProgramFilter = () => {
         const selectedInput = programFilterInputs.find(input => input.checked);
         const selectedRegion = selectedInput?.value || 'all';
@@ -1059,17 +1065,32 @@ if (hasCompleteProgramDiscovery) {
         const searchIsActive = searchTokens.length > 0;
         const athleteOnly = programAudienceFilter.checked;
         const ranks = new Map();
+        const regionCounts = Object.fromEntries(programFilterInputs.map(input => [input.value, 0]));
+        let matchingAthletes = 0;
 
         programCards.forEach(card => {
             const entry = programSearchIndex.get(card);
-            const matchesRegion = selectedRegion === 'all' || card.dataset.programRegion === selectedRegion;
-            const matchesAudience = !athleteOnly
-                || (card.dataset.programAudience || '').split(/\s+/).includes('athlete');
+            const region = card.dataset.programRegion;
+            const isAthlete = athleteProgramCards.has(card);
+            const matchesRegion = selectedRegion === 'all' || region === selectedRegion;
+            const matchesAudience = !athleteOnly || isAthlete;
             const matchesSearch = programSearchEntryMatches(entry.words, searchTokens);
+
+            // Each count previews that choice with the other filters still applied.
+            if (matchesSearch && matchesAudience) {
+                regionCounts.all++;
+                regionCounts[region]++;
+            }
+            if (matchesSearch && matchesRegion && isAthlete) matchingAthletes++;
+
             const isVisible = matchesRegion && matchesAudience && matchesSearch;
             card.hidden = !isVisible;
             if (isVisible) ranks.set(card, programSearchRank(entry, searchTokens));
         });
+        regionBadges.forEach(({ region, badge }) => {
+            if (badge) badge.textContent = String(regionCounts[region]);
+        });
+        if (programAudienceCount) programAudienceCount.textContent = `(${matchingAthletes})`;
         const visibleCount = ranks.size;
 
         // Use the same order for display, tab navigation and the jump shortcut.

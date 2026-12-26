@@ -276,6 +276,21 @@ export function validateProgressStore(value, slug, exerciseCount) {
     return store;
 }
 
+function decodeProgress(raw, slug, exerciseCount) {
+    if (typeof raw !== 'string' || raw.length > MAX_PROGRESS_BYTES) return null;
+    try { return validateProgressStore(JSON.parse(raw), slug, exerciseCount); } catch { return null; }
+}
+
+// For the library's on-demand shortcut, return only a sort key. Editing a
+// next-morning response should not move an older session to the top.
+export function latestSavedSessionTime(storage, slug, exerciseCount) {
+    if (!SUPPORTED_PROGRAM_SLUGS.has(slug)) return null;
+    const key = progressStorageKey(slug);
+    const progress = decodeProgress(storage.getItem(key), slug, exerciseCount);
+    if (!progress?.records.length || progress.clearRevision !== (storage.getItem(key + ':clear') ?? undefined)) return null;
+    return Math.max(...progress.records.map(entry => entry.createdAt ?? Date.parse(entry.date + 'T00:00:00')));
+}
+
 // The finish screen edits the entry. The log edits only the next-morning
 // response. Track both independently, including while device saving is off.
 // Older v1 records have only the overall updatedAt stamp, or no stamp at all.
@@ -545,8 +560,7 @@ function initializeGuidedSession(root, program) {
         }
     }
     function decodeStoredProgress(raw) {
-        if (typeof raw !== 'string' || raw.length > MAX_PROGRESS_BYTES) return null;
-        try { return validateProgressStore(JSON.parse(raw), program.slug, program.exercises.length); } catch { return null; }
+        return decodeProgress(raw, program.slug, program.exercises.length);
     }
     function readClearRevision() {
         const revision = window.localStorage.getItem(clearKey);
